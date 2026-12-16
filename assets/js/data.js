@@ -171,8 +171,8 @@ window.SITE = {
       title: { ar: "القلب اشتكى", en: "Untitled VII" },
       category: "acrylic",
       image: "assets/img/paintings/p07.jpg",
-      size: "",
-      price: "",
+      size: "30×40 سم",
+      price: "1000",
       song: { title: { ar: "", en: "" }, url: "" },
       description: { ar: "", en: "" },
       year: ""
