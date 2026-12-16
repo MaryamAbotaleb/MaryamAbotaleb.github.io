@@ -787,6 +787,15 @@ html[data-theme="dark"] .painting-page .btn--solid { box-shadow: 0 0 0 1px rgba(
 html[data-theme="dark"] .themebtn { color: var(--ink); }
 html[data-theme="dark"] .themebtn[aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
 
+/* الوضع الليلي: خلفيات الشريط العلوي والكروت الفاتحة */
+html[data-theme="dark"] .topbar::before { background: linear-gradient(180deg, rgba(16, 15, 13, .94), rgba(16, 15, 13, 0)); }
+html[data-theme="dark"] .topbar.is-scrolled { background: rgba(16, 15, 13, .94); }
+html[data-theme="dark"] .menu-btn { background: rgba(255, 255, 255, .06); color: var(--ink); }
+html[data-theme="dark"] .menu-btn:hover { background: var(--paper-3); border-color: var(--ink); }
+html[data-theme="dark"] .social-rail { background: rgba(25, 23, 20, .82); box-shadow: 0 6px 22px rgba(0, 0, 0, .45); }
+html[data-theme="dark"] .social-rail__link { color: var(--ink); }
+html[data-theme="dark"] .cover__hint { background: rgba(16, 15, 13, .82); }
+
 /* ---------- الوضع الليلي ---------- */
 html[data-theme="dark"] {
   --paper: #100f0d;
