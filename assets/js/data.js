@@ -105,8 +105,8 @@ window.SITE = {
       title: { ar: "كيفي كدة", en: "Untitled I" },
       category: "acrylic",
       image: "assets/img/paintings/p01.jpg",
-      size: "",
-      price: "",
+      size: "100×100 سم",
+      price: "5000",
       song: { title: { ar: "", en: "" }, url: "" },
       description: { ar: "", en: "" },
       year: ""
@@ -149,8 +149,8 @@ window.SITE = {
       title: { ar: "بسرح و اتوه", en: "Untitled V" },
       category: "acrylic",
       image: "assets/img/paintings/p05.jpg",
-      size: "",
-      price: "",
+      size: "70×50 سم",
+      price: "3000",
       song: { title: { ar: "", en: "" }, url: "" },
       description: { ar: "", en: "" },
       year: ""
