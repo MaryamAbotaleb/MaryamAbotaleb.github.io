@@ -8,6 +8,7 @@
   var S = window.SITE;
   var CFG = S.config;
   var LANG = pickLang();
+  if (!SITE.config.langReady) LANG = "ar";
   var state = { category: null };
 
   /* ---------------- helpers ---------------- */
@@ -136,7 +137,9 @@
 
   function buildLangSwitch() {
     var host = document.getElementById("langSwitch");
-    if (!host || CFG.langs.length < 2) return;
+    if (!host) return;
+    if (!CFG.langReady) { host.hidden = true; return; }
+    if (CFG.langs.length < 2) return;
     host.innerHTML = CFG.langs.map(function (l) {
       return '<button class="langbtn' + (l === LANG ? " is-active" : "") + '" data-lang="' + l + '">' +
         (l === "ar" ? "ع" : "EN") + "</button>";

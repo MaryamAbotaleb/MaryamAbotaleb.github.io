@@ -12,6 +12,7 @@ window.SITE = {
 
   /* ---------- إعدادات عامة / global settings ------------------------- */
   config: {
+    langReady: false, // النسخة الإنجليزية جاهزة لكن مخفية لحد ما مريم/زياد يوافقوا على نص "عن مريم" الإنجليزي
     // اللغات المفعّلة. أضف "en" عند جهوز الترجمة، ويظهر مبدّل اللغة تلقائيًا.
     // Enabled languages. Add "en" when the English copy is ready; the switcher appears on its own.
     langs: ["ar"],
