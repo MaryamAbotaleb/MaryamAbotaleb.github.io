@@ -53,7 +53,7 @@
   }
 
   function paintingById(id) {
-    for (var i = 0; i < S.paintings.length; i++) if (S.paintings[i].id === id) return S.paintings[i];
+    for (var i = 0; i < S.paintings.length; i++) if (S.paintings[i].id === id && !S.paintings[i].hidden) return S.paintings[i];
     return null;
   }
 
@@ -212,10 +212,14 @@
       '<span class="icon icon--note" aria-hidden="true">♪</span>' + esc(tx(p.song.title) || t("cta.song")) + "</a>";
   }
 
+  function listed() {
+    return S.paintings.filter(function (p) { return !p.hidden; });
+  }
+
   function renderGallery() {
     var host = document.getElementById("galleryGrid");
     if (!host) return;
-    host.innerHTML = S.paintings.map(function (p) {
+    host.innerHTML = listed().map(function (p) {
       return '<article class="card" data-cat="' + esc(p.category) + '">' +
         '<a class="card__media" href="painting.html?id=' + encodeURIComponent(p.id) + '" aria-label="' + esc(tx(p.title)) + '">' +
           '<img src="' + esc(p.image) + '" alt="' + esc(tx(p.title)) + '" loading="lazy" decoding="async">' +
@@ -231,7 +235,7 @@
   function renderPrices() {
     var host = document.getElementById("priceList");
     if (!host) return;
-    host.innerHTML = S.paintings.map(function (p) {
+    host.innerHTML = listed().map(function (p) {
       return '<li class="row" data-cat="' + esc(p.category) + '">' +
         '<a class="row__media" href="painting.html?id=' + encodeURIComponent(p.id) + '" aria-label="' + esc(tx(p.title)) + '">' +
           '<img src="' + esc(p.image) + '" alt="' + esc(tx(p.title)) + '" loading="lazy" decoding="async">' +
@@ -465,7 +469,7 @@
   }
 
   function morePaintings(p) {
-    var others = S.paintings.filter(function (x) { return x.id !== p.id; }).slice(0, 3);
+    var others = listed().filter(function (x) { return x.id !== p.id; }).slice(0, 3);
     if (!others.length) return "";
     return '<section class="more"><h2 class="more__title">' + esc(t("painting.more")) + "</h2>" +
       '<div class="more__grid">' + others.map(function (o) {
