@@ -680,8 +680,50 @@
     probe.src = p.image;
   }
 
+  /* ---------------- لوحة الأسبوع + الوضع الليلي ---------------- */
+  function renderFeatured() {
+    var host = document.getElementById("featuredTitle");
+    if (!host) return;
+    var list = listed();
+    if (!list.length) return;
+    var now = new Date();
+    var start = new Date(now.getFullYear(), 0, 1);
+    var week = Math.floor(((now - start) / 86400000 + start.getDay()) / 7);
+    var p = list[week % list.length];
+    var media = document.getElementById("featuredLink");
+    var title = document.getElementById("featuredTitle");
+    var song = document.getElementById("featuredSong");
+    var cta = document.getElementById("featuredCta");
+    var url = "painting.html?id=" + encodeURIComponent(p.id);
+    if (media) media.innerHTML = artPic(p, "", "(max-width: 620px) 92vw, 44vw", ' decoding="async"');
+    if (title) title.textContent = tx(p.title);
+    if (song) song.textContent = p.song && p.song.title ? tx(p.song.title) : "";
+    if (media) media.setAttribute("href", url);
+    if (cta) cta.setAttribute("href", url);
+  }
+
+  function themeBoot() {
+    var saved = null;
+    try { saved = localStorage.getItem("maryam-theme"); } catch (e) { saved = null; }
+    if (saved === "dark") document.documentElement.setAttribute("data-theme", "dark");
+    var btn = document.getElementById("themeBtn");
+    if (!btn) return;
+    var sync = function () {
+      btn.setAttribute("aria-pressed", document.documentElement.getAttribute("data-theme") === "dark" ? "true" : "false");
+    };
+    sync();
+    btn.addEventListener("click", function () {
+      var dark = document.documentElement.getAttribute("data-theme") === "dark";
+      if (dark) document.documentElement.removeAttribute("data-theme");
+      else document.documentElement.setAttribute("data-theme", "dark");
+      try { localStorage.setItem("maryam-theme", dark ? "light" : "dark"); } catch (e) {}
+      sync();
+    });
+  }
+
   /* ---------------- boot ---------------- */
   function boot() {
+    themeBoot();
     applyLang();
     buildMenu();
     buildLangSwitch();
@@ -689,6 +731,7 @@
     renderCover();
     renderCategories();
     renderGallery();
+    renderFeatured();
     renderPrices();
     renderArticles();
     renderCourses();

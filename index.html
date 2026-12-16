@@ -10,7 +10,7 @@
 <link rel="icon" href="assets/img/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 <link rel="preload" as="image" href="assets/img/cover.jpg" fetchpriority="high">
-<link rel="stylesheet" href="assets/css/site.css?v=20261216i">
+<link rel="stylesheet" href="assets/css/site.css?v=20261216j">
 <meta property="og:title" content="مريم أبوطالب — فنانة تشكيلية">
 <meta property="og:description" content="لوحات، مقالات، وكورسات رسم.">
 <meta property="og:type" content="website">
@@ -26,6 +26,7 @@
   </a>
   <div class="topbar__actions">
     <div class="langswitch" id="langSwitch"></div>
+    <button class="themebtn" id="themeBtn" type="button" aria-label="الوضع الليلي" aria-pressed="false" title="الوضع الليلي"><span aria-hidden="true">◐</span></button>
     <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="menu">
       <span class="menu-btn__glyph" aria-hidden="true">☰</span>
       <span data-i18n="nav.menu">القائمة</span>
@@ -51,10 +52,25 @@
   <section class="cover" id="sec-cover">
     <img class="cover__img" id="coverImg" src="assets/img/cover.jpg" alt="صورة الغلاف" fetchpriority="high" decoding="async">
     <h1 class="cover__sign" id="coverSign">Maryam Abotaleb</h1>
-    <p class="cover__hint" data-i18n="cover.hint">اسحب للأسفل</p>
   </section>
 
   <!-- 3 · دوائر الفئات -->
+
+  <!-- لوحة الأسبوع -->
+  <section class="section featured" id="sec-featured">
+    <div class="wrap featured__inner">
+      <a class="featured__media" id="featuredLink" href="#">
+        <img id="featuredImg" alt="" loading="lazy" decoding="async">
+      </a>
+      <div class="featured__body">
+        <p class="eyebrow" data-i18n="featured.eyebrow">لوحة الأسبوع</p>
+        <h2 class="featured__title" id="featuredTitle"></h2>
+        <p class="featured__song" id="featuredSong"></p>
+        <a class="btn btn--solid" id="featuredCta" href="#" data-i18n="featured.cta">شاهد اللوحة</a>
+      </div>
+    </div>
+  </section>
+
   <section class="section" id="sec-categories">
     <div class="wrap">
       <div class="section__head">
@@ -121,6 +137,15 @@
   </section>
 
   <!-- 8 · التواصل -->
+
+  <!-- إنستجرام -->
+  <section class="igband" id="sec-instagram">
+    <div class="wrap igband__inner">
+      <p class="igband__title" data-i18n="ig.title">تابعها على إنستجرام</p>
+      <a class="igband__link" href="https://www.instagram.com/m.abotaleb_art" target="_blank" rel="noopener noreferrer" dir="ltr">@m.abotaleb_art</a>
+    </div>
+  </section>
+
   <section class="section" id="sec-contact">
     <div class="wrap">
       <div class="section__head">
@@ -160,7 +185,7 @@
   <p style="padding:24px;text-align:center">هذا الموقع يحتاج JavaScript لعرض اللوحات والمقالات.</p>
 </noscript>
 
-<script src="assets/js/data.js?v=20261216i"></script>
-<script src="assets/js/site.js?v=20261216i"></script>
+<script src="assets/js/data.js?v=20261216j"></script>
+<script src="assets/js/site.js?v=20261216j"></script>
 </body>
 </html>

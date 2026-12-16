@@ -35,9 +35,9 @@ window.SITE = {
     // صورة الغلاف: نقطة التركيز تحفظ مريم والحامل ظاهرين على الديسكتوب والموبايل.
     // object-position — desktop: أفقية ثم رأسية، mobile: نفس الترتيب.
     cover: {
-      image: "assets/img/cover.jpg",
+      image: "assets/img/paintings/p04.jpg",
       alt: { ar: "مريم أبوطالب بجوار حامل اللوحة", en: "Maryam Abotaleb beside her easel" },
-      position: { desktop: "50% 92%", mobile: "56% 50%" }
+      position: { desktop: "50% 50%", mobile: "50% 50%" }
     },
 
     // مؤقتًا: صورة الهيرو لحد ما توصل صورة شخصية لمريم.
@@ -69,9 +69,9 @@ window.SITE = {
   // name بالحروف اللاتينية كما في المواصفات (تبقى كما هي في النسختين).
   categories: [
     { id: "acrylic",     name: "Acrylic on canvas", image: "assets/img/categories/acrylic.jpg" },
-    { id: "digital",     name: "Digital painting Photoshop", image: "assets/img/categories/digital.jpg" },
+    { id: "digital",     name: "Digital Art", image: "assets/img/categories/digital.jpg" },
     { id: "illustrator", name: "Illustrator",                  image: "assets/img/categories/illustrator.jpg" },
-    { id: "ai",          name: "Ai",                           image: "assets/img/categories/ai.jpg" }
+    { id: "ai",          name: "AI Experiments",               image: "assets/img/categories/ai.jpg" }
   ],
 
   /* ---------- إعدادات المعاينة السبعة / the seven preview settings ----
@@ -299,7 +299,11 @@ window.SITE = {
   /* ---------- نصوص الواجهة / interface strings ---------------------- */
   i18n: {
     ar: {
-      "cover.hint": "اسحب للأسفل",
+      "cover.hint": "",
+      "featured.eyebrow": "لوحة الأسبوع",
+      "featured.cta": "شاهد اللوحة",
+      "ig.title": "تابعها على إنستجرام",
+      "theme.toggle": "الوضع الليلي",
       "nav.menu": "القائمة",
       "nav.close": "إغلاق",
       "nav.skip": "تخطَّ إلى المحتوى",
@@ -346,7 +350,11 @@ window.SITE = {
       "cat.soon": "اللوحات الأولى في الفئة دي هتتضاف هنا قريبًا."
     },
     en: {
-      "cover.hint": "Scroll",
+      "cover.hint": "",
+      "featured.eyebrow": "Painting of the week",
+      "featured.cta": "View the painting",
+      "ig.title": "Follow her on Instagram",
+      "theme.toggle": "Dark mode",
       "nav.menu": "Menu",
       "nav.close": "Close",
       "nav.skip": "Skip to content",
