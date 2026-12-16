@@ -197,8 +197,8 @@ html[lang="ar"] .eyebrow { letter-spacing: 0; text-transform: none; font-size: 1
 
 /* ---------- 4 · gallery grid ---------- */
 .grid {
-  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(26px, 3.4vw, 52px) clamp(16px, 2.4vw, 36px);
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(20px, 2.4vw, 34px) clamp(10px, 1.5vw, 20px);
 }
 .card { display: flex; flex-direction: column; }
 .card__media {
@@ -207,14 +207,14 @@ html[lang="ar"] .eyebrow { letter-spacing: 0; text-transform: none; font-size: 1
 }
 .card__media img { width: 100%; height: 100%; object-fit: contain; transition: transform .7s var(--ease); }
 .card:hover .card__media img { transform: scale(1.025); }
-.card__body { padding-top: 14px; }
-.card__title { font-size: clamp(16.5px, 1.5vw, 20px); font-weight: 500; line-height: 1.4; }
+.card__body { padding-top: 10px; }
+.card__title { font-size: clamp(13.5px, 1.15vw, 16px); font-weight: 500; line-height: 1.35; }
 .card__title a { text-decoration: none; }
 .card__title a:hover { text-decoration: underline; text-underline-offset: 3px; }
-.card__cat { font-size: 12px; color: var(--muted); letter-spacing: .05em; margin-top: 2px; }
+.card__cat { font-size: 10.5px; color: var(--muted); letter-spacing: .04em; margin-top: 1px; }
 .card__song {
-  display: inline-flex; align-items: center; gap: 7px; margin-top: 10px;
-  font-size: 13px; text-decoration: none; color: var(--ink-soft);
+  display: inline-flex; align-items: center; gap: 5px; margin-top: 6px;
+  font-size: 11.5px; text-decoration: none; color: var(--ink-soft);
   border-bottom: 1px solid var(--line); padding-bottom: 1px; transition: border-color .2s, color .2s;
 }
 .card__song:hover { border-color: var(--ink); color: var(--ink); }
@@ -485,7 +485,7 @@ html[dir="rtl"] .scene--tshirt .shirt-bg::after { transform: translateX(50%); }
 }
 
 @media (max-width: 900px) {
-  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .about { grid-template-columns: 1fr; }
   .about__img { max-width: 340px; }
   .courses { grid-template-columns: 1fr; }
@@ -494,7 +494,7 @@ html[dir="rtl"] .scene--tshirt .shirt-bg::after { transform: translateX(50%); }
 
 @media (max-width: 620px) {
   body { font-size: 15.5px; line-height: 1.8; }
-  .grid { grid-template-columns: 1fr; gap: 34px; }
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 12px; }
   .card__media { aspect-ratio: 4 / 5; }
   .row { grid-template-columns: 74px minmax(0, 1fr) auto; gap: 12px; }
   .row__media { width: 74px; }
