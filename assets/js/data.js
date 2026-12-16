@@ -36,9 +36,9 @@ window.SITE = {
     // صورة الغلاف: نقطة التركيز تحفظ مريم والحامل ظاهرين على الديسكتوب والموبايل.
     // object-position — desktop: أفقية ثم رأسية، mobile: نفس الترتيب.
     cover: {
-      image: "assets/img/paintings/p04.jpg",
-      alt: { ar: "مريم أبوطالب بجوار حامل اللوحة", en: "Maryam Abotaleb beside her easel" },
-      position: { desktop: "50% 50%", mobile: "50% 50%" }
+      image: "assets/img/cover.jpg",
+      alt: { ar: "مريم أبوطالب بجوار حامل اللوحة في الجنينة", en: "Maryam Abotaleb beside her easel in the garden" },
+      position: { desktop: "50% 72%", mobile: "45% 50%" }
     },
 
     // مؤقتًا: صورة الهيرو لحد ما توصل صورة شخصية لمريم.
