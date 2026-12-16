@@ -303,7 +303,8 @@
             (p.size ? ' <span class="dot">·</span> ' + esc(p.size) : "") + "</p>" +
         "</div>" +
         '<div class="row__side">' +
-          '<span class="row__price">' + (money(p.price) || esc(t("price.onRequest"))) + "</span>" +
+          '<span class="row__price">' + (money(p.price) || esc(t("price.onRequest"))) +
+            (p.price ? ' <span class="row__orig">' + esc(t("price.original")) + "</span>" : "") + "</span>" +
           '<a class="row__cta" href="painting.html?id=' + encodeURIComponent(p.id) + '">' + esc(t("cta.preview")) + " ←</a>" +
         "</div></li>";
     }).join("");
@@ -468,7 +469,8 @@
             (p.description ? '<p class="painting__desc">' + esc(tx(p.description)) + "</p>" : "") +
             '<dl class="specs">' +
               (p.size ? '<div><dt>' + esc(t("painting.size")) + "</dt><dd>" + esc(p.size) + "</dd></div>" : "") +
-              '<div><dt>' + esc(t("painting.price")) + "</dt><dd>" + (money(p.price) || esc(t("price.onRequest"))) + "</dd></div>" +
+              '<div><dt>' + esc(t("painting.price")) + "</dt><dd>" + (money(p.price) || esc(t("price.onRequest"))) +
+                (p.price ? ' <span class="row__orig">' + esc(t("price.original")) + "</span>" : "") + "</dd></div>" +
               '<div><dt>' + esc(t("painting.song")) + "</dt><dd>" +
                 (p.song && p.song.url
                   ? '<a href="' + esc(p.song.url) + '" target="_blank" rel="noopener noreferrer">' + esc(tx(p.song.title) || t("cta.song")) + " ↗</a>"
@@ -582,13 +584,18 @@
     if (!text) return;
     el.setAttribute("data-split", "1");
     el.textContent = "";
+    var line = document.createElement("span");
+    line.setAttribute("dir", "ltr");
+    line.style.unicodeBidi = "isolate";
+    line.style.display = "inline-block";
+    el.appendChild(line);
     for (var i = 0; i < text.length; i++) {
       var ch = text.charAt(i);
       var sp = document.createElement("span");
       sp.className = "ch";
       sp.textContent = ch === " " ? "\u00A0" : ch;
       if (!REDUCED) sp.style.animationDelay = (0.3 + i * 0.05).toFixed(2) + "s";
-      el.appendChild(sp);
+      line.appendChild(sp);
     }
   }
 

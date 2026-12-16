@@ -768,3 +768,32 @@ html[data-theme="dark"] body { background: var(--paper); color: var(--ink); }
 html[data-theme="dark"] .cover__hint { color: var(--ink); }
 html[data-theme="dark"] .ctable thead th { background: var(--paper-2); }
 html[data-theme="dark"] .frame { background: #262320; border-color: #3a352d; }
+
+/* ---------- شارة «أصل» ---------- */
+.row__orig {
+  display: inline-block; margin-inline-start: 6px; padding: 1px 7px;
+  border: 1px solid var(--line); border-radius: 999px;
+  font-size: 10.5px; letter-spacing: .04em; color: var(--muted); vertical-align: middle;
+}
+
+/* ---------- صفحة الطلب ---------- */
+.commission { max-width: 68ch; margin-inline: auto; }
+.commission__lead { font-size: clamp(15px, 1.2vw, 17px); color: var(--ink-soft); }
+.commission__steps { list-style: none; counter-reset: st; margin-top: clamp(22px, 3.4vh, 34px); }
+.commission__steps li {
+  counter-increment: st; position: relative; padding-inline-start: 46px;
+  padding-block: clamp(12px, 1.8vh, 18px); border-top: 1px solid var(--line);
+}
+.commission__steps li::before {
+  content: counter(st); position: absolute; inset-inline-start: 0; top: 50%; transform: translateY(-50%);
+  width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center;
+  background: var(--ink); color: var(--paper); font-size: 12.5px;
+}
+.commission__price {
+  margin-top: clamp(22px, 3.2vh, 34px); padding: 14px 18px; border: 1px solid var(--line);
+  border-radius: 4px; background: var(--paper-3); font-size: 15px;
+}
+.commission__cta { margin-top: clamp(20px, 3vh, 30px); }
+.featured__commission { margin-top: 14px; font-size: 13.5px; }
+.featured__commission a { color: var(--teal); text-decoration: none; border-bottom: 1px solid var(--line); }
+.featured__commission a:hover { border-color: var(--teal); }
