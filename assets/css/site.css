@@ -594,13 +594,6 @@ html[dir="rtl"] .scene--tshirt .shirt-bg::after { transform: translateX(50%); }
   .topbar__actions { display: flex; align-items: center; gap: 10px; }
 .brand { display: inline-flex; align-items: center; text-decoration: none; }
 .brand__logo { height: 46px; width: auto; }
-.langswitch { display: none; gap: 4px; }
-.langswitch:not(:empty) { display: inline-flex; }
-.langbtn {
-  background: transparent; border: 1px solid var(--line); border-radius: 999px;
-  padding: 6px 11px; font-size: 12px; cursor: pointer; line-height: 1;
-}
-.langbtn.is-active { background: var(--ink); color: var(--paper); border-color: var(--ink); }
 
 .topbar__mark { font-size: 10px; letter-spacing: .2em; }
   .painting-page { padding-top: 74px; }
@@ -800,3 +793,15 @@ html[data-theme="dark"] .frame { background: #262320; border-color: #3a352d; }
 .featured__commission { margin-top: 14px; font-size: 13.5px; }
 .featured__commission a { color: var(--teal); text-decoration: none; border-bottom: 1px solid var(--line); }
 .featured__commission a:hover { border-color: var(--teal); }
+
+/* ---------- الهيدر على الشاشات الضيقة: مبدّل اللغة + زر الوضع الليلي ---------- */
+.topbar > * { flex: 0 0 auto; }
+.topbar__actions { margin-inline-start: auto; }
+@media (max-width: 480px) {
+  .topbar { gap: 8px; padding-inline: 14px; }
+  .topbar__actions { gap: 7px; }
+  .menu-btn { padding: 7px 13px; font-size: 13px; }
+  .langbtn { padding: 5px 9px; font-size: 11.5px; }
+  .themebtn { width: 30px; height: 30px; font-size: 13.5px; }
+  .brand__logo { width: 34px; height: auto; }
+}

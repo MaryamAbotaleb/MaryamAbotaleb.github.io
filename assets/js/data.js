@@ -103,7 +103,7 @@ window.SITE = {
   paintings: [
     {
       id: "p01",
-      title: { ar: "كيفي كدة", en: "Untitled I" },
+      title: { ar: "كيفي كدة", en: "Keify Keda" },
       category: "acrylic",
       image: "assets/img/paintings/p01.jpg",
       w: 1594, h: 1600,
@@ -115,7 +115,7 @@ window.SITE = {
     },
     {
       id: "p02",
-      title: { ar: "نقطة بيضا 2", en: "Untitled II" },
+      title: { ar: "نقطة بيضا 2", en: "A Drop of White 2" },
       category: "acrylic",
       image: "assets/img/paintings/p02.jpg",
       w: 1058, h: 1600,
@@ -127,7 +127,7 @@ window.SITE = {
     },
     {
       id: "p03",
-      title: { ar: "مربوط باستيك", en: "Untitled III" },
+      title: { ar: "مربوط باستيك", en: "Marboot Be Astek" },
       category: "acrylic",
       image: "assets/img/paintings/p03.jpg",
       w: 1183, h: 1600,
@@ -139,7 +139,7 @@ window.SITE = {
     },
     {
       id: "p04",
-      title: { ar: "هاتلنا بالباقي لبان", en: "Untitled IV" },
+      title: { ar: "هاتلنا بالباقي لبان", en: "Hatlena Bel Ba'y Leban" },
       category: "acrylic",
       image: "assets/img/paintings/p04.jpg",
       w: 1132, h: 1600,
@@ -151,7 +151,7 @@ window.SITE = {
     },
     {
       id: "p05",
-      title: { ar: "بسرح و اتوه", en: "Untitled V" },
+      title: { ar: "بسرح و اتوه", en: "Basrah w Atooh" },
       category: "acrylic",
       image: "assets/img/paintings/p05.jpg",
       w: 1250, h: 1600,
@@ -163,7 +163,7 @@ window.SITE = {
     },
     {
       id: "p06",
-      title: { ar: "دورك جاي", en: "Untitled VI" },
+      title: { ar: "دورك جاي", en: "Dorak Gai" },
       category: "acrylic",
       image: "assets/img/paintings/p06.jpg",
       w: 1600, h: 1588,
@@ -175,7 +175,7 @@ window.SITE = {
     },
     {
       id: "p07",
-      title: { ar: "القلب اشتكى", en: "Untitled VII" },
+      title: { ar: "القلب اشتكى", en: "El Alb Eshtaka" },
       category: "acrylic",
       image: "assets/img/paintings/p07.jpg",
       w: 1124, h: 1600,
@@ -187,7 +187,7 @@ window.SITE = {
     },
     {
       id: "p08",
-      title: { ar: "21 ويجز", en: "Untitled VIII" },
+      title: { ar: "21 ويجز", en: "21" },
       category: "acrylic",
       image: "assets/img/paintings/p08.jpg",
       w: 1038, h: 1600,
@@ -199,7 +199,7 @@ window.SITE = {
     },
     {
       id: "p09",
-      title: { ar: "انا نجم", en: "Untitled IX" },
+      title: { ar: "انا نجم", en: "Ana Negm" },
       category: "acrylic",
       image: "assets/img/paintings/p09.jpg",
       w: 1600, h: 1590,
@@ -211,7 +211,7 @@ window.SITE = {
     },
     {
       id: "p10",
-      title: { ar: "و انا مع نفسي قاعد", en: "Untitled X" },
+      title: { ar: "و انا مع نفسي قاعد", en: "Wa Ana Ma' Nafsy Aaed" },
       category: "acrylic",
       image: "assets/img/paintings/p10.jpg",
       w: 476, h: 1600,
