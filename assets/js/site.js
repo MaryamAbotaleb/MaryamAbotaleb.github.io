@@ -326,16 +326,41 @@
     }).join("");
   }
 
+  function articleDate(iso) {
+    if (!iso) return "";
+    var parts = String(iso).split("-");
+    if (parts.length !== 3) return iso;
+    var months = {
+      ar: ["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"],
+      en: ["January","February","March","April","May","June","July","August","September","October","November","December"]
+    };
+    var m = months[LANG] || months.ar;
+    var idx = parseInt(parts[1], 10) - 1;
+    if (idx < 0 || idx > 11) return iso;
+    return String(parseInt(parts[2], 10)) + " " + m[idx] + " " + parts[0];
+  }
+
   function renderArticles() {
     var host = document.getElementById("articleList");
     if (!host) return;
-    host.innerHTML = S.articles.map(function (a) {
-      return '<li class="article">' +
-        '<a class="article__link" href="' + esc(a.url) + '" target="_blank" rel="noopener noreferrer">' +
-          '<span class="article__title">' + esc(tx(a.title)) + "</span>" +
-          '<span class="article__meta">' + esc(tx(a.outlet)) + (a.date ? " · " + esc(a.date) : "") + "</span>" +
-          '<span class="article__arrow" aria-hidden="true">↗</span>' +
-        "</a></li>";
+    var list = (S.articles || []).slice().sort(function (x, y) {
+      return String(y.date || "").localeCompare(String(x.date || ""));
+    });
+    host.innerHTML = list.map(function (a) {
+      var isVideo = a.kind === "video";
+      return '<article class="acard' + (isVideo ? " acard--video" : "") + '">' +
+        '<a class="acard__link" href="' + esc(a.url) + '" target="_blank" rel="noopener noreferrer">' +
+          '<span class="acard__media">' +
+            (a.image ? '<img src="' + esc(a.image) + '" alt="" loading="lazy" decoding="async">' : "") +
+            (isVideo ? '<span class="acard__play" aria-hidden="true"><span>▶</span></span>' : "") +
+          "</span>" +
+          '<span class="acard__body">' +
+            '<span class="acard__outlet" dir="auto">' + esc(tx(a.outlet)) + "</span>" +
+            '<span class="acard__title" dir="auto">' + esc(tx(a.title)) + "</span>" +
+            (a.summary ? '<span class="acard__sum" dir="auto">' + esc(tx(a.summary)) + "</span>" : "") +
+            '<span class="acard__date" dir="auto">' + esc(articleDate(a.date)) + "</span>" +
+          "</span>" +
+        "</a></article>";
     }).join("");
   }
 

@@ -320,6 +320,39 @@ html[lang="ar"] .cat__name { letter-spacing: 0; }
 .article__title { font-size: clamp(17px, 1.9vw, 23px); line-height: 1.4; }
 .article__meta { font-size: 12px; color: var(--muted); white-space: nowrap; }
 .article__arrow { font-size: 14px; color: var(--teal); text-align: end; }
+/* ---------- كروت المقالات ---------- */
+.acards { display: grid; grid-template-columns: 1fr; gap: clamp(12px, 1.6vw, 20px); }
+@media (min-width: 820px) { .acards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.acard {
+  border: 1px solid var(--line); border-radius: 14px; background: var(--paper-2);
+  overflow: hidden; transition: border-color .25s, transform .25s;
+}
+.acard:hover { border-color: var(--ink); transform: translateY(-2px); }
+.acard__link { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 14px; padding: 12px; align-items: start; text-decoration: none; color: inherit; }
+.acard__media { position: relative; display: block; border-radius: 10px; overflow: hidden; aspect-ratio: 4 / 5; background: var(--paper-3); }
+.acard__media img { width: 100%; height: 100%; object-fit: cover; object-position: center; display: block; }
+.acard__play { position: absolute; inset: 0; display: grid; place-items: center; background: rgba(0, 0, 0, .26); }
+.acard__play span {
+  width: 42px; height: 42px; border-radius: 50%; background: rgba(255, 255, 255, .94);
+  color: #191713; display: grid; place-items: center; font-size: 14px; padding-inline-start: 3px;
+}
+.acard__body { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.acard__outlet { font-size: 11px; letter-spacing: .06em; color: var(--teal); }
+.acard__title {
+  font-size: clamp(15px, 1.3vw, 18px); line-height: 1.5; font-weight: 600;
+  display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+}
+.acard__sum {
+  font-size: 13px; line-height: 1.7; color: var(--muted);
+  display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+}
+.acard__date { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+@media (max-width: 559px) {
+  .acard__link { grid-template-columns: 1fr; gap: 10px; }
+  .acard__media { aspect-ratio: 16 / 9; }
+}
+html[data-theme="dark"] .acard { background: var(--paper-2); }
+
 
 /* ---------- 7 · courses ---------- */
 .courses { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(18px, 2.6vw, 40px); }

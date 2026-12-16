@@ -225,15 +225,37 @@ window.SITE = {
 
   /* ---------- المقالات / articles ----------------------------------- */
   articles: [
-    { title: { ar: "عنوان المقال الأول — مؤقت", en: "Article title one — placeholder" },
-      outlet: { ar: "اسم الجريدة", en: "Newspaper name" },
-      url: "https://example.com/", date: "" },
-    { title: { ar: "عنوان المقال الثاني — مؤقت", en: "Article title two — placeholder" },
-      outlet: { ar: "اسم الجريدة", en: "Newspaper name" },
-      url: "https://example.com/", date: "" },
-    { title: { ar: "عنوان المقال الثالث — مؤقت", en: "Article title three — placeholder" },
-      outlet: { ar: "اسم الجريدة", en: "Newspaper name" },
-      url: "https://example.com/", date: "" }
+    { id: "eid-2026", kind: "article",
+      title: { ar: "تتقدم المهندسة الفنية ومصممة الأزياء مريم عبدالله أبوطالب بخالص التهاني وأطيب الأمنيات بمناسبة عيد الأضحى المبارك" },
+      outlet: { ar: "أخبار الجمهورية" },
+      date: "2026-05-26",
+      summary: { ar: "تهنئة بمناسبة عيد الأضحى المبارك، تُعرّف فيها باختصار: خريجة كلية الفنون الجميلة قسم الديكور، وتعمل مصممة أزياء." },
+      image: "assets/img/articles/akhbar-eid.jpg",
+      url: "https://akhbaralgomhuria.com/%D8%AA%D8%AA%D9%82%D8%AF%D9%85-%D8%A7%D9%84%D9%85%D9%87%D9%86%D8%AF%D8%B3%D8%A9-%D8%A7%D9%84%D9%81%D9%86%D9%8A%D8%A9-%D9%88%D9%85%D8%B5%D9%85%D9%85%D8%A9-%D8%A7%D9%84%D8%A3%D8%B2%D9%8A%D8%A7%D8%A1/" },
+
+    { id: "magazine-profile", kind: "article",
+      title: { ar: "في رحاب الفن والإبداع: أنامل تعبر وألوان تحكي" },
+      outlet: { ar: "مجلة الحرف والكلمة (فيسبوك)" },
+      date: "2025-09-22",
+      summary: { ar: "من الإسكندرية إلى كلية الفنون الجميلة، ثم مشروع «أناقة» الذي حوّل لوحاتها إلى طبعات على الملابس، وثلاثة معارض تشكيلية." },
+      image: "assets/img/articles/magazine-profile.jpg",
+      url: "https://www.facebook.com/story.php?story_fbid=1361805905947250&id=100063535602250" },
+
+    { id: "akhbar-profile", kind: "article",
+      title: { ar: "«مريم أبوطالب» فنانة تشكيلية تُحوِّل الإبداع إلى أسلوب حياة وتمنح الفن طابعًا وظيفيًا مع براند «أناقة»" },
+      outlet: { ar: "أخبار الجمهورية" },
+      date: "2025-05-31",
+      summary: { ar: "بكالوريوس الفنون الجميلة قسم الديكور من جامعة الإسكندرية، ومصممة منسوجات تُحوّل لوحاتها التجريدية إلى منتجات مع براند «أناقة»." },
+      image: "assets/img/articles/akhbar-profile.jpg",
+      url: "https://akhbaralgomhuria.com/%D9%85%D8%B1%D9%8A%D9%85-%D8%A3%D8%A8%D9%88%D8%B7%D8%A7%D9%84%D8%A8-%D9%81%D9%86%D8%A7%D9%86%D8%A9-%D8%AA%D8%B4%D9%83%D9%8A%D9%84%D9%8A%D8%A9-%D8%AA%D9%8F%D8%AD%D9%88%D9%90%D9%91%D9%84-%D8%A7/" },
+
+    { id: "video-deda", kind: "video",
+      title: { ar: "زهرة التحرير تحاور الفنانين والفنانات بمعرض بيت الفنون بأكاديمية DEDA ART ACADEMY بالإسكندرية" },
+      outlet: { ar: "جريدة زهرة التحرير (فيسبوك)" },
+      date: "2022-12-17",
+      summary: { ar: "فيديو من المعرض: حوار مع الفنانين والفنانات المشاركين، مدته 5:13." },
+      image: "assets/img/articles/video-deda.jpg",
+      url: "https://www.facebook.com/zahrateltahrir/videos/560514915448122/" }
   ],
 
   /* ---------- الكورسات / courses ------------------------------------
