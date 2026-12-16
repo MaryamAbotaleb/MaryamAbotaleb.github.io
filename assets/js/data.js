@@ -116,8 +116,8 @@ window.SITE = {
       title: { ar: "نقطة بيضا 2", en: "Untitled II" },
       category: "acrylic",
       image: "assets/img/paintings/p02.jpg",
-      size: "",
-      price: "",
+      size: "70×100 سم",
+      price: "3000",
       song: { title: { ar: "كايروكي — نقطة بيضا ٢", en: "Cairokee — A Drop of White 2" }, url: "https://youtu.be/H4FJJcNrMv0" },
       description: { ar: "", en: "" },
       year: ""
