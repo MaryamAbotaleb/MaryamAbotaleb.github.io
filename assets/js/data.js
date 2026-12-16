@@ -252,7 +252,7 @@ window.SITE = {
      القنوات الثلاث فقط. استبدل الروابط بروابط مريم الحقيقية. */
   contact: [
     { id: "whatsapp",  icon: "whatsapp",  label: { ar: "واتساب",  en: "WhatsApp" },
-      url: "https://wa.me/201000000000", handle: "+20 100 000 0000" },
+      url: "https://wa.me/201141100365", handle: "+20 114 110 0365" },
     { id: "instagram", icon: "instagram", label: { ar: "إنستجرام", en: "Instagram" },
       url: "https://www.instagram.com/", handle: "@maryamabotaleb" },
     { id: "facebook",  icon: "facebook",  label: { ar: "فيسبوك",  en: "Facebook" },
