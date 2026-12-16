@@ -266,10 +266,21 @@
     var host = document.getElementById("galleryGrid");
     if (!host) return;
     host.innerHTML = listed().map(function (p) {
-      return '<article class="card" data-cat="' + esc(p.category) + '">' +
-        '<a class="card__media" href="painting.html?id=' + encodeURIComponent(p.id) + '" aria-label="' + esc(tx(p.title)) + '">' +
-          artPic(p, "", "(max-width: 620px) 46vw, 22vw", ' loading="lazy" decoding="async"') +
-        "</a>" +
+      var songUrl = p.song && p.song.url ? p.song.url : "";
+      var songName = p.song && p.song.title ? tx(p.song.title) : "";
+      return '<article class="card reveal" data-cat="' + esc(p.category) + '">' +
+        '<div class="card__media">' +
+          '<a class="card__link" href="painting.html?id=' + encodeURIComponent(p.id) + '" aria-label="' + esc(tx(p.title)) + '">' +
+            artPic(p, "", "(max-width: 620px) 70vw, 26vw", ' loading="lazy" decoding="async"') +
+          "</a>" +
+          (songUrl
+            ? '<a class="card__play" href="' + esc(songUrl) + '" target="_blank" rel="noopener noreferrer"' +
+              ' aria-label="' + esc(songName || t("cta.song")) + '" title="' + esc(songName || t("cta.song")) + '">' +
+              '<svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></a>'
+            : "") +
+          '<span class="card__veil" aria-hidden="true"><b>' + esc(tx(p.title)) + "</b>" +
+            (songName ? "<i>" + esc(songName) + "</i>" : "") + "</span>" +
+        "</div>" +
         '<div class="card__body">' +
           '<h3 class="card__title"><a href="painting.html?id=' + encodeURIComponent(p.id) + '">' + esc(tx(p.title)) + "</a></h3>" +
           '<p class="card__cat"><span dir="ltr">' + esc(catName(p.category)) + "</span></p>" +
@@ -561,6 +572,114 @@
       }).join("") + "</div></section>";
   }
 
+  /* ---------------- ترندي: حركة وألوان ---------------- */
+  var REDUCED = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+
+  function splitCoverSign() {
+    var el = document.getElementById("coverSign");
+    if (!el || el.getAttribute("data-split")) return;
+    var text = (el.textContent || "").trim();
+    if (!text) return;
+    el.setAttribute("data-split", "1");
+    el.textContent = "";
+    for (var i = 0; i < text.length; i++) {
+      var ch = text.charAt(i);
+      var sp = document.createElement("span");
+      sp.className = "ch";
+      sp.textContent = ch === " " ? "\u00A0" : ch;
+      if (!REDUCED) sp.style.animationDelay = (0.3 + i * 0.05).toFixed(2) + "s";
+      el.appendChild(sp);
+    }
+  }
+
+  function revealOnScroll() {
+    var els = [].slice.call(document.querySelectorAll(".reveal"));
+    if (!els.length) return;
+    if (REDUCED || !("IntersectionObserver" in window)) {
+      els.forEach(function (e) { e.classList.add("is-in"); });
+      return;
+    }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { en.target.classList.add("is-in"); io.unobserve(en.target); }
+      });
+    }, { rootMargin: "0px 0px -6% 0px", threshold: 0.06 });
+    els.forEach(function (e) { io.observe(e); });
+  }
+
+  function markReveals() {
+    var sel = ".section__head, .row, .course, .article, .contact__card, .more__item";
+    [].slice.call(document.querySelectorAll(sel)).forEach(function (el) { el.classList.add("reveal"); });
+  }
+
+  function galleryRail() {
+    var rail = document.getElementById("galleryGrid");
+    if (!rail) return;
+    var down = false, startX = 0, startLeft = 0;
+    rail.addEventListener("pointerdown", function (e) {
+      if (e.pointerType === "touch") return;
+      if (e.target.closest("a")) return;
+      down = true; startX = e.clientX; startLeft = rail.scrollLeft;
+      rail.classList.add("is-dragging");
+    });
+    rail.addEventListener("pointermove", function (e) {
+      if (!down) return;
+      rail.scrollLeft = startLeft - (e.clientX - startX);
+    });
+    var end = function () { down = false; rail.classList.remove("is-dragging"); };
+    rail.addEventListener("pointerup", end);
+    rail.addEventListener("pointerleave", end);
+    rail.addEventListener("pointercancel", end);
+    rail.addEventListener("click", function (e) {
+      var link = e.target.closest(".card__link");
+      if (!link || !window.matchMedia("(hover: none)").matches) return;
+      var card = link.closest(".card");
+      if (card && !card.classList.contains("is-open")) {
+        e.preventDefault();
+        card.classList.add("is-open");
+      }
+    });
+  }
+
+  function applyPalette(img, root) {
+    try {
+      var n = 40, c = document.createElement("canvas");
+      c.width = n; c.height = n;
+      var ctx = c.getContext("2d");
+      ctx.drawImage(img, 0, 0, n, n);
+      var d = ctx.getImageData(0, 0, n, n).data;
+      var r = 0, g = 0, b = 0, count = 0, best = null, bestScore = -1;
+      for (var i = 0; i < d.length; i += 4) {
+        var R = d[i], G = d[i + 1], B = d[i + 2];
+        r += R; g += G; b += B; count++;
+        var mx = Math.max(R, G, B), mn = Math.min(R, G, B);
+        var score = (mx === 0 ? 0 : (mx - mn) / mx) * (mx / 255);
+        if (score > bestScore) { bestScore = score; best = [R, G, B]; }
+      }
+      if (!count) return;
+      r = Math.round(r / count); g = Math.round(g / count); b = Math.round(b / count);
+      var tint = function (w) {
+        return "rgb(" + [r, g, b].map(function (v) { return Math.round(v * w + 255 * (1 - w)); }).join(",") + ")";
+      };
+      var accent = best || [r, g, b];
+      root.style.setProperty("--pal-bg", tint(0.16));
+      root.style.setProperty("--pal-accent", "rgb(" + accent.join(",") + ")");
+      root.style.setProperty("--pal-deep", tint(0.5));
+    } catch (err) { /* الرسم مش قابل للقراءة — نسيب ألوان الموقع */ }
+  }
+
+  function paletteBoot() {
+    var root = document.querySelector(".painting-page");
+    if (!root) return;
+    var id = "";
+    try { id = new URLSearchParams(location.search).get("id") || ""; } catch (err) { id = ""; }
+    var p = (S.paintings || []).filter(function (x) { return x.id === id; })[0];
+    if (!p) return;
+    var probe = new Image();
+    probe.onload = function () { applyPalette(probe, root); };
+    probe.src = p.image;
+  }
+
   /* ---------------- boot ---------------- */
   function boot() {
     applyLang();
@@ -576,9 +695,15 @@
     renderCoursesCta();
     renderContact();
     renderSocialRail();
+    splitCoverSign();
+    galleryRail();
+    paletteBoot();
     renderAbout();
     renderFooter();
     renderPainting();
+    markReveals();
+    document.documentElement.classList.add("js-reveal");
+    revealOnScroll();
     applyFilter();
 
     var topbar = document.querySelector(".topbar");
