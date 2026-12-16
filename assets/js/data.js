@@ -42,7 +42,7 @@ window.SITE = {
 
     // مؤقتًا: صورة الهيرو لحد ما توصل صورة شخصية لمريم.
     portrait: {
-      image: "assets/img/cover.jpg",
+      image: "assets/img/portrait.jpg",
       alt: { ar: "صورة مريم أبوطالب", en: "Portrait of Maryam Abotaleb" }
     },
 

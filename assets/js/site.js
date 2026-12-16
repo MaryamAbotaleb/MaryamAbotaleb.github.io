@@ -350,19 +350,6 @@
     host.innerHTML = iconSvg("whatsapp") + "<span>" + esc(t("courses.book")) + "</span>";
   }
 
-  function renderWhatsappFab() {
-    if (document.querySelector(".wa-fab")) return;
-    var a = document.createElement("a");
-    a.className = "wa-fab";
-    a.href = waLink();
-    a.target = "_blank";
-    a.rel = "noopener noreferrer";
-    a.setAttribute("aria-label", t("wa.fab"));
-    a.setAttribute("title", t("wa.fab"));
-    a.innerHTML = iconSvg("whatsapp");
-    document.body.appendChild(a);
-  }
-
   function renderContact() {
     var host = document.getElementById("contactList");
     if (!host) return;
@@ -587,7 +574,6 @@
     renderArticles();
     renderCourses();
     renderCoursesCta();
-    renderWhatsappFab();
     renderContact();
     renderSocialRail();
     renderAbout();
