@@ -22,7 +22,7 @@ window.SITE = {
     demoMode: true,
 
     siteName: { ar: "مريم أبوطالب", en: "Maryam Abotaleb" },
-    nameBar: "MARYAM ABOTALEB",
+    nameBar: "Maryam Abotaleb",
 
     // الشعار: نسخة الرأس (الزهرة) ونسخة التذييل (اللوجو الكامل)
     logo: {

@@ -162,16 +162,16 @@ html[lang="ar"] .cover__hint { letter-spacing: 0; text-transform: none; font-siz
   margin-inline: auto; border-radius: 3px;
 }
 @font-face {
-  font-family: "Great Vibes";
-  src: url("../fonts/great-vibes-latin.woff2") format("woff2");
-  font-weight: 400; font-style: normal; font-display: swap;
+  font-family: "Dancing Script";
+  src: url("../fonts/dancing-script-latin.woff2") format("woff2");
+  font-weight: 500 700; font-style: normal; font-display: swap;
 }
 .namebar__name {
-  font-family: "Great Vibes", "Segoe Script", "Brush Script MT", cursive;
-  font-weight: 400;
-  font-size: clamp(26px, 5.4vw, 70px); padding-inline: clamp(8px, 1.6vw, 18px);
-  letter-spacing: .01em;
-  line-height: 1.1; text-transform: none; white-space: nowrap;
+  font-family: "Dancing Script", "Segoe Script", "Brush Script MT", cursive;
+  font-weight: 600;
+  font-size: clamp(26px, 5.4vw, 68px); padding-inline: clamp(8px, 1.6vw, 18px);
+  letter-spacing: .015em; word-spacing: .18em;
+  line-height: 1.2; text-transform: none; white-space: nowrap;
 }
 
 /* ---------- sections ---------- */
