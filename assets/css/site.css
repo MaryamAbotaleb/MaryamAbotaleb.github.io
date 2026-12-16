@@ -752,6 +752,7 @@ html[data-theme="dark"] .painting-page .btn--solid { box-shadow: 0 0 0 1px rgba(
 .themebtn[aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
 .themebtn:hover { border-color: var(--ink); }
 html[data-theme="dark"] .themebtn { color: var(--ink); }
+html[data-theme="dark"] .themebtn[aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
 
 /* ---------- الوضع الليلي ---------- */
 html[data-theme="dark"] {
