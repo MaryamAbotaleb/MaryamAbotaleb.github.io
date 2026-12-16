@@ -56,7 +56,7 @@ window.SITE = {
   /* ---------- ترتيب الأقسام (نفس ترتيب قائمة المنيو) -----------------
      Order of sections — also the order inside the ☰ menu. */
   sections: [
-    { id: "cover",      nav: { ar: "الغلاف",            en: "Cover" } },
+    { id: "cover",      nav: { ar: "الرئيسية",           en: "Home" } },
     { id: "categories", nav: { ar: "الفئات",            en: "Categories" } },
     { id: "gallery",    nav: { ar: "لوحات وأغانيها",     en: "Paintings & songs" } },
     { id: "prices",     nav: { ar: "اللوحات والأسعار",   en: "Paintings & prices" } },
