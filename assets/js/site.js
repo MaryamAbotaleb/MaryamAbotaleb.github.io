@@ -675,6 +675,16 @@
       root.style.setProperty("--pal-bg", tint(0.16));
       root.style.setProperty("--pal-bg-dark", "rgb(" + [r, g, b].map(function (v) { return Math.round(v * 0.22); }).join(",") + ")");
       root.style.setProperty("--pal-accent", "rgb(" + accent.join(",") + ")");
+      /* تباين مضمون: لون الزر غامق بما يكفي لنص أبيض، ونص التاب حسب سطوع الأكسنت */
+      var lum = function (c) {
+        var a = c.map(function (v) { v = v / 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); });
+        return 0.2126 * a[0] + 0.7152 * a[1] + 0.0722 * a[2];
+      };
+      var btn = [r, g, b].map(function (v) { return Math.round(v * 0.72); });
+      for (var k = 0; k < 26 && lum(btn) > 0.13; k++) { btn = btn.map(function (v) { return Math.round(v * 0.8); }); }
+      root.style.setProperty("--pal-btn", "rgb(" + btn.join(",") + ")");
+      root.style.setProperty("--pal-btn-ink", lum(btn) > 0.4 ? "#1a1714" : "#ffffff");
+      root.style.setProperty("--pal-accent-ink", lum(accent) > 0.34 ? "#1a1714" : "#ffffff");
       root.style.setProperty("--pal-deep", tint(0.5));
     } catch (err) { /* الرسم مش قابل للقراءة — نسيب ألوان الموقع */ }
   }
