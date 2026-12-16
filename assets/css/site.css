@@ -641,7 +641,7 @@ html[dir="rtl"] .scene--tshirt .shirt-bg::after { transform: translateX(50%); }
 
 /* ---------- زرار واتساب ثابت في كل صفحة ---------- */
 .wa-fab {
-  position: fixed; inset-inline-start: 14px;
+  position: fixed; left: 14px;
   bottom: calc(16px + env(safe-area-inset-bottom, 0px));
   z-index: 60; display: grid; place-items: center;
   width: 54px; height: 54px; border-radius: 50%;
@@ -652,6 +652,6 @@ html[dir="rtl"] .scene--tshirt .shirt-bg::after { transform: translateX(50%); }
 .wa-fab .icon { width: 27px; height: 27px; fill: currentColor; }
 .wa-fab:hover, .wa-fab:focus-visible { background: #188a4a; transform: translateY(-2px) scale(1.03); }
 @media (max-width: 720px) {
-  .wa-fab { width: 50px; height: 50px; inset-inline-start: 10px; }
+  .wa-fab { width: 50px; height: 50px; left: 10px; }
   .wa-fab .icon { width: 25px; height: 25px; }
 }
