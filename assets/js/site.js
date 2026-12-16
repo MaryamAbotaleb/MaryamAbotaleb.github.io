@@ -318,6 +318,30 @@
     }).join("");
   }
 
+  /* ---------- الشريط الاجتماعي العائم (الرئيسية فقط) ---------- */
+  function renderSocialRail() {
+    if (!document.getElementById("galleryGrid")) return;   // الرئيسية فقط
+    if (document.querySelector(".social-rail")) return;
+    var wanted = ["instagram", "facebook", "whatsapp"];
+    var items = [];
+    for (var w = 0; w < wanted.length; w++) {
+      for (var i = 0; i < S.contact.length; i++) {
+        if (S.contact[i].id === wanted[w]) { items.push(S.contact[i]); break; }
+      }
+    }
+    if (!items.length) return;
+    var nav = document.createElement("nav");
+    nav.className = "social-rail";
+    nav.setAttribute("aria-label", LANG === "ar" ? "حسابات مريم" : "Maryam's accounts");
+    nav.innerHTML = items.map(function (c) {
+      var label = tx(c.label);
+      return '<a class="social-rail__link social-rail__link--' + esc(c.id) + '" href="' + esc(c.url) + '"' +
+        ' target="_blank" rel="noopener noreferrer" aria-label="' + esc(label) + '" title="' + esc(label) + '">' +
+        iconSvg(c.icon) + "</a>";
+    }).join("");
+    document.body.appendChild(nav);
+  }
+
   function renderFooter() {
     var demo = document.getElementById("demoNote");
     if (demo) demo.hidden = !CFG.demoMode;
@@ -492,6 +516,7 @@
     renderArticles();
     renderCourses();
     renderContact();
+    renderSocialRail();
     renderAbout();
     renderFooter();
     renderPainting();
