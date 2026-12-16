@@ -434,7 +434,7 @@ html[lang="ar"] .course__h { letter-spacing: 0; text-transform: none; font-size:
 .stage__note { margin-top: 12px; font-size: 12.5px; color: var(--muted); }
 
 .stage {
-  position: relative; width: 100%; aspect-ratio: 4 / 3; max-height: 78vh;
+  position: relative; width: 100%; aspect-ratio: 4 / 3; max-height: 78vh; margin-inline: auto;
   background: var(--paper-2); border: 1px solid var(--line); overflow: hidden; border-radius: 2px;
 }
 .scene { position: absolute; inset: 0; }

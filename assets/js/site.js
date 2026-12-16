@@ -522,7 +522,10 @@
       var ar = probe.naturalWidth / probe.naturalHeight;
       stage.style.setProperty("--art-ratio", probe.naturalWidth + " / " + probe.naturalHeight);
       /* شكل المعاينة يتبع اللوحة نفسها بدل ٤:٣ ثابت، عشان مفيش فراغ عريض حوالين الإطار */
-      stage.style.aspectRatio = String(Math.min(1.45, Math.max(0.74, ar)));
+      var clamped = Math.min(1.45, Math.max(0.74, ar));
+      stage.style.aspectRatio = String(clamped);
+      /* عرض المعاينة يتقلّص مع الطول المسموح، فالإطار يملأ المساحة بدل فراغ على الجناب */
+      stage.style.maxWidth = "calc(78vh * " + clamped + ")";
     };
     probe.src = src;
   }
