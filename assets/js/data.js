@@ -58,8 +58,8 @@ window.SITE = {
     { id: "categories", nav: { ar: "الفئات",            en: "Categories" } },
     { id: "gallery",    nav: { ar: "لوحات وأغانيها",     en: "Paintings & songs" } },
     { id: "prices",     nav: { ar: "اللوحات والأسعار",   en: "Paintings & prices" } },
-    { id: "articles",   nav: { ar: "المقالات",          en: "Articles" } },
     { id: "courses",    nav: { ar: "الكورسات",          en: "Courses" } },
+    { id: "articles",   nav: { ar: "المقالات",          en: "Articles" } },
     { id: "contact",    nav: { ar: "التواصل",           en: "Contact" } },
     { id: "about",      nav: { ar: "عن مريم",           en: "About" } }
   ],
