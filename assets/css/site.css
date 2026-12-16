@@ -155,6 +155,11 @@ html[lang="ar"] .cover__hint { letter-spacing: 0; text-transform: none; font-siz
 
 /* ---------- 2 · التوقيع على صورة الغلاف ---------- */
 @font-face {
+  font-family: "Fraunces";
+  src: url("../fonts/fraunces-latin.woff2") format("woff2");
+  font-weight: 600 800; font-style: normal; font-display: swap;
+}
+@font-face {
   font-family: "Dancing Script";
   src: url("../fonts/dancing-script-latin.woff2") format("woff2");
   font-weight: 500 700; font-style: normal; font-display: swap;
@@ -347,9 +352,18 @@ html[lang="ar"] .course__h { letter-spacing: 0; text-transform: none; font-size:
 .contact__handle { font-size: 12px; color: var(--muted); }
 
 /* ---------- 9 · about ---------- */
-.about { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: clamp(22px, 4.5vw, 72px); align-items: start; }
-.about__img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; background: var(--paper-2); border-radius: 2px; }
-.about__text p { color: var(--ink-soft); margin-bottom: 1.05em; max-width: 62ch; font-size: clamp(15px, 1.1vw, 17px); }
+.about { display: block; text-align: center; }
+.about__eyebrow {
+  margin: 0; font-family: "Fraunces", "Bodoni Moda", Georgia, serif;
+  font-weight: 600; font-size: clamp(40px, 6.4vw, 92px); line-height: .95;
+  letter-spacing: .045em; text-transform: uppercase; color: var(--ink);
+}
+.about__q { font-size: clamp(19px, 2.1vw, 27px); font-weight: 500; line-height: 1.55; margin-top: clamp(12px, 2vh, 20px); }
+.about__text { margin-top: clamp(20px, 3.4vh, 38px); }
+.about__text p {
+  color: var(--ink-soft); margin: 0 auto 1.15em; max-width: 54ch;
+  font-size: clamp(15.5px, 1.15vw, 17.5px); line-height: 1.95; text-align: center;
+}
 .about__text p:last-child { margin-bottom: 0; }
 
 /* ---------- footer ---------- */
@@ -533,8 +547,6 @@ html[dir="rtl"] .scene--tshirt .shirt-bg::after { transform: translateX(50%); }
 
 @media (max-width: 900px) {
   .grid { columns: 3; }
-  .about { grid-template-columns: 1fr; }
-  .about__img { max-width: 340px; }
   .courses { grid-template-columns: 1fr; }
   .contact { grid-template-columns: 1fr; }
 }
@@ -554,7 +566,6 @@ html[dir="rtl"] .scene--tshirt .shirt-bg::after { transform: translateX(50%); }
   .circle__label { font-size: 10.5px; }
   .stage { aspect-ratio: 1 / 1; }
   .more__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .about__img { max-width: 300px; }
   .topbar { padding-block: 10px; }
   .topbar__actions { display: flex; align-items: center; gap: 10px; }
 .brand { display: inline-flex; align-items: center; text-decoration: none; }
