@@ -519,7 +519,10 @@
     var probe = new Image();
     probe.onload = function () {
       if (!probe.naturalWidth || !probe.naturalHeight) return;
+      var ar = probe.naturalWidth / probe.naturalHeight;
       stage.style.setProperty("--art-ratio", probe.naturalWidth + " / " + probe.naturalHeight);
+      /* شكل المعاينة يتبع اللوحة نفسها بدل ٤:٣ ثابت، عشان مفيش فراغ عريض حوالين الإطار */
+      stage.style.aspectRatio = String(Math.min(1.45, Math.max(0.74, ar)));
     };
     probe.src = src;
   }
@@ -675,6 +678,14 @@
       root.style.setProperty("--pal-bg", tint(0.16));
       root.style.setProperty("--pal-bg-dark", "rgb(" + [r, g, b].map(function (v) { return Math.round(v * 0.22); }).join(",") + ")");
       root.style.setProperty("--pal-accent", "rgb(" + accent.join(",") + ")");
+      /* الأكسنت للتاب: نغمّقه لحد ما النص الأبيض يعدّي ٤.٥:١ */
+      var acc = accent.slice();
+      for (var t = 0; t < 30; t++) {
+        var A = acc.map(function (v) { v = v / 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); });
+        if (0.2126 * A[0] + 0.7152 * A[1] + 0.0722 * A[2] <= 0.17) break;
+        acc = acc.map(function (v) { return Math.round(v * 0.88); });
+      }
+      root.style.setProperty("--pal-accent-tab", "rgb(" + acc.join(",") + ")");
       /* تباين مضمون: لون الزر غامق بما يكفي لنص أبيض، ونص التاب حسب سطوع الأكسنت */
       var lum = function (c) {
         var a = c.map(function (v) { v = v / 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); });

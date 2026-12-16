@@ -434,7 +434,7 @@ html[lang="ar"] .course__h { letter-spacing: 0; text-transform: none; font-size:
 .stage__note { margin-top: 12px; font-size: 12.5px; color: var(--muted); }
 
 .stage {
-  position: relative; width: 100%; aspect-ratio: 4 / 3;
+  position: relative; width: 100%; aspect-ratio: 4 / 3; max-height: 78vh;
   background: var(--paper-2); border: 1px solid var(--line); overflow: hidden; border-radius: 2px;
 }
 .scene { position: absolute; inset: 0; }
@@ -707,7 +707,7 @@ html.js-reveal .reveal { opacity: 0; transform: translateY(20px); transition: op
 html.js-reveal .reveal.is-in { opacity: 1; transform: none; }
 
 .painting-page { background: var(--pal-bg, var(--paper)); transition: background .8s var(--ease); }
-.painting-page .tab.is-active { background: var(--pal-accent, var(--pink)); border-color: var(--pal-accent, var(--pink)); color: var(--pal-accent-ink, #fff); }
+.painting-page .tab.is-active { background: var(--pal-accent-tab, var(--pink)); border-color: var(--pal-accent-tab, var(--pink)); color: #fff; }
 .painting-page .btn--solid { background: var(--pal-btn, var(--ink)); border-color: var(--pal-btn, var(--ink)); color: var(--pal-btn-ink, #fff); }
 .painting-page .btn--solid:hover { background: var(--pal-accent, var(--pink)); border-color: var(--pal-accent, var(--pink)); color: var(--pal-accent-ink, #fff); }
 html[data-theme="dark"] .painting-page .btn--solid { box-shadow: 0 0 0 1px rgba(255,255,255,.16); }
