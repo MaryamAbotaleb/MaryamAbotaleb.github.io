@@ -344,6 +344,23 @@
     document.body.appendChild(nav);
   }
 
+  /* الاسم بشكل توقيع: يصغّر الخط تلقائيًا لحد ما يملا الشريط من غير قص */
+  function fitNameBar() {
+    var el = document.querySelector(".namebar__name");
+    var bar = document.querySelector(".namebar");
+    if (!el || !bar) return;
+    var start = parseFloat(window.getComputedStyle(el).fontSize) || 40;
+    var avail = bar.clientWidth - 20;
+    var size = start;
+    el.style.fontSize = size + "px";
+    var guard = 0;
+    while (el.scrollWidth > avail && size > 12 && guard < 200) {
+      size -= 1;
+      el.style.fontSize = size + "px";
+      guard++;
+    }
+  }
+
   function renderFooter() {
     var demo = document.getElementById("demoNote");
     if (demo) demo.hidden = !CFG.demoMode;
@@ -523,6 +540,8 @@
     renderFooter();
     renderPainting();
     applyFilter();
+    fitNameBar();
+    window.addEventListener("resize", fitNameBar);
 
     var topbar = document.querySelector(".topbar");
     if (topbar) {

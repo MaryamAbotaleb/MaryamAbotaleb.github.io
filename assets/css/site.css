@@ -156,7 +156,7 @@ html[lang="ar"] .cover__hint { letter-spacing: 0; text-transform: none; font-siz
 /* ---------- 2 · name bar ---------- */
 .namebar {
   background: var(--ink); color: var(--paper); text-align: center;
-  padding-block: clamp(12px, 2.1vh, 22px);
+  padding-block: clamp(9px, 1.6vh, 15px);
   display: flex; align-items: center; justify-content: center;
   width: min(calc(100% - clamp(32px, 9vw, 170px)), 980px);
   margin-inline: auto; border-radius: 3px;
@@ -169,7 +169,7 @@ html[lang="ar"] .cover__hint { letter-spacing: 0; text-transform: none; font-siz
 .namebar__name {
   font-family: "Great Vibes", "Segoe Script", "Brush Script MT", cursive;
   font-weight: 400;
-  font-size: clamp(30px, 7vw, 92px); padding-inline: clamp(10px, 2vw, 24px);
+  font-size: clamp(26px, 5.4vw, 70px); padding-inline: clamp(8px, 1.6vw, 18px);
   letter-spacing: .01em;
   line-height: 1.1; text-transform: none; white-space: nowrap;
 }
@@ -202,7 +202,7 @@ html[lang="ar"] .eyebrow { letter-spacing: 0; text-transform: none; font-size: 1
 }
 .circle--image::before {
   content: ""; position: absolute; inset: 0; z-index: 1;
-  background: linear-gradient(180deg, rgba(20,18,15,.10) 0%, rgba(20,18,15,.42) 100%);
+  background: linear-gradient(180deg, rgba(20,18,15,0) 0%, rgba(20,18,15,.26) 100%);
   transition: opacity .3s var(--ease);
 }
 .circle--image .circle__label {
@@ -532,7 +532,7 @@ html[dir="rtl"] .scene--tshirt .shirt-bg::after { transform: translateX(50%); }
   .stage { aspect-ratio: 1 / 1; }
   .more__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .about__img { max-width: 300px; }
-  .namebar__name { letter-spacing: 0; font-size: clamp(26px, 8.6vw, 54px); }
+  .namebar__name { letter-spacing: 0; font-size: clamp(24px, 7.6vw, 44px); }
   .topbar { padding-block: 10px; }
   .topbar__actions { display: flex; align-items: center; gap: 10px; }
 .brand { display: inline-flex; align-items: center; text-decoration: none; }
