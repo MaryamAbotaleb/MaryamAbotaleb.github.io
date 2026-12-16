@@ -79,6 +79,17 @@
     var nodes = document.querySelectorAll("[data-i18n]");
     for (var i = 0; i < nodes.length; i++) nodes[i].textContent = t(nodes[i].getAttribute("data-i18n"));
 
+    var ttl = document.documentElement.getAttribute("data-i18n-title");
+    if (ttl) document.title = t(ttl);
+
+    var cta = document.getElementById("commissionCta");
+    if (cta) {
+      var cmsg = LANG === "ar"
+        ? "مرحبًا مريم، عايزة أطلب لوحة على مقاسي"
+        : "Hello Maryam, I would like to commission a painting.";
+      cta.href = "https://wa.me/201141100365?text=" + encodeURIComponent(cmsg);
+    }
+
     var labels = document.querySelectorAll("[data-i18n-label]");
     for (var j = 0; j < labels.length; j++) labels[j].setAttribute("aria-label", t(labels[j].getAttribute("data-i18n-label")));
   }
@@ -149,7 +160,9 @@
       if (!b) return;
       LANG = b.getAttribute("data-lang");
       try { localStorage.setItem("maryam-lang", LANG); } catch (err) {}
-      location.search = "?lang=" + LANG;
+      var u = new URL(location.href);
+      u.searchParams.set("lang", LANG);
+      location.href = u.toString();
     });
   }
 

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" data-i18n-title="meta.commission">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -7,7 +7,7 @@
 <meta name="description" content="اطلب لوحة خاصة من مريم أبوطالب: الفكرة والمقاس والخامة، والسعر حسب الطلب وحسب اللوحة.">
 <meta name="theme-color" content="#f7f4ee">
 <link rel="icon" href="assets/img/favicon.png" type="image/png">
-<link rel="stylesheet" href="assets/css/site.css?v=20261216q">
+<link rel="stylesheet" href="assets/css/site.css?v=20261216r">
 </head>
 <body>
 
@@ -18,27 +18,28 @@
     <img class="brand__logo" src="assets/img/logo-mark.png" alt="مريم أبوطالب" width="180" height="204">
   </a>
   <div class="topbar__actions">
-    <a class="btn btn--ghost" href="index.html">→ الرئيسية</a>
+    <div class="langswitch" id="langSwitch"></div>
+    <a class="btn btn--ghost" href="index.html" data-i18n="commission.back">→ الرئيسية</a>
   </div>
 </header>
 
 <main class="section" id="commission" style="padding-top: clamp(90px, 14vh, 140px);">
   <div class="wrap commission">
-    <p class="eyebrow">اطلب لوحة</p>
-    <h1 class="section__title">لوحة على مقاسك</h1>
-    <p class="commission__lead">لو حبيت لوحة معمولة لك أو لحد بتحبه، بنمشي الخطوات دي:</p>
+    <p class="eyebrow" data-i18n="commission.eyebrow">اطلب لوحة</p>
+    <h1 class="section__title" data-i18n="commission.title">لوحة على مقاسك</h1>
+    <p class="commission__lead" data-i18n="commission.lead">لو حبيت لوحة معمولة لك أو لحد بتحبه، بنمشي الخطوات دي:</p>
     <ol class="commission__steps">
-      <li>تبعتلي الفكرة أو الصورة المرجعية اللي في بالك، والمقاس اللي يناسب مكانك.</li>
-      <li>نتفق على الخامة والمقاس والمدة.</li>
-      <li>السعر بيتحدد حسب الطلب وحسب اللوحة، مش رقم ثابت.</li>
-      <li>أبدأ الشغل، وأبعتهولك لما يخلص.</li>
+      <li data-i18n="commission.step1">تبعتلي الفكرة أو الصورة المرجعية اللي في بالك، والمقاس اللي يناسب مكانك.</li>
+      <li data-i18n="commission.step2">نتفق على الخامة والمقاس والمدة.</li>
+      <li data-i18n="commission.step3">السعر بيتحدد حسب الطلب وحسب اللوحة، مش رقم ثابت.</li>
+      <li data-i18n="commission.step4">أبدأ الشغل، وأبعتهولك لما يخلص.</li>
     </ol>
-    <p class="commission__price">السعر حسب الطلب وحسب اللوحة.</p>
-    <a class="btn btn--solid commission__cta" href="https://wa.me/201141100365?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%20%D9%85%D8%B1%D9%8A%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%D8%A9%20%D8%A3%D8%B7%D9%84%D8%A8%20%D9%84%D9%88%D8%AD%D8%A9%20%D8%B9%D9%84%D9%89%20%D9%85%D9%82%D8%A7%D8%B3%D9%8A" target="_blank" rel="noopener noreferrer">اتواصل واتساب</a>
+    <p class="commission__price" data-i18n="commission.price">السعر حسب الطلب وحسب اللوحة.</p>
+    <a class="btn btn--solid commission__cta" id="commissionCta" href="https://wa.me/201141100365?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%20%D9%85%D8%B1%D9%8A%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%D8%A9%20%D8%A3%D8%B7%D9%84%D8%A8%20%D9%84%D9%88%D8%AD%D8%A9%20%D8%B9%D9%84%D9%89%20%D9%85%D9%82%D8%A7%D8%B3%D9%8A" target="_blank" rel="noopener noreferrer"><span data-i18n="commission.cta">اتواصل واتساب</span></a>
   </div>
 </main>
 
-<script src="assets/js/data.js?v=20261216q"></script>
-<script src="assets/js/site.js?v=20261216q"></script>
+<script src="assets/js/data.js?v=20261216r"></script>
+<script src="assets/js/site.js?v=20261216r"></script>
 </body>
 </html>

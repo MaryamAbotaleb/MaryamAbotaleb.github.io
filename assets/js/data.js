@@ -12,10 +12,10 @@ window.SITE = {
 
   /* ---------- إعدادات عامة / global settings ------------------------- */
   config: {
-    langReady: false, // النسخة الإنجليزية جاهزة لكن مخفية لحد ما مريم/زياد يوافقوا على نص "عن مريم" الإنجليزي
+    langReady: true, // النسخة الإنجليزية مفعّلة (زياد وافق على نص "عن مريم" الإنجليزي). اجعلها false لإخفاء المبدّل.
     // اللغات المفعّلة. أضف "en" عند جهوز الترجمة، ويظهر مبدّل اللغة تلقائيًا.
     // Enabled languages. Add "en" when the English copy is ready; the switcher appears on its own.
-    langs: ["ar"],
+    langs: ["ar", "en"],
     defaultLang: "ar",
 
     // نسخة تجريبية: تُظهر ملاحظة صغيرة في التذييل بأن المحتوى مؤقت. اجعلها false قبل النشر.
@@ -289,17 +289,32 @@ window.SITE = {
     // النص وصل من مريم عبر زياد — منقول حرفيًا كما هو، بدون تعديل أو ترجمة.
     paragraphs: [
       { ar: "مريم أبوطالب فنانة تشكيلية من مواليد عام 1997، تعيش وتعمل في الإسكندرية. تخرجت في كلية الفنون الجميلة، قسم الديكور، شعبة الفنون التعبيرية (سينما وتليفزيون ومسرح)، ثم اتجهت إلى العمل في مجال تصميم الأزياء وطباعة الأقمشة والمنسوجات.",
-        en: "مريم أبوطالب فنانة تشكيلية من مواليد عام 1997، تعيش وتعمل في الإسكندرية. تخرجت في كلية الفنون الجميلة، قسم الديكور، شعبة الفنون التعبيرية (سينما وتليفزيون ومسرح)، ثم اتجهت إلى العمل في مجال تصميم الأزياء وطباعة الأقمشة والمنسوجات." },
+        en: "Maryam Abotaleb is a visual artist born in 1997, living and working in Alexandria. She graduated from the Faculty of Fine Arts, Décor Department, Expressive Arts division (cinema, television and theatre), then went on to work in fashion design, textile printing and fabrics." },
       { ar: "بدأت علاقتها بالرسم منذ طفولتها، منذ اللحظة الأولى التي أمسكت فيها بالقلم. تعمل باستخدام الألوان الأكريليك والفن الرقمي، وتتمحور تجربتها الفنية حول تحويل الموسيقى إلى أشكال وألوان؛ إذ ترتبط كل لوحة بأغنية، وتحمل كل سلسلة فنية اسم الموسيقى التي كانت تستمع إليها أثناء رسمها.",
-        en: "بدأت علاقتها بالرسم منذ طفولتها، منذ اللحظة الأولى التي أمسكت فيها بالقلم. تعمل باستخدام الألوان الأكريليك والفن الرقمي، وتتمحور تجربتها الفنية حول تحويل الموسيقى إلى أشكال وألوان؛ إذ ترتبط كل لوحة بأغنية، وتحمل كل سلسلة فنية اسم الموسيقى التي كانت تستمع إليها أثناء رسمها." },
+        en: "Her relationship with drawing began in childhood, from the first moment she held a pencil. She works in acrylics and digital art, and her practice centres on turning music into shapes and colours: every painting is tied to a song, and each series carries the name of the music she was listening to while painting it." },
       { ar: "ترى مريم أن الفن صديق وفيّ وملاذ تلجأ إليه في مختلف لحظات حياتها، سواء في أوقات الفرح أو الحزن. ومن هذا المنطلق، لا تعكس أعمالها موضوعات خارجية بقدر ما تجسّد حالات شعورية وتجارب داخلية تعيشها وتترجمها بصريًا من خلال اللون والشكل.",
-        en: "ترى مريم أن الفن صديق وفيّ وملاذ تلجأ إليه في مختلف لحظات حياتها، سواء في أوقات الفرح أو الحزن. ومن هذا المنطلق، لا تعكس أعمالها موضوعات خارجية بقدر ما تجسّد حالات شعورية وتجارب داخلية تعيشها وتترجمها بصريًا من خلال اللون والشكل." }
+        en: "Maryam sees art as a loyal friend and a refuge she turns to in every moment of her life, in joy and in sadness. Her work does not reflect outside subjects so much as embody states of feeling and inner experience, translated visually through colour and form." }
     ]
   },
 
   /* ---------- نصوص الواجهة / interface strings ---------------------- */
   i18n: {
     ar: {
+      "featured.commission": "اطلب لوحة على مقاسك ←",
+      "about.q": "مين هي مريم ابوطالب؟",
+      "commission.eyebrow": "اطلب لوحة",
+      "commission.title": "لوحة على مقاسك",
+      "commission.lead": "لو حبيت لوحة معمولة لك أو لحد بتحبه، بنمشي الخطوات دي:",
+      "commission.step1": "تبعتلي الفكرة أو الصورة المرجعية اللي في بالك، والمقاس اللي يناسب مكانك.",
+      "commission.step2": "نتفق على الخامة والمقاس والمدة.",
+      "commission.step3": "السعر بيتحدد حسب الطلب وحسب اللوحة، مش رقم ثابت.",
+      "commission.step4": "أبدأ الشغل، وأبعتهولك لما يخلص.",
+      "commission.price": "السعر حسب الطلب وحسب اللوحة.",
+      "commission.cta": "اتواصل واتساب",
+      "commission.back": "→ الرئيسية",
+      "meta.home": "مريم أبوطالب — فنانة تشكيلية",
+      "meta.painting": "لوحة — مريم أبوطالب",
+      "meta.commission": "اطلب لوحة — مريم أبوطالب",
       "cover.hint": "",
       "featured.eyebrow": "لوحة الأسبوع",
       "featured.cta": "شاهد اللوحة",
@@ -353,6 +368,21 @@ window.SITE = {
       "cat.soon": "اللوحات الأولى في الفئة دي هتتضاف هنا قريبًا."
     },
     en: {
+      "featured.commission": "Commission a painting →",
+      "about.q": "Who is Maryam Abotaleb?",
+      "commission.eyebrow": "Commission",
+      "commission.title": "A painting made for you",
+      "commission.lead": "If you would like a painting made for you, or for someone you love, here is how it works:",
+      "commission.step1": "Send me the idea or the reference image you have in mind, and the size that suits your space.",
+      "commission.step2": "We agree on the material, the size and the timeline.",
+      "commission.step3": "The price depends on the request and the painting; it is not a fixed number.",
+      "commission.step4": "I start the work and send it to you when it is done.",
+      "commission.price": "The price depends on the request and the painting.",
+      "commission.cta": "Message on WhatsApp",
+      "commission.back": "← Home",
+      "meta.home": "Maryam Abotaleb — Visual Artist",
+      "meta.painting": "Painting — Maryam Abotaleb",
+      "meta.commission": "Commission a painting — Maryam Abotaleb",
       "cover.hint": "",
       "featured.eyebrow": "Painting of the week",
       "featured.cta": "View the painting",
