@@ -160,8 +160,8 @@ window.SITE = {
       title: { ar: "دورك جاي", en: "Untitled VI" },
       category: "acrylic",
       image: "assets/img/paintings/p06.jpg",
-      size: "",
-      price: "",
+      size: "50×70 سم",
+      price: "2500",
       song: { title: { ar: "", en: "" }, url: "" },
       description: { ar: "", en: "" },
       year: ""
