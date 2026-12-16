@@ -765,6 +765,7 @@ html[data-theme="dark"] {
   --line: #332e27;
 }
 html[data-theme="dark"] body { background: var(--paper); color: var(--ink); }
+html[data-theme="dark"] .painting-page { background: var(--pal-bg-dark, #141210); }
 html[data-theme="dark"] .cover__hint { color: var(--ink); }
 html[data-theme="dark"] .ctable thead th { background: var(--paper-2); }
 html[data-theme="dark"] .frame { background: #262320; border-color: #3a352d; }

@@ -670,6 +670,7 @@
       };
       var accent = best || [r, g, b];
       root.style.setProperty("--pal-bg", tint(0.16));
+      root.style.setProperty("--pal-bg-dark", "rgb(" + [r, g, b].map(function (v) { return Math.round(v * 0.22); }).join(",") + ")");
       root.style.setProperty("--pal-accent", "rgb(" + accent.join(",") + ")");
       root.style.setProperty("--pal-deep", tint(0.5));
     } catch (err) { /* الرسم مش قابل للقراءة — نسيب ألوان الموقع */ }
