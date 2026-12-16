@@ -1,0 +1,348 @@
+/* =====================================================================
+   مريم أبوطالب — بيانات الموقع
+   Maryam Abotaleb — site data
+   ---------------------------------------------------------------------
+   هذا هو الملف الوحيد الذي تُعدّل فيه المحتوى.
+   This is the only file you edit to change content.
+   إضافة لوحة = نسخ عنصر داخل paintings وتغيير قيمه.
+   Adding a painting = copy one object inside `paintings` and edit it.
+   ===================================================================== */
+
+window.SITE = {
+
+  /* ---------- إعدادات عامة / global settings ------------------------- */
+  config: {
+    // اللغات المفعّلة. أضف "en" عند جهوز الترجمة، ويظهر مبدّل اللغة تلقائيًا.
+    // Enabled languages. Add "en" when the English copy is ready; the switcher appears on its own.
+    langs: ["ar"],
+    defaultLang: "ar",
+
+    // نسخة تجريبية: تُظهر ملاحظة صغيرة في التذييل بأن المحتوى مؤقت. اجعلها false قبل النشر.
+    // Demo build: shows a small note in the footer that content is provisional. Set false before publishing.
+    demoMode: true,
+
+    siteName: { ar: "مريم أبوطالب", en: "Maryam Abotaleb" },
+    nameBar: "MARYAM ABOTALEB",
+
+    // الشعار: نسخة الرأس (الزهرة) ونسخة التذييل (اللوجو الكامل)
+    logo: {
+      header: "assets/img/logo-mark.png",
+      full: "assets/img/logo.png",
+      alt: { ar: "شعار مريم أبوطالب", en: "Maryam Abotaleb logo" }
+    },
+    favicon: "assets/img/favicon.png",
+
+    // صورة الغلاف: نقطة التركيز تحفظ مريم والحامل ظاهرين على الديسكتوب والموبايل.
+    // object-position — desktop: أفقية ثم رأسية، mobile: نفس الترتيب.
+    cover: {
+      image: "assets/img/cover.jpg",
+      alt: { ar: "مريم أبوطالب بجوار حامل اللوحة", en: "Maryam Abotaleb beside her easel" },
+      position: { desktop: "50% 92%", mobile: "56% 50%" }
+    },
+
+    portrait: {
+      image: "assets/img/portrait.jpg",
+      alt: { ar: "صورة مريم أبوطالب", en: "Portrait of Maryam Abotaleb" }
+    },
+
+    currency: { ar: "ج.م", en: "EGP" },
+
+    // رابط الموقع المنشور (يُستخدم في وسوم المشاركة)
+    baseUrl: "https://maryamabotaleb.github.io/"
+  },
+
+  /* ---------- ترتيب الأقسام (نفس ترتيب قائمة المنيو) -----------------
+     Order of sections — also the order inside the ☰ menu. */
+  sections: [
+    { id: "cover",      nav: { ar: "الغلاف",            en: "Cover" } },
+    { id: "name",       nav: { ar: "الاسم",             en: "Name" } },
+    { id: "categories", nav: { ar: "الفئات",            en: "Categories" } },
+    { id: "gallery",    nav: { ar: "لوحات وأغانيها",     en: "Paintings & songs" } },
+    { id: "prices",     nav: { ar: "اللوحات والأسعار",   en: "Paintings & prices" } },
+    { id: "articles",   nav: { ar: "المقالات",          en: "Articles" } },
+    { id: "courses",    nav: { ar: "الكورسات",          en: "Courses" } },
+    { id: "contact",    nav: { ar: "التواصل",           en: "Contact" } },
+    { id: "about",      nav: { ar: "عن مريم",           en: "About" } }
+  ],
+
+  /* ---------- الفئات / categories ----------------------------------- */
+  // name بالحروف اللاتينية كما في المواصفات (تبقى كما هي في النسختين).
+  categories: [
+    { id: "acrylic",     name: "Acrylic on canvas" },
+    { id: "digital",     name: "Digital painting Photoshop" },
+    { id: "illustrator", name: "Illustrator" },
+    { id: "ai",          name: "Ai" }
+  ],
+
+  /* ---------- إعدادات المعاينة السبعة / the seven preview settings ----
+     المعاينة تغيّر الإعداد فقط. لا تُعدّل هذه القائمة إلا إذا تغيّر العدد. */
+  scenes: [
+    { id: "wall",    label: { ar: "حائط",     en: "Wall" } },
+    { id: "console", label: { ar: "كونسول",   en: "Console" } },
+    { id: "bag",     label: { ar: "شنطة",     en: "Tote bag" } },
+    { id: "tshirt",  label: { ar: "تي شيرت",  en: "T-shirt" } },
+    { id: "rug",     label: { ar: "سجادة",    en: "Rug" } },
+    { id: "sheet",   label: { ar: "ملاية",    en: "Bed sheet" } },
+    { id: "cushion", label: { ar: "كوشن",     en: "Cushion" } }
+  ],
+
+  /* ---------- اللوحات / paintings -----------------------------------
+     الحقول:
+       id            معرّف فريد بلا مسافات (يُستخدم في رابط صفحة اللوحة)
+       title         اسم اللوحة
+       category      id من قائمة categories فوق
+       image         مسار الصورة (ضع الملف في assets/img/paintings/)
+       size          المقاس
+       price         السعر (نص، بدون عملة)
+       song          { title, url } — لينك الأغنية، يفتح في تاب جديد
+       description   وصف قصير
+       year          السنة (اختياري، اتركه "" لإخفائه)
+       featured      اختياري: true لإبراز اللوحة في الشبكة
+  */
+  paintings: [
+    {
+      id: "p01",
+      title: { ar: "كيفي كدة", en: "Untitled I" },
+      category: "acrylic",
+      image: "assets/img/paintings/p01.jpg",
+      size: "",
+      price: "",
+      song: { title: { ar: "", en: "" }, url: "" },
+      description: { ar: "", en: "" },
+      year: ""
+    },
+    {
+      id: "p02",
+      title: { ar: "نقطة بيضا 2", en: "Untitled II" },
+      category: "acrylic",
+      image: "assets/img/paintings/p02.jpg",
+      size: "",
+      price: "",
+      song: { title: { ar: "كايروكي — نقطة بيضا ٢", en: "Cairokee — A Drop of White 2" }, url: "https://youtu.be/H4FJJcNrMv0" },
+      description: { ar: "", en: "" },
+      year: ""
+    },
+    {
+      id: "p03",
+      title: { ar: "مربوط باستيك", en: "Untitled III" },
+      category: "acrylic",
+      image: "assets/img/paintings/p03.jpg",
+      size: "",
+      price: "",
+      song: { title: { ar: "", en: "" }, url: "" },
+      description: { ar: "", en: "" },
+      year: ""
+    },
+    {
+      id: "p04",
+      title: { ar: "هاتلنا بالباقي لبان", en: "Untitled IV" },
+      category: "acrylic",
+      image: "assets/img/paintings/p04.jpg",
+      size: "",
+      price: "",
+      song: { title: { ar: "", en: "" }, url: "" },
+      description: { ar: "", en: "" },
+      year: ""
+    },
+    {
+      id: "p05",
+      title: { ar: "بسرح و اتوه", en: "Untitled V" },
+      category: "acrylic",
+      image: "assets/img/paintings/p05.jpg",
+      size: "",
+      price: "",
+      song: { title: { ar: "", en: "" }, url: "" },
+      description: { ar: "", en: "" },
+      year: ""
+    },
+    {
+      id: "p06",
+      title: { ar: "دورك جاي", en: "Untitled VI" },
+      category: "acrylic",
+      image: "assets/img/paintings/p06.jpg",
+      size: "",
+      price: "",
+      song: { title: { ar: "", en: "" }, url: "" },
+      description: { ar: "", en: "" },
+      year: ""
+    },
+    {
+      id: "p07",
+      title: { ar: "القلب اشتكى", en: "Untitled VII" },
+      category: "acrylic",
+      image: "assets/img/paintings/p07.jpg",
+      size: "",
+      price: "",
+      song: { title: { ar: "", en: "" }, url: "" },
+      description: { ar: "", en: "" },
+      year: ""
+    },
+    {
+      id: "p08",
+      title: { ar: "21 ويجز", en: "Untitled VIII" },
+      category: "acrylic",
+      image: "assets/img/paintings/p08.jpg",
+      size: "",
+      price: "",
+      song: { title: { ar: "", en: "" }, url: "" },
+      description: { ar: "", en: "" },
+      year: ""
+    },
+    {
+      id: "p09",
+      title: { ar: "انا نجم", en: "Untitled IX" },
+      category: "acrylic",
+      image: "assets/img/paintings/p09.jpg",
+      size: "",
+      price: "",
+      song: { title: { ar: "", en: "" }, url: "" },
+      description: { ar: "", en: "" },
+      year: ""
+    }
+  ],
+
+  /* ---------- المقالات / articles ----------------------------------- */
+  articles: [
+    { title: { ar: "عنوان المقال الأول — مؤقت", en: "Article title one — placeholder" },
+      outlet: { ar: "اسم الجريدة", en: "Newspaper name" },
+      url: "https://example.com/", date: "" },
+    { title: { ar: "عنوان المقال الثاني — مؤقت", en: "Article title two — placeholder" },
+      outlet: { ar: "اسم الجريدة", en: "Newspaper name" },
+      url: "https://example.com/", date: "" },
+    { title: { ar: "عنوان المقال الثالث — مؤقت", en: "Article title three — placeholder" },
+      outlet: { ar: "اسم الجريدة", en: "Newspaper name" },
+      url: "https://example.com/", date: "" }
+  ],
+
+  /* ---------- الكورسات / courses ------------------------------------
+     materials = الخامات، modes = طرق الحضور، meta = سطور إضافية (مواعيد، سعر، مكان).
+     أي قائمة فارغة تُخفى تلقائيًا. */
+  courses: [
+    {
+      id: "kids",
+      title: { ar: "كورس الأطفال", en: "Kids course" },
+      intro: { ar: "خامات وأساسيات الرسم للأطفال، خطوة بخطوة.", en: "Materials and drawing basics for children." },
+      materials: ["رصاص", "ألوان خشب", "ألوان جواش", "Acrylic", "soft pastels", "oil pastels"],
+      modes: ["أونلاين", "حضوري", "برايفت", "جروب"],
+      meta: [{ ar: "المواعيد والأسعار: تُعلن قريبًا.", en: "Schedule and price: to be announced." }]
+    },
+    {
+      id: "adults",
+      title: { ar: "كورس الكبار", en: "Adults course" },
+      intro: { ar: "مسار للكبار في الرسم والتلوين بخامات مختلفة.", en: "A track for adults in drawing and painting." },
+      materials: ["رصاص", "gouache", "acrylic", "mixed media"],
+      modes: ["أونلاين", "حضوري", "برايفت", "جروب"],
+      meta: [{ ar: "المواعيد والأسعار: تُعلن قريبًا.", en: "Schedule and price: to be announced." }]
+    }
+  ],
+
+  /* ---------- التواصل / contact -------------------------------------
+     القنوات الثلاث فقط. استبدل الروابط بروابط مريم الحقيقية. */
+  contact: [
+    { id: "whatsapp",  icon: "whatsapp",  label: { ar: "واتساب",  en: "WhatsApp" },
+      url: "https://wa.me/201000000000", handle: "+20 100 000 0000" },
+    { id: "instagram", icon: "instagram", label: { ar: "إنستجرام", en: "Instagram" },
+      url: "https://www.instagram.com/", handle: "@maryamabotaleb" },
+    { id: "facebook",  icon: "facebook",  label: { ar: "فيسبوك",  en: "Facebook" },
+      url: "https://www.facebook.com/", handle: "Maryam Abotaleb" }
+  ],
+
+  /* ---------- عن مريم / about ---------------------------------------
+     النص ترسله مريم بنفسها. الفقرات أدناه أماكن محجوزة وليست سيرة مكتوبة. */
+  about: {
+    paragraphs: [
+      { ar: "الدراسة والمؤهل — يُكتب هنا نص مريم.", en: "Education — Maryam's text goes here." },
+      { ar: "الخبرة — يُكتب هنا نص مريم.", en: "Experience — Maryam's text goes here." },
+      { ar: "الحياة الفنية — يُكتب هنا نص مريم.", en: "Artistic life — Maryam's text goes here." },
+      { ar: "أهمية الفن عندها — يُكتب هنا نص مريم.", en: "What art means to her — Maryam's text goes here." }
+    ]
+  },
+
+  /* ---------- نصوص الواجهة / interface strings ---------------------- */
+  i18n: {
+    ar: {
+      "cover.hint": "اسحب للأسفل",
+      "nav.menu": "القائمة",
+      "nav.close": "إغلاق",
+      "nav.skip": "تخطَّ إلى المحتوى",
+      "nav.home": "الرئيسية",
+      "cat.eyebrow": "الفئات",
+      "cat.hint": "اضغط على الفئة لعرض لوحاتها، واضغط مرة أخرى لعرض الكل.",
+      "gallery.title": "لوحات وأغانيها",
+      "gallery.sub": "كل لوحة مع الأغنية التي عملت عليها.",
+      "prices.title": "اللوحات والأسعار",
+      "prices.sub": "اضغط على اللوحة لتشاهدها على الحائط وعلى الكونسول وعلى الشنطة وغيرها.",
+      "articles.title": "مقالات",
+      "articles.sub": "مقالات نُشرت في جريدة إلكترونية.",
+      "courses.title": "الكورسات",
+      "courses.sub": "كورس للأطفال وكورس للكبار.",
+      "courses.materials": "الخامات",
+      "courses.modes": "طرق الحضور",
+      "courses.book": "احجز أو تواصل",
+      "contact.title": "التواصل",
+      "contact.sub": "للطلب أو الاستفسار، تواصل مباشرة.",
+      "about.title": "عن مريم أبوطالب",
+      "cta.song": "الأغنية",
+      "cta.view": "اللوحة",
+      "cta.preview": "معاينة",
+      "cta.article": "اقرأ المقال",
+      "painting.back": "رجوع إلى الرئيسية",
+      "painting.category": "الفئة",
+      "painting.size": "المقاس",
+      "painting.price": "السعر",
+      "price.onRequest": "السعر عند الطلب",
+      "song.tbd": "يُضاف قريبًا",
+      "painting.song": "الأغنية",
+      "painting.preview": "معاينة على",
+      "painting.previewNote": "المعاينة تغيّر الإعداد فقط، والرسم نفسه لا يتغيّر.",
+      "painting.order": "اطلب هذه اللوحة",
+      "painting.notFound": "اللوحة غير موجودة.",
+      "painting.more": "لوحات أخرى",
+      "footer.demo": "نسخة تجريبية: الصور والأسعار والمحتوى مؤقتة.",
+      "footer.rights": "جميع الحقوق محفوظة",
+      "empty.filter": "لا توجد لوحات في هذه الفئة."
+    },
+    en: {
+      "cover.hint": "Scroll",
+      "nav.menu": "Menu",
+      "nav.close": "Close",
+      "nav.skip": "Skip to content",
+      "nav.home": "Home",
+      "cat.eyebrow": "Categories",
+      "cat.hint": "Tap a category to show its paintings; tap again to show all.",
+      "gallery.title": "Paintings & their songs",
+      "gallery.sub": "Each painting with the song it was made on.",
+      "prices.title": "Paintings & prices",
+      "prices.sub": "Tap a painting to see it on a wall, a console, a bag and more.",
+      "articles.title": "Articles",
+      "articles.sub": "Articles published in an online newspaper.",
+      "courses.title": "Courses",
+      "courses.sub": "A course for children and one for adults.",
+      "courses.materials": "Materials",
+      "courses.modes": "Attendance",
+      "courses.book": "Book or get in touch",
+      "contact.title": "Contact",
+      "contact.sub": "For orders or questions, get in touch directly.",
+      "about.title": "About Maryam Abotaleb",
+      "cta.song": "Song",
+      "cta.view": "Painting",
+      "cta.preview": "Preview",
+      "cta.article": "Read article",
+      "painting.back": "Back to home",
+      "painting.category": "Category",
+      "painting.size": "Size",
+      "painting.price": "Price",
+      "price.onRequest": "Price on request",
+      "song.tbd": "To be added",
+      "painting.song": "Song",
+      "painting.preview": "Preview on",
+      "painting.previewNote": "The preview changes the setting only; the artwork never changes.",
+      "painting.order": "Order this painting",
+      "painting.notFound": "Painting not found.",
+      "painting.more": "More paintings",
+      "footer.demo": "Demo build: images, prices and copy are provisional.",
+      "footer.rights": "All rights reserved",
+      "empty.filter": "No paintings in this category."
+    }
+  }
+};

@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مريم أبوطالب — فنانة تشكيلية</title>
+<meta name="description" content="لوحات مريم أبوطالب، مقالاتها، وكورسات الرسم للأطفال والكبار. Acrylic on canvas · Digital painting · Illustrator · Ai">
+<meta name="theme-color" content="#f7f4ee">
+<link rel="icon" id="favicon" href="assets/img/favicon.png" type="image/png">
+<link rel="icon" href="assets/img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="preload" as="image" href="assets/img/cover.jpg" fetchpriority="high">
+<link rel="stylesheet" href="assets/css/site.css">
+<meta property="og:title" content="مريم أبوطالب — فنانة تشكيلية">
+<meta property="og:description" content="لوحات، مقالات، وكورسات رسم.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="assets/img/cover.jpg">
+</head>
+<body>
+
+<a class="skip" href="#sec-gallery" data-i18n="nav.skip">تخطَّ إلى المحتوى</a>
+
+<header class="topbar">
+  <a class="brand" href="index.html" id="brandLink">
+    <img class="brand__logo" id="brandLogo" src="assets/img/logo-mark.png" alt="مريم أبوطالب" width="180" height="204">
+  </a>
+  <div class="topbar__actions">
+    <div class="langswitch" id="langSwitch"></div>
+    <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="menu">
+      <span class="menu-btn__glyph" aria-hidden="true">☰</span>
+      <span data-i18n="nav.menu">القائمة</span>
+    </button>
+  </div>
+</header>
+
+<div class="menu" id="menu" hidden>
+  <div class="menu__head">
+    <span class="menu__title" data-i18n="nav.menu">القائمة</span>
+    <button class="menu__close" id="menuClose" type="button">
+      <span data-i18n="nav.close">إغلاق</span>
+    </button>
+  </div>
+  <nav aria-label="أقسام الموقع">
+    <ul class="menu__list" id="menuList"></ul>
+  </nav>
+</div>
+
+<main id="main">
+
+  <!-- 1 · صورة الغلاف -->
+  <section class="cover" id="sec-cover">
+    <img class="cover__img" id="coverImg" src="assets/img/cover.jpg" alt="صورة الغلاف" fetchpriority="high" decoding="async">
+    <p class="cover__hint" data-i18n="cover.hint">اسحب للأسفل</p>
+  </section>
+
+  <!-- 2 · شريط الاسم -->
+  <section class="namebar" id="sec-name">
+    <h1 class="namebar__name" id="nameBar">MARYAM ABOTALEB</h1>
+  </section>
+
+  <!-- 3 · دوائر الفئات -->
+  <section class="section" id="sec-categories">
+    <div class="wrap">
+      <div class="section__head">
+        <h2 class="section__title" data-i18n="cat.eyebrow">الفئات</h2>
+      </div>
+      <div class="circles" id="categoryList"></div>
+      <p class="hint" id="categoryHint" data-i18n="cat.hint">اضغط على الفئة لعرض لوحاتها، واضغط مرة أخرى لعرض الكل.</p>
+    </div>
+  </section>
+
+  <!-- 4 · اللوحات مع لينكات الأغاني -->
+  <section class="section" id="sec-gallery">
+    <div class="wrap">
+      <div class="section__head">
+        <h2 class="section__title" data-i18n="gallery.title">لوحات وأغانيها</h2>
+        <p class="section__sub" data-i18n="gallery.sub">كل لوحة مع الأغنية التي عملت عليها.</p>
+      </div>
+      <div class="grid" id="galleryGrid"></div>
+      <p class="empty-filter" id="emptyFilter" hidden data-i18n="empty.filter">لا توجد لوحات في هذه الفئة.</p>
+    </div>
+  </section>
+
+  <!-- 5 · اللوحات بالأسعار -->
+  <section class="section" id="sec-prices">
+    <div class="wrap">
+      <div class="section__head">
+        <h2 class="section__title" data-i18n="prices.title">اللوحات والأسعار</h2>
+        <p class="section__sub" data-i18n="prices.sub">اضغط على اللوحة لتشاهدها على الحائط وعلى الكونسول وعلى الشنطة وغيرها.</p>
+      </div>
+      <ul class="rows" id="priceList"></ul>
+    </div>
+  </section>
+
+  <!-- 6 · المقالات -->
+  <section class="section" id="sec-articles">
+    <div class="wrap">
+      <div class="section__head">
+        <h2 class="section__title" data-i18n="articles.title">مقالات</h2>
+        <p class="section__sub" data-i18n="articles.sub">مقالات نُشرت في جريدة إلكترونية.</p>
+      </div>
+      <ul class="articles" id="articleList"></ul>
+    </div>
+  </section>
+
+  <!-- 7 · الكورسات -->
+  <section class="section" id="sec-courses">
+    <div class="wrap">
+      <div class="section__head">
+        <h2 class="section__title" data-i18n="courses.title">الكورسات</h2>
+        <p class="section__sub" data-i18n="courses.sub">كورس للأطفال وكورس للكبار.</p>
+      </div>
+      <div class="courses" id="courseList"></div>
+    </div>
+  </section>
+
+  <!-- 8 · التواصل -->
+  <section class="section" id="sec-contact">
+    <div class="wrap">
+      <div class="section__head">
+        <h2 class="section__title" data-i18n="contact.title">التواصل</h2>
+        <p class="section__sub" data-i18n="contact.sub">للطلب أو الاستفسار، تواصل مباشرة.</p>
+      </div>
+      <ul class="contact" id="contactList"></ul>
+    </div>
+  </section>
+
+  <!-- 9 · عن مريم -->
+  <section class="section" id="sec-about">
+    <div class="wrap">
+      <div class="section__head">
+        <h2 class="section__title" data-i18n="about.title">عن مريم أبوطالب</h2>
+      </div>
+      <div class="about">
+        <img class="about__img" id="aboutImg" src="assets/img/portrait.jpg" alt="صورة مريم أبوطالب" loading="lazy" decoding="async">
+        <div class="about__text" id="aboutText"></div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap footer__inner">
+    <div class="footer__brand">
+      <img class="footer__logo" id="brandLogoFull" src="assets/img/logo.png" alt="Maryam Abotaleb" loading="lazy" width="300" height="368">
+    </div>
+    <p class="footer__meta">
+      <span>© <span id="year">2026</span> <span data-i18n="footer.rights">جميع الحقوق محفوظة</span></span>
+    </p>
+  </div>
+  <p class="wrap footer__demo" id="demoNote" hidden data-i18n="footer.demo">نسخة تجريبية: الصور والأسعار والمحتوى مؤقتة.</p>
+</footer>
+
+<noscript>
+  <p style="padding:24px;text-align:center">هذا الموقع يحتاج JavaScript لعرض اللوحات والمقالات.</p>
+</noscript>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/site.js"></script>
+</body>
+</html>
