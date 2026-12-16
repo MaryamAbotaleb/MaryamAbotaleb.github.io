@@ -247,13 +247,28 @@
     return S.paintings.filter(function (p) { return !p.hidden; });
   }
 
+  /* صورة الرسم: WebP مع بديل JPEG وsrcset، وبنسبتها الحقيقية (w/h) حتى لا يظهر أي هامش حول العمل. */
+  function artPic(p, cls, sizes, attrs) {
+    var base = String(p.image || "").replace(/\.jpg$/i, "");
+    var w = p.w || 1600, h = p.h || 1600;
+    var sz = sizes || "100vw";
+    var webp = base + "-800.webp 800w, " + base + ".webp " + w + "w";
+    var jpg = base + "-800.jpg 800w, " + base + ".jpg " + w + "w";
+    return "<picture>" +
+      '<source type="image/webp" srcset="' + webp + '" sizes="' + sz + '">' +
+      "<img" + (cls ? ' class="' + cls + '"' : "") +
+      ' src="' + esc(base) + '.jpg" srcset="' + jpg + '" sizes="' + sz + '"' +
+      ' width="' + w + '" height="' + h + '" alt="' + esc(tx(p.title)) + '"' + (attrs || "") + ">" +
+      "</picture>";
+  }
+
   function renderGallery() {
     var host = document.getElementById("galleryGrid");
     if (!host) return;
     host.innerHTML = listed().map(function (p) {
       return '<article class="card" data-cat="' + esc(p.category) + '">' +
         '<a class="card__media" href="painting.html?id=' + encodeURIComponent(p.id) + '" aria-label="' + esc(tx(p.title)) + '">' +
-          '<img src="' + esc(p.image) + '" alt="' + esc(tx(p.title)) + '" loading="lazy" decoding="async">' +
+          artPic(p, "", "(max-width: 620px) 46vw, 22vw", ' loading="lazy" decoding="async"') +
         "</a>" +
         '<div class="card__body">' +
           '<h3 class="card__title"><a href="painting.html?id=' + encodeURIComponent(p.id) + '">' + esc(tx(p.title)) + "</a></h3>" +
@@ -269,7 +284,7 @@
     host.innerHTML = listed().map(function (p) {
       return '<li class="row" data-cat="' + esc(p.category) + '">' +
         '<a class="row__media" href="painting.html?id=' + encodeURIComponent(p.id) + '" aria-label="' + esc(tx(p.title)) + '">' +
-          '<img src="' + esc(p.image) + '" alt="' + esc(tx(p.title)) + '" loading="lazy" decoding="async">' +
+          artPic(p, "", "92px", ' loading="lazy" decoding="async"') +
         "</a>" +
         '<div class="row__main">' +
           '<h3 class="row__title"><a href="painting.html?id=' + encodeURIComponent(p.id) + '">' + esc(tx(p.title)) + "</a></h3>" +
@@ -518,7 +533,7 @@
 
   /* المناظر: نفس الصورة داخل إعداد مختلف. لا يُعدّل الرسم نفسه. */
   function sceneInner(id, p) {
-    var art = '<img class="art" src="' + esc(p.image) + '" alt="' + esc(tx(p.title)) + '" decoding="async">';
+    var art = artPic(p, "art", "(max-width: 620px) 88vw, 44vw", ' decoding="async"');
     var wrapArt = function (cls) { return '<div class="' + cls + '">' + art + "</div>"; };
 
     switch (id) {
@@ -554,7 +569,7 @@
     return '<section class="more"><h2 class="more__title">' + esc(t("painting.more")) + "</h2>" +
       '<div class="more__grid">' + others.map(function (o) {
         return '<a class="more__item" href="painting.html?id=' + encodeURIComponent(o.id) + '">' +
-          '<img src="' + esc(o.image) + '" alt="' + esc(tx(o.title)) + '" loading="lazy" decoding="async">' +
+          artPic(o, "", "(max-width: 620px) 30vw, 15vw", ' loading="lazy" decoding="async"') +
           '<span class="more__name">' + esc(tx(o.title)) + "</span></a>";
       }).join("") + "</div></section>";
   }
