@@ -151,8 +151,8 @@
     var pos = CFG.cover.position || {};
     img.style.setProperty("--pos-d", pos.desktop || "50% 50%");
     img.style.setProperty("--pos-m", pos.mobile || pos.desktop || "50% 50%");
-    var bar = document.getElementById("nameBar");
-    if (bar) bar.textContent = CFG.nameBar;
+    var sign = document.getElementById("coverSign");
+    if (sign) sign.textContent = CFG.nameBar;
   }
 
   function renderBrand() {
@@ -173,10 +173,9 @@
     var host = document.getElementById("categoryList");
     if (!host) return;
     host.innerHTML = S.categories.map(function (c) {
-      var cls = "circle" + (c.image ? " circle--image" : "");
-      var style = c.image ? ' style="background-image:url(\'' + esc(c.image) + '\')"' : "";
-      return '<button class="' + cls + '" type="button" data-category="' + esc(c.id) + '" aria-pressed="false"' + style + ">" +
-        '<span class="circle__label" dir="ltr">' + esc(c.name) + "</span></button>";
+      var disc = '<span class="cat__disc"' + (c.image ? ' style="background-image:url(\'' + esc(c.image) + '\')"' : "") + "></span>";
+      return '<button class="cat" type="button" data-category="' + esc(c.id) + '" aria-pressed="false">' +
+        disc + '<span class="cat__name" dir="ltr">' + esc(c.name) + "</span></button>";
     }).join("");
     host.addEventListener("click", function (e) {
       var b = e.target.closest("[data-category]");
@@ -289,34 +288,56 @@
     }).join("");
   }
 
+  function waLink() {
+    for (var i = 0; i < S.contact.length; i++) {
+      if (S.contact[i].id === "whatsapp") return S.contact[i].url;
+    }
+    return "https://wa.me/201141100365";
+  }
+
   function renderCourses() {
     var host = document.getElementById("courseList");
     if (!host) return;
-    host.innerHTML = S.courses.map(function (c) {
-      var chips = function (arr) {
-        return arr && arr.length
-          ? '<ul class="chips">' + arr.map(function (m) { return "<li>" + esc(m) + "</li>"; }).join("") + "</ul>"
-          : "";
-      };
-      var meta = (c.meta || []).map(function (m) { return '<p class="course__note">' + esc(tx(m)) + "</p>"; }).join("");
-      return '<article class="course" id="course-' + esc(c.id) + '">' +
-        '<h3 class="course__title">' + esc(tx(c.title)) + "</h3>" +
-        '<p class="course__intro">' + esc(tx(c.intro)) + "</p>" +
-        '<h4 class="course__h">' + esc(t("courses.materials")) + "</h4>" + chips(c.materials) +
-        '<h4 class="course__h">' + esc(t("courses.modes")) + "</h4>" + chips(c.modes) +
-        meta +
-        '<a class="btn btn--solid" href="' + href("#sec-contact") + '">' + esc(t("courses.book")) + "</a>" +
+    var groups = (S.courses && S.courses.groups) || [];
+    host.innerHTML = groups.map(function (g) {
+      var rows = (g.rows || []).map(function (r) {
+        return "<tr>" +
+          '<td class="ctable__mat">' + esc(tx(r.material)) + "</td>" +
+          '<td class="ctable__num">' + esc(String(r.price)) + "</td>" +
+          '<td class="ctable__num">' + esc(String(r.sessions)) + "</td>" +
+          "</tr>";
+      }).join("");
+      return '<article class="course" id="course-' + esc(g.id) + '">' +
+        '<h3 class="course__title">' + esc(tx(g.title)) + "</h3>" +
+        '<p class="course__meta">' + esc(tx(g.meta)) + "</p>" +
+        '<div class="ctable__scroll"><table class="ctable">' +
+          "<thead><tr>" +
+            '<th class="ctable__mat">' + esc(t("courses.col.material")) + "</th>" +
+            '<th class="ctable__num">' + esc(t("courses.col.price")) + "</th>" +
+            '<th class="ctable__num">' + esc(t("courses.col.sessions")) + "</th>" +
+          "</tr></thead><tbody>" + rows + "</tbody></table></div>" +
         "</article>";
     }).join("");
   }
 
-  function iconSvg(name) {
-    var paths = {
-      whatsapp: '<path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm0 1.8c2.17 0 4.2.85 5.74 2.38a8.06 8.06 0 0 1 2.37 5.73c0 4.47-3.64 8.11-8.12 8.11a8.1 8.1 0 0 1-4.12-1.13l-.3-.17-3.12.82.83-3.04-.19-.31a8.06 8.06 0 0 1-1.24-4.28c0-4.47 3.64-8.11 8.12-8.11Zm-2.6 3.9c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.06 3.14 5.02 4.28 2.46.95 2.96.76 3.5.71.53-.05 1.72-.7 1.96-1.38.24-.68.24-1.26.17-1.38-.07-.12-.27-.2-.57-.35-.3-.15-1.72-.85-1.99-.95-.27-.1-.46-.15-.66.15-.2.3-.76.95-.93 1.15-.17.2-.35.22-.65.07-.3-.15-1.27-.47-2.42-1.49-.9-.8-1.5-1.79-1.68-2.09-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.66-1.6-.9-2.19-.24-.57-.48-.49-.66-.5h-.62Z"/>',
-      instagram: '<path d="M12 2.2c3.2 0 3.58.01 4.85.07 1.17.05 1.8.25 2.23.41.56.22.96.48 1.38.9.42.42.68.82.9 1.38.16.42.36 1.06.41 2.23.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.05 1.17-.25 1.8-.41 2.23-.22.56-.48.96-.9 1.38-.42.42-.82.68-1.38.9-.42.16-1.06.36-2.23.41-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-1.17-.05-1.8-.25-2.23-.41a3.8 3.8 0 0 1-1.38-.9 3.8 3.8 0 0 1-.9-1.38c-.16-.42-.36-1.06-.41-2.23C2.21 15.58 2.2 15.2 2.2 12s.01-3.58.07-4.85c.05-1.17.25-1.8.41-2.23.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.42-.16 1.06-.36 2.23-.41C8.42 2.21 8.8 2.2 12 2.2Zm0 1.8c-3.14 0-3.5.01-4.73.07-.9.04-1.35.19-1.66.31-.4.16-.66.33-.95.62-.29.29-.46.55-.62.95-.12.31-.27.76-.31 1.66-.06 1.23-.07 1.59-.07 4.73s.01 3.5.07 4.73c.04.9.19 1.35.31 1.66.16.4.33.66.62.95.29.29.55.46.95.62.31.12.76.27 1.66.31 1.23.06 1.59.07 4.73.07s3.5-.01 4.73-.07c.9-.04 1.35-.19 1.66-.31.4-.16.66-.33.95-.62.29-.29.46-.55.62-.95.12-.31.27-.76.31-1.66.06-1.23.07-1.59.07-4.73s-.01-3.5-.07-4.73c-.04-.9-.19-1.35-.31-1.66a2 2 0 0 0-.62-.95 2 2 0 0 0-.95-.62c-.31-.12-.76-.27-1.66-.31C15.5 4.01 15.14 4 12 4Zm0 3.05a4.95 4.95 0 1 1 0 9.9 4.95 4.95 0 0 1 0-9.9Zm0 1.8a3.15 3.15 0 1 0 0 6.3 3.15 3.15 0 0 0 0-6.3Zm5.15-2.9a1.16 1.16 0 1 1 0 2.32 1.16 1.16 0 0 1 0-2.32Z"/>',
-      facebook: '<path d="M13.5 21.9v-8.2h2.75l.41-3.2H13.5V8.46c0-.93.26-1.56 1.59-1.56h1.7V4.04c-.3-.04-1.3-.13-2.47-.13-2.44 0-4.12 1.49-4.12 4.23v2.36H7.44v3.2h2.76v8.2h3.3Z"/>'
-    };
-    return '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">' + (paths[name] || "") + "</svg>";
+  function renderCoursesCta() {
+    var host = document.getElementById("coursesCta");
+    if (!host) return;
+    host.href = waLink();
+    host.innerHTML = iconSvg("whatsapp") + "<span>" + esc(t("courses.book")) + "</span>";
+  }
+
+  function renderWhatsappFab() {
+    if (document.querySelector(".wa-fab")) return;
+    var a = document.createElement("a");
+    a.className = "wa-fab";
+    a.href = waLink();
+    a.target = "_blank";
+    a.rel = "noopener noreferrer";
+    a.setAttribute("aria-label", t("wa.fab"));
+    a.setAttribute("title", t("wa.fab"));
+    a.innerHTML = iconSvg("whatsapp");
+    document.body.appendChild(a);
   }
 
   function renderContact() {
@@ -367,21 +388,7 @@
   }
 
   /* الاسم بشكل توقيع: يصغّر الخط تلقائيًا لحد ما يملا الشريط من غير قص */
-  function fitNameBar() {
-    var el = document.querySelector(".namebar__name");
-    var bar = document.querySelector(".namebar");
-    if (!el || !bar) return;
-    var start = parseFloat(window.getComputedStyle(el).fontSize) || 40;
-    var avail = bar.clientWidth - 20;
-    var size = start;
-    el.style.fontSize = size + "px";
-    var guard = 0;
-    while (el.scrollWidth > avail && size > 12 && guard < 200) {
-      size -= 1;
-      el.style.fontSize = size + "px";
-      guard++;
-    }
-  }
+
 
   function renderFooter() {
     var demo = document.getElementById("demoNote");
@@ -556,14 +563,14 @@
     renderPrices();
     renderArticles();
     renderCourses();
+    renderCoursesCta();
+    renderWhatsappFab();
     renderContact();
     renderSocialRail();
     renderAbout();
     renderFooter();
     renderPainting();
     applyFilter();
-    fitNameBar();
-    window.addEventListener("resize", fitNameBar);
 
     var topbar = document.querySelector(".topbar");
     if (topbar) {

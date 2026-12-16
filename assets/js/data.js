@@ -55,7 +55,6 @@ window.SITE = {
      Order of sections — also the order inside the ☰ menu. */
   sections: [
     { id: "cover",      nav: { ar: "الغلاف",            en: "Cover" } },
-    { id: "name",       nav: { ar: "الاسم",             en: "Name" } },
     { id: "categories", nav: { ar: "الفئات",            en: "Categories" } },
     { id: "gallery",    nav: { ar: "لوحات وأغانيها",     en: "Paintings & songs" } },
     { id: "prices",     nav: { ar: "اللوحات والأسعار",   en: "Paintings & prices" } },
@@ -228,24 +227,38 @@ window.SITE = {
   /* ---------- الكورسات / courses ------------------------------------
      materials = الخامات، modes = طرق الحضور، meta = سطور إضافية (مواعيد، سعر، مكان).
      أي قائمة فارغة تُخفى تلقائيًا. */
-  courses: [
-    {
-      id: "kids",
-      title: { ar: "كورس الأطفال", en: "Kids course" },
-      intro: { ar: "خامات وأساسيات الرسم للأطفال، خطوة بخطوة.", en: "Materials and drawing basics for children." },
-      materials: ["رصاص", "ألوان خشب", "ألوان جواش", "Acrylic", "soft pastels", "oil pastels"],
-      modes: ["أونلاين", "حضوري", "برايفت", "جروب"],
-      meta: [{ ar: "المواعيد والأسعار: تُعلن قريبًا.", en: "Schedule and price: to be announced." }]
-    },
-    {
-      id: "adults",
-      title: { ar: "كورس الكبار", en: "Adults course" },
-      intro: { ar: "مسار للكبار في الرسم والتلوين بخامات مختلفة.", en: "A track for adults in drawing and painting." },
-      materials: ["رصاص", "gouache", "acrylic", "mixed media"],
-      modes: ["أونلاين", "حضوري", "برايفت", "جروب"],
-      meta: [{ ar: "المواعيد والأسعار: تُعلن قريبًا.", en: "Schedule and price: to be announced." }]
-    }
-  ],
+  courses: {
+    // من مواصفات زياد (سكرين شوت «الكورسات»). كل رقم هنا مطابق للصورة.
+    groups: [
+      {
+        id: "kids",
+        title: { ar: "كورسات الأطفال", en: "Kids courses" },
+        meta:  { ar: "من ٨ لـ ١٣ سنة، مجموعات من ٤ لـ ٦ أشخاص", en: "Ages 8–13 · groups of 4–6" },
+        rows: [
+          { material: { ar: "رصاص",          en: "Pencil" },         price: 1000, sessions: 4 },
+          { material: { ar: "ألوان خشب",     en: "Colour pencils" }, price: 1000, sessions: 4 },
+          { material: { ar: "جواش",          en: "Gouache" },        price: 1500, sessions: 4 },
+          { material: { ar: "Oil pastels",   en: "Oil pastels" },    price: 1000, sessions: 4 },
+          { material: { ar: "Soft pastels",  en: "Soft pastels" },   price: 1000, sessions: 4 },
+          { material: { ar: "أكريليك",       en: "Acrylic" },        price: 3000, sessions: 8 }
+        ]
+      },
+      {
+        id: "adults",
+        title: { ar: "كورسات الكبار", en: "Adults courses" },
+        meta:  { ar: "من ١٣ لـ ٨٠ سنة، مجموعات من ٣ لـ ٦ أشخاص", en: "Ages 13–80 · groups of 3–6" },
+        rows: [
+          { material: { ar: "رصاص",          en: "Pencil" },         price: 1300, sessions: 4 },
+          { material: { ar: "ألوان خشب",     en: "Colour pencils" }, price: 1300, sessions: 4 },
+          { material: { ar: "جواش",          en: "Gouache" },        price: 1800, sessions: 4 },
+          { material: { ar: "Oil pastels",   en: "Oil pastels" },    price: 1300, sessions: 4 },
+          { material: { ar: "Soft pastels",  en: "Soft pastels" },   price: 1300, sessions: 4 },
+          { material: { ar: "أكريليك",       en: "Acrylic" },        price: 3300, sessions: 8 },
+          { material: { ar: "Mixed media",   en: "Mixed media" },    price: 4000, sessions: 8 }
+        ]
+      }
+    ]
+  },
 
   /* ---------- التواصل / contact -------------------------------------
      القنوات الثلاث فقط. استبدل الروابط بروابط مريم الحقيقية. */
@@ -286,10 +299,14 @@ window.SITE = {
       "articles.title": "مقالات",
       "articles.sub": "مقالات نُشرت في جريدة إلكترونية.",
       "courses.title": "الكورسات",
-      "courses.sub": "كورس للأطفال وكورس للكبار.",
+      "courses.sub": "كل حاجة كورس لوحدها، أونلاين أو حضوري، برايفت أو جروب. الحضوري في ورق سبيس في جليم. والعنوان والمواعيد على الخاص.",
+      "courses.col.material": "الخامة",
+      "courses.col.price": "السعر (جنيه)",
+      "courses.col.sessions": "عدد الحصص",
       "courses.materials": "الخامات",
       "courses.modes": "طرق الحضور",
-      "courses.book": "احجز أو تواصل",
+      "courses.book": "للحجز والتفاصيل — اتواصل واتساب",
+      "wa.fab": "تواصل واتساب",
       "contact.title": "التواصل",
       "contact.sub": "للطلب أو الاستفسار، تواصل مباشرة.",
       "about.title": "عن مريم أبوطالب",
@@ -329,10 +346,14 @@ window.SITE = {
       "articles.title": "Articles",
       "articles.sub": "Articles published in an online newspaper.",
       "courses.title": "Courses",
-      "courses.sub": "A course for children and one for adults.",
+      "courses.sub": "Every course stands on its own — online or in person, private or group. In-person classes are at Waraq Space in Gleem. Address and times on request.",
+      "courses.col.material": "Material",
+      "courses.col.price": "Price (EGP)",
+      "courses.col.sessions": "Sessions",
       "courses.materials": "Materials",
       "courses.modes": "Attendance",
-      "courses.book": "Book or get in touch",
+      "courses.book": "Book or ask — message on WhatsApp",
+      "wa.fab": "Message on WhatsApp",
       "contact.title": "Contact",
       "contact.sub": "For orders or questions, get in touch directly.",
       "about.title": "About Maryam Abotaleb",
