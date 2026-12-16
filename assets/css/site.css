@@ -202,7 +202,7 @@ html[lang="ar"] .eyebrow { letter-spacing: 0; text-transform: none; font-size: 1
 }
 .circle--image::before {
   content: ""; position: absolute; inset: 0; z-index: 1;
-  background: linear-gradient(180deg, rgba(20,18,15,0) 0%, rgba(20,18,15,.26) 100%);
+  background: linear-gradient(180deg, rgba(20,18,15,0) 0%, rgba(20,18,15,.14) 42%, rgba(20,18,15,.52) 100%);
   transition: opacity .3s var(--ease);
 }
 .circle--image .circle__label {
