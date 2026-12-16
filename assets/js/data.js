@@ -69,9 +69,9 @@ window.SITE = {
   // name بالحروف اللاتينية كما في المواصفات (تبقى كما هي في النسختين).
   categories: [
     { id: "acrylic",     name: "Acrylic on canvas", image: "assets/img/categories/acrylic.jpg" },
-    { id: "digital",     name: "Digital painting Photoshop" },
-    { id: "illustrator", name: "Illustrator" },
-    { id: "ai",          name: "Ai" }
+    { id: "digital",     name: "Digital painting Photoshop", image: "assets/img/categories/digital.jpg" },
+    { id: "illustrator", name: "Illustrator",                  image: "assets/img/categories/illustrator.jpg" },
+    { id: "ai",          name: "Ai",                           image: "assets/img/categories/ai.jpg" }
   ],
 
   /* ---------- إعدادات المعاينة السبعة / the seven preview settings ----
@@ -311,7 +311,8 @@ window.SITE = {
       "painting.more": "لوحات أخرى",
       "footer.demo": "نسخة تجريبية: الصور والأسعار والمحتوى مؤقتة.",
       "footer.rights": "جميع الحقوق محفوظة",
-      "empty.filter": "لا توجد لوحات في هذه الفئة."
+      "empty.filter": "لا توجد لوحات في هذه الفئة.",
+      "cat.soon": "اللوحات الأولى في الفئة دي هتتضاف هنا قريبًا."
     },
     en: {
       "cover.hint": "Scroll",
@@ -353,7 +354,8 @@ window.SITE = {
       "painting.more": "More paintings",
       "footer.demo": "Demo build: images, prices and copy are provisional.",
       "footer.rights": "All rights reserved",
-      "empty.filter": "No paintings in this category."
+      "empty.filter": "No paintings in this category.",
+      "cat.soon": "The first works in this category will be added here soon."
     }
   }
 };

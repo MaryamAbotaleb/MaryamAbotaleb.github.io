@@ -201,11 +201,33 @@
     }
     var hint = document.getElementById("categoryHint");
     if (hint) hint.classList.toggle("is-filtering", !!state.category);
-    var empty = document.getElementById("emptyFilter");
-    if (empty) {
-      var any = document.querySelector("[data-cat]:not([hidden])");
-      empty.hidden = !!any;
+
+    /* فئة من غير لوحات: تغطية مقصودة (صورة + اسم + سطر) بدل شبكة فاضية */
+    var cat = null;
+    for (var k = 0; k < S.categories.length; k++) {
+      if (S.categories[k].id === state.category) cat = S.categories[k];
     }
+    var any = !!document.querySelector("[data-cat]:not([hidden])");
+    var spot = document.getElementById("catSpot");
+    var showSpot = !!(cat && !any);
+    if (spot) {
+      spot.hidden = !showSpot;
+      if (showSpot) {
+        var img = document.getElementById("catSpotImg");
+        var nm = document.getElementById("catSpotName");
+        var ln = document.getElementById("catSpotLine");
+        if (img) { img.src = cat.image || ""; img.alt = cat.name; }
+        if (nm) nm.textContent = cat.name;
+        if (ln) ln.textContent = t("cat.soon");
+      }
+    }
+    var grid = document.getElementById("galleryGrid");
+    if (grid) grid.hidden = showSpot;
+    var pricesSec = document.getElementById("sec-prices");
+    if (pricesSec) pricesSec.hidden = showSpot;
+
+    var empty = document.getElementById("emptyFilter");
+    if (empty) empty.hidden = true;
   }
 
   function songLink(p, cls) {
