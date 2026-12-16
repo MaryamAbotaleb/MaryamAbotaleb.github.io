@@ -182,8 +182,8 @@ window.SITE = {
       title: { ar: "21 ويجز", en: "Untitled VIII" },
       category: "acrylic",
       image: "assets/img/paintings/p08.jpg",
-      size: "",
-      price: "",
+      size: "70×50 سم",
+      price: "3000",
       song: { title: { ar: "", en: "" }, url: "" },
       description: { ar: "", en: "" },
       year: ""
@@ -193,8 +193,8 @@ window.SITE = {
       title: { ar: "انا نجم", en: "Untitled IX" },
       category: "acrylic",
       image: "assets/img/paintings/p09.jpg",
-      size: "",
-      price: "",
+      size: "25×25 سم",
+      price: "1000",
       song: { title: { ar: "", en: "" }, url: "" },
       description: { ar: "", en: "" },
       year: ""
