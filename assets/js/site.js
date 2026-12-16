@@ -153,7 +153,7 @@
     if (CFG.langs.length < 2) return;
     host.innerHTML = CFG.langs.map(function (l) {
       return '<button class="langbtn' + (l === LANG ? " is-active" : "") + '" data-lang="' + l + '">' +
-        (l === "ar" ? "ع" : "EN") + "</button>";
+        (l === "ar" ? "عربي" : "English") + "</button>";
     }).join("");
     host.addEventListener("click", function (e) {
       var b = e.target.closest("[data-lang]");
@@ -316,7 +316,7 @@
         '<div class="row__main">' +
           '<h3 class="row__title"><a href="painting.html?id=' + encodeURIComponent(p.id) + '">' + esc(tx(p.title)) + "</a></h3>" +
           '<p class="row__meta"><span dir="ltr">' + esc(catName(p.category)) + "</span>" +
-            (p.size ? ' <span class="dot">·</span> ' + esc(p.size) : "") + "</p>" +
+            (p.size ? ' <span class="dot">·</span> ' + esc(tx(p.size)) : "") + "</p>" +
         "</div>" +
         '<div class="row__side">' +
           '<span class="row__price">' + (money(p.price) || esc(t("price.onRequest"))) +
@@ -484,7 +484,7 @@
             '<h1 class="painting__title">' + esc(tx(p.title)) + "</h1>" +
             (p.description ? '<p class="painting__desc">' + esc(tx(p.description)) + "</p>" : "") +
             '<dl class="specs">' +
-              (p.size ? '<div><dt>' + esc(t("painting.size")) + "</dt><dd>" + esc(p.size) + "</dd></div>" : "") +
+              (p.size ? '<div><dt>' + esc(t("painting.size")) + "</dt><dd>" + esc(tx(p.size)) + "</dd></div>" : "") +
               '<div><dt>' + esc(t("painting.price")) + "</dt><dd>" + (money(p.price) || esc(t("price.onRequest"))) +
                 (p.price ? ' <span class="row__orig">' + esc(t("price.original")) + "</span>" : "") + "</dd></div>" +
               '<div><dt>' + esc(t("painting.song")) + "</dt><dd>" +
