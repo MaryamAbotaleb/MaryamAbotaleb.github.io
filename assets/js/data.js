@@ -127,8 +127,8 @@ window.SITE = {
       title: { ar: "مربوط باستيك", en: "Untitled III" },
       category: "acrylic",
       image: "assets/img/paintings/p03.jpg",
-      size: "",
-      price: "",
+      size: "50×70 سم",
+      price: "6000",
       song: { title: { ar: "", en: "" }, url: "" },
       description: { ar: "", en: "" },
       year: ""
@@ -138,8 +138,8 @@ window.SITE = {
       title: { ar: "هاتلنا بالباقي لبان", en: "Untitled IV" },
       category: "acrylic",
       image: "assets/img/paintings/p04.jpg",
-      size: "",
-      price: "",
+      size: "100×70 سم",
+      price: "4500",
       song: { title: { ar: "", en: "" }, url: "" },
       description: { ar: "", en: "" },
       year: ""
