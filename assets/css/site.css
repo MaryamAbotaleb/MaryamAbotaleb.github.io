@@ -169,7 +169,7 @@ html[lang="ar"] .cover__hint { letter-spacing: 0; text-transform: none; font-siz
 .namebar__name {
   font-family: "Dancing Script", "Segoe Script", "Brush Script MT", cursive;
   font-weight: 600;
-  font-size: clamp(28px, 6.4vw, 86px); padding-inline: clamp(8px, 1.6vw, 18px);
+  font-size: clamp(26px, 5.4vw, 68px); padding-inline: clamp(8px, 1.6vw, 18px);
   letter-spacing: .015em; word-spacing: .18em;
   line-height: 1.2; text-transform: none; white-space: nowrap;
 }
@@ -532,7 +532,7 @@ html[dir="rtl"] .scene--tshirt .shirt-bg::after { transform: translateX(50%); }
   .stage { aspect-ratio: 1 / 1; }
   .more__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .about__img { max-width: 300px; }
-  .namebar__name { letter-spacing: 0; font-size: clamp(26px, 9vw, 50px); }
+  .namebar__name { letter-spacing: 0; font-size: clamp(24px, 7.6vw, 44px); }
   .topbar { padding-block: 10px; }
   .topbar__actions { display: flex; align-items: center; gap: 10px; }
 .brand { display: inline-flex; align-items: center; text-decoration: none; }
