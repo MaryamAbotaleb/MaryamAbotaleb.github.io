@@ -173,7 +173,9 @@
     var host = document.getElementById("categoryList");
     if (!host) return;
     host.innerHTML = S.categories.map(function (c) {
-      return '<button class="circle" type="button" data-category="' + esc(c.id) + '" aria-pressed="false">' +
+      var cls = "circle" + (c.image ? " circle--image" : "");
+      var style = c.image ? ' style="background-image:url(\'' + esc(c.image) + '\')"' : "";
+      return '<button class="' + cls + '" type="button" data-category="' + esc(c.id) + '" aria-pressed="false"' + style + ">" +
         '<span class="circle__label" dir="ltr">' + esc(c.name) + "</span></button>";
     }).join("");
     host.addEventListener("click", function (e) {

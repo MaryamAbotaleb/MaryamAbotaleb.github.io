@@ -68,7 +68,7 @@ window.SITE = {
   /* ---------- الفئات / categories ----------------------------------- */
   // name بالحروف اللاتينية كما في المواصفات (تبقى كما هي في النسختين).
   categories: [
-    { id: "acrylic",     name: "Acrylic on canvas" },
+    { id: "acrylic",     name: "Acrylic on canvas", image: "assets/img/categories/acrylic.jpg" },
     { id: "digital",     name: "Digital painting Photoshop" },
     { id: "illustrator", name: "Illustrator" },
     { id: "ai",          name: "Ai" }

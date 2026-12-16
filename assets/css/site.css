@@ -196,6 +196,22 @@ html[lang="ar"] .eyebrow { letter-spacing: 0; text-transform: none; font-size: 1
   display: grid; place-items: center; padding: clamp(12px, 1.4vw, 20px); cursor: pointer; text-align: center;
   transition: background .3s var(--ease), color .3s, border-color .3s, transform .3s var(--ease);
 }
+.circle--image {
+  background-size: cover; background-position: center; background-repeat: no-repeat;
+  border-color: transparent; color: #fff; overflow: hidden; position: relative;
+}
+.circle--image::before {
+  content: ""; position: absolute; inset: 0; z-index: 1;
+  background: linear-gradient(180deg, rgba(20,18,15,.10) 0%, rgba(20,18,15,.42) 100%);
+  transition: opacity .3s var(--ease);
+}
+.circle--image .circle__label {
+  position: relative; z-index: 2; font-weight: 500;
+  text-shadow: 0 1px 8px rgba(0,0,0,.55), 0 0 2px rgba(0,0,0,.4);
+}
+.circle--image:hover { border-color: var(--ink); }
+.circle--image:hover::before { opacity: .8; }
+.circle--image.is-active::before { background: rgba(232,16,101,.55); }
 .circle:hover { border-color: var(--ink); transform: translateY(-2px); }
 .circle.is-active { background: var(--pink); color: #fff; border-color: var(--pink); }
 .circle__label { font-size: clamp(10.5px, 1.05vw, 12.5px); line-height: 1.4; letter-spacing: .03em; max-width: 86%; }
