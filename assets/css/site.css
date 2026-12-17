@@ -547,27 +547,28 @@ html[dir="rtl"] .scene--console .frame--lean { left: 30%; right: auto; transform
   display: flex; align-items: center; justify-content: center;
 }
 .scene--bag .print {
-  position: static; transform: none; width: 52%; height: auto;
-  aspect-ratio: var(--art-ratio, 4 / 5); max-height: 76%; background: transparent;
-  margin-top: 10%;
-  mix-blend-mode: multiply; opacity: .87;
-  filter: url(#bagWarp) brightness(.97) contrast(1.03) saturate(1.02);
+  position: static; transform: none; width: 56%; height: auto;
+  aspect-ratio: var(--art-ratio, 4 / 5); max-height: 78%; background: transparent;
+  margin-top: 12%;
+  mix-blend-mode: multiply; opacity: .92;
+  filter: url(#bagWarp) brightness(.98) contrast(1.07) saturate(1.04);
   -webkit-mask-image:
-    linear-gradient(to right, transparent 0, #000 4px, #000 calc(100% - 4px), transparent 100%),
-    linear-gradient(to bottom, transparent 0, #000 4px, #000 calc(100% - 4px), transparent 100%);
+    linear-gradient(to right, transparent 0, #000 3px, #000 calc(100% - 3px), transparent 100%),
+    linear-gradient(to bottom, transparent 0, #000 3px, #000 calc(100% - 3px), transparent 100%);
   -webkit-mask-composite: source-in;
   mask-image:
-    linear-gradient(to right, transparent 0, #000 4px, #000 calc(100% - 4px), transparent 100%),
-    linear-gradient(to bottom, transparent 0, #000 4px, #000 calc(100% - 4px), transparent 100%);
+    linear-gradient(to right, transparent 0, #000 3px, #000 calc(100% - 3px), transparent 100%),
+    linear-gradient(to bottom, transparent 0, #000 3px, #000 calc(100% - 3px), transparent 100%);
   mask-composite: intersect;
 }
 /* نسيج الكتان فوق الحبر عشان الطبعة تبان داخل القماش مش فوقه */
 .scene--bag .print::after {
   content: ""; position: absolute; inset: 0; pointer-events: none;
   background-image: url("../img/scenes/linen.png"); background-size: 120px 120px;
-  mix-blend-mode: multiply; opacity: .5;
+  mix-blend-mode: multiply; opacity: .32;
 }
 .scene--bag .print .art { width: 100%; height: 100%; background: transparent; object-fit: contain; }
+html[dir="rtl"] .scene--bag .print { transform: none; }
 
 /* --- الوضع الليلي: المشهد يفضل مقروء من غير ما يبقى بلوك أبيض --- */
 html[data-theme="dark"] .stage { background: #16130f; border-color: rgba(255, 255, 255, .08); }
