@@ -547,7 +547,7 @@ html[dir="rtl"] .scene--console .frame--lean { left: 30%; right: auto; transform
   display: flex; align-items: center; justify-content: center;
 }
 .scene--bag .print {
-  position: relative; transform: none; width: 56%; height: auto;
+  position: relative; inset: auto; left: auto; right: auto; transform: none; width: 56%; height: auto;
   aspect-ratio: var(--art-ratio, 4 / 5); max-height: 78%; background: transparent;
   margin-top: 12%;
   mix-blend-mode: multiply; opacity: .93;
