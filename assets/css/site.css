@@ -162,11 +162,18 @@ html.menu-open { overflow: hidden; }
     box-shadow: -30px 0 60px -30px rgba(46, 38, 26, .35);
   }
   .cover::before { filter: blur(42px) saturate(.9) brightness(.82); }
+  /* التوقيع ينتقل للوحة الشمال بدل ما الصورة تغطيه */
+  .cover__sign {
+    left: 0; right: auto; inset-inline-start: auto; transform: none;
+    width: 62%; text-align: center; color: var(--ink);
+    text-shadow: 0 1px 0 rgba(255, 255, 255, .5);
+  }
+  html[dir="rtl"] .cover__sign { left: 0; right: auto; transform: none; }
   .cover::after {
     content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none;
     background: linear-gradient(90deg,
-      var(--paper) 0%, var(--paper) 40%, rgba(247, 243, 236, .88) 49%,
-      rgba(247, 243, 236, .42) 57%, rgba(247, 243, 236, 0) 66%);
+      var(--paper) 0%, var(--paper) 46%, rgba(247, 243, 236, .9) 54%,
+      rgba(247, 243, 236, .4) 61%, rgba(247, 243, 236, 0) 70%);
   }
 }
 @keyframes heroDrift {
