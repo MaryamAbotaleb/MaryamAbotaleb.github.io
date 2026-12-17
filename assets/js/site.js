@@ -467,14 +467,7 @@
     var params = new URLSearchParams(location.search);
     var id = params.get("id");
     var p = paintingById(id);
-    var wantScene = params.get("scene");
-    var activeScene = S.scenes[0].id;
-    for (var si = 0; si < S.scenes.length; si++) {
-      if (S.scenes[si].id === wantScene) activeScene = wantScene;
-    }
-
-    if (!p) {
-      root.innerHTML = '<div class="wrap painting__missing"><h1>' + esc(t("painting.notFound")) + "</h1>" +
+    root.innerHTML = '<div class="wrap painting__missing"><h1>' + esc(t("painting.notFound")) + "</h1>" +
         '<p><a class="btn btn--ghost" href="index.html">' + esc(t("painting.back")) + "</a></p></div>";
       return;
     }
