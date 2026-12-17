@@ -84,9 +84,7 @@ window.SITE = {
      المعاينة تغيّر الإعداد فقط. لا تُعدّل هذه القائمة إلا إذا تغيّر العدد. */
   scenes: [
     { id: "wall",    label: { ar: "على الحيطة",   en: "On the wall" } },
-    { id: "console", label: { ar: "على الكونسول", en: "On the console" } },
-    { id: "bag",     label: { ar: "على الشنطة",   en: "On the tote bag" } }
-  ],
+          ],
 
   /* ---------- اللوحات / paintings -----------------------------------
      الحقول:
