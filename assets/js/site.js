@@ -467,26 +467,13 @@
     var params = new URLSearchParams(location.search);
     var id = params.get("id");
     var p = paintingById(id);
-    root.innerHTML = '<div class="wrap painting__missing"><h1>' + esc(t("painting.notFound")) + "</h1>" +
+    if (!p) {
+      root.innerHTML = '<div class="wrap painting__missing"><h1>' + esc(t("painting.notFound")) + "</h1>" +
         '<p><a class="btn btn--ghost" href="index.html">' + esc(t("painting.back")) + "</a></p></div>";
       return;
     }
 
     document.title = tx(p.title) + " — " + tx(CFG.siteName);
-
-    var tabs = [].map(function (s) {
-      var on = s.id === activeScene;
-      return '<button class="tab' + (on ? " is-active" : "") + '" type="button" role="tab" ' +
-        'aria-selected="' + on + '" data-scene="' + esc(s.id) + '">' + esc(tx(s.label)) + "</button>";
-    }).join("");
-
-    var scenes = S.scenes.map(function (s) {
-      var on = s.id === activeScene;
-      return '<div class="scene scene--' + esc(s.id) + '" role="tabpanel" data-panel="' + esc(s.id) + '"' +
-        (on ? "" : " hidden") + ' aria-label="' + esc(tx(s.label)) + '">' +
-        sceneInner(s.id, p) +
-        "</div>";
-    }).join("");
 
     root.innerHTML =
       '<div class="wrap painting">' +
@@ -521,20 +508,6 @@
 
     setArtRatio(root);
 
-    var tabHost = root.querySelector(".tabs");
-    tabHost.addEventListener("click", function (e) {
-      var b = e.target.closest("[data-scene]");
-      if (!b) return;
-      var sid = b.getAttribute("data-scene");
-      root.querySelectorAll("[data-scene]").forEach(function (x) {
-        var on = x === b;
-        x.classList.toggle("is-active", on);
-        x.setAttribute("aria-selected", on ? "true" : "false");
-      });
-      root.querySelectorAll("[data-panel]").forEach(function (panel) {
-        panel.hidden = panel.getAttribute("data-panel") !== sid;
-      });
-    });
   }
 
   /* نسبة أبعاد الرسم: تضبط الإطار ومساحة الطباعة حتى لا يُقتطع الرسم ولا يُمطّ. */
@@ -567,22 +540,6 @@
       ? "مرحبًا مريم، أنا مهتم بلوحة: " + tx(p.title)
       : "Hello Maryam, I'm interested in the painting: " + tx(p.title);
     return wa.url + (wa.url.indexOf("?") > -1 ? "&" : "?") + "text=" + encodeURIComponent(msg);
-  }
-
-  /* المناظر: نفس الصورة داخل إعداد مختلف. لا يُعدّل الرسم نفسه. */
-  function sceneInner(id, p) {
-    var art = artPic(p, "art", "(max-width: 620px) 88vw, 44vw", ' decoding="async"');
-    var wrapArt = function (cls) { return '<div class="' + cls + '">' + art + "</div>"; };
-    var bg = function (file) {
-      return '<img class="scene__bg" src="assets/img/scenes/' + file + '.jpg" alt="" decoding="async">';
-    };
-
-    switch (id) {
-      case "wall":
-        return bg("wall") + '<div class="frame">' + wrapArt("print") + "</div>";
-      default:
-        return wrapArt("print");
-    }
   }
 
   function morePaintings(p) {
