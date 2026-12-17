@@ -83,7 +83,6 @@ window.SITE = {
        tote.jpg     https://www.pexels.com/photo/9869067/
      المعاينة تغيّر الإعداد فقط. لا تُعدّل هذه القائمة إلا إذا تغيّر العدد. */
   scenes: [
-    { id: "wall",    label: { ar: "على الحيطة",   en: "On the wall" } },
           ],
 
   /* ---------- اللوحات / paintings -----------------------------------

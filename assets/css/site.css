@@ -785,3 +785,10 @@ html[data-theme="dark"] .frame { background: #262320; border-color: #3a352d; }
   .themebtn__glyph { display: none; }
   .brand__logo { width: 34px; height: auto; }
 }
+
+/* ---------- صفحة اللوحة: اللوحة نفسها بس، من غير مشهد أو برواز ---------- */
+.painting__viewer--plain { background: none; border: 0; box-shadow: none; padding: 0; display: block; }
+.painting__viewer--plain .stage__art {
+  display: block; width: auto; height: auto; max-width: 100%; max-height: 80vh;
+  margin-inline: auto; border: 0; box-shadow: none; border-radius: 0; background: none;
+}

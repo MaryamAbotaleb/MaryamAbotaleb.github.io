@@ -481,7 +481,7 @@
 
     document.title = tx(p.title) + " — " + tx(CFG.siteName);
 
-    var tabs = S.scenes.map(function (s) {
+    var tabs = [].map(function (s) {
       var on = s.id === activeScene;
       return '<button class="tab' + (on ? " is-active" : "") + '" type="button" role="tab" ' +
         'aria-selected="' + on + '" data-scene="' + esc(s.id) + '">' + esc(tx(s.label)) + "</button>";
@@ -499,10 +499,8 @@
       '<div class="wrap painting">' +
         '<a class="back" href="index.html#sec-prices"><span aria-hidden="true">→</span> ' + esc(t("painting.back")) + "</a>" +
         '<div class="painting__grid">' +
-          '<div class="painting__viewer">' +
-            (S.scenes.length > 1 ? '<div class="tabs" role="tablist" aria-label="' + esc(t("painting.preview")) + '">' + tabs + "</div>" : "") +
-            '<div class="stage">' + scenes + "</div>" +
-            '<p class="stage__note">' + esc(t("painting.previewNote")) + "</p>" +
+          '<div class="painting__viewer painting__viewer--plain">' +
+            artPic(p, "stage__art", "(max-width: 860px) 92vw, 46vw", "") +
           "</div>" +
           '<div class="painting__info">' +
             '<p class="eyebrow"><span dir="ltr">' + esc(catName(p.category)) + "</span></p>" +
