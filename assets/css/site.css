@@ -164,9 +164,11 @@ html.menu-open { overflow: hidden; }
   .cover::before { filter: blur(42px) saturate(.9) brightness(.82); }
   .cover::after {
     content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none;
-    background: linear-gradient(90deg,
-      var(--paper) 0%, var(--paper) 52%, rgba(247, 243, 236, .9) 57%,
-      rgba(247, 243, 236, .35) 61%, rgba(247, 243, 236, 0) 64.5%);
+    /* لوحة ورقية تنتهي عند حرف الصورة بالظبط (الصورة عرضها 66.17svh بارتفاع كامل) */
+    right: calc(66.17svh - 34px);
+    background: var(--paper);
+    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 64px), transparent 100%);
+    mask-image: linear-gradient(to right, #000 calc(100% - 64px), transparent 100%);
   }
 }
 @keyframes heroDrift {
