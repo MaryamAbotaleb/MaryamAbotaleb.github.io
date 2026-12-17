@@ -351,7 +351,7 @@
       return '<article class="acard' + (isVideo ? " acard--video" : "") + '">' +
         '<a class="acard__link" href="' + esc(a.url) + '" target="_blank" rel="noopener noreferrer">' +
           '<span class="acard__media">' +
-            (a.image ? '<img src="' + esc(a.image) + '" alt="" loading="lazy" decoding="async">' : "") +
+            (a.image ? '<img src="' + esc(a.image) + '" alt="" decoding="async">' : "") +
             (isVideo ? '<span class="acard__play" aria-hidden="true"><span>▶</span></span>' : "") +
           "</span>" +
           '<span class="acard__body">' +
@@ -582,29 +582,17 @@
   function sceneInner(id, p) {
     var art = artPic(p, "art", "(max-width: 620px) 88vw, 44vw", ' decoding="async"');
     var wrapArt = function (cls) { return '<div class="' + cls + '">' + art + "</div>"; };
+    var bg = function (file) {
+      return '<img class="scene__bg" src="assets/img/scenes/' + file + '.jpg" alt="" decoding="async">';
+    };
 
     switch (id) {
       case "wall":
-        return '<div class="wall-bg"></div><div class="frame">' + wrapArt("print") + "</div>" +
-               '<div class="wall-floor"></div>';
+        return bg("wall") + '<div class="frame">' + wrapArt("print") + "</div>";
       case "console":
-        return '<div class="wall-bg"></div>' +
-               '<div class="frame frame--lean">' + wrapArt("print") + "</div>" +
-               '<div class="console"><span class="console__top"></span><span class="console__leg console__leg--l"></span><span class="console__leg console__leg--r"></span>' +
-               '<span class="console__vase"></span></div>';
+        return bg("console") + '<div class="frame frame--lean">' + wrapArt("print") + "</div>";
       case "bag":
-        return '<div class="bag-bg"></div><div class="bag"><span class="bag__handle"></span>' +
-               wrapArt("print print--soft") + "</div>";
-      case "tshirt":
-        return '<div class="shirt-bg"></div><div class="shirt">' + wrapArt("print print--soft") + "</div>";
-      case "rug":
-        return '<div class="floor-bg"></div><div class="rug"><span class="rug__fringe rug__fringe--t"></span>' +
-               wrapArt("print print--soft") + '<span class="rug__fringe rug__fringe--b"></span></div>';
-      case "sheet":
-        return '<div class="bed-bg"></div><div class="bed"><div class="sheet"><span class="sheet__fold"></span>' +
-               wrapArt("print print--soft") + "</div></div>";
-      case "cushion":
-        return '<div class="sofa-bg"></div><div class="cushion">' + wrapArt("print print--soft") + "</div>";
+        return bg("tote") + '<div class="bagface">' + wrapArt("print") + "</div>";
       default:
         return wrapArt("print");
     }

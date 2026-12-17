@@ -75,16 +75,12 @@ window.SITE = {
     { id: "ai",          name: "AI Experiments",               image: "assets/img/categories/ai.jpg" }
   ],
 
-  /* ---------- إعدادات المعاينة السبعة / the seven preview settings ----
+  /* ---------- إعدادات المعاينة الثلاثة / the three preview settings ----
      المعاينة تغيّر الإعداد فقط. لا تُعدّل هذه القائمة إلا إذا تغيّر العدد. */
   scenes: [
-    { id: "wall",    label: { ar: "حائط",     en: "Wall" } },
-    { id: "console", label: { ar: "كونسول",   en: "Console" } },
-    { id: "bag",     label: { ar: "شنطة",     en: "Tote bag" } },
-    { id: "tshirt",  label: { ar: "تي شيرت",  en: "T-shirt" } },
-    { id: "rug",     label: { ar: "سجادة",    en: "Rug" } },
-    { id: "sheet",   label: { ar: "ملاية",    en: "Bed sheet" } },
-    { id: "cushion", label: { ar: "كوشن",     en: "Cushion" } }
+    { id: "wall",    label: { ar: "على الحيطة",   en: "On the wall" } },
+    { id: "console", label: { ar: "على الكونسول", en: "On the console" } },
+    { id: "bag",     label: { ar: "على الشنطة",   en: "On the tote bag" } }
   ],
 
   /* ---------- اللوحات / paintings -----------------------------------
