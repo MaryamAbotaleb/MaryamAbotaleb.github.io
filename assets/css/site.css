@@ -153,9 +153,21 @@ html.menu-open { overflow: hidden; }
   animation: heroDrift 28s cubic-bezier(.2,.6,.3,1) forwards;
   transform-origin: 60% 55%;
 }
-/* على الديسكتوب: الصورة تتعرض بدقتها الأصلية تقريبًا (من غير تكبير) */
+/* على الديسكتوب: الصورة تتعرض بدقتها الأصلية تقريبًا (من غير تكبير)
+   والصورة على اليمين مع لوحة لونية على الشمال فيها الاسم — شكل مقصود مش فراغ */
 @media (min-width: 900px) {
-  .cover__img { width: auto; height: 100%; max-width: 100%; object-fit: contain; object-position: center; }
+  .cover__img {
+    width: auto; height: 100%; max-width: 100%; object-fit: contain; object-position: center;
+    margin-left: auto; margin-right: 0;
+    box-shadow: -30px 0 60px -30px rgba(46, 38, 26, .35);
+  }
+  .cover::before { filter: blur(42px) saturate(.9) brightness(.82); }
+  .cover::after {
+    content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none;
+    background: linear-gradient(90deg,
+      var(--paper) 0%, var(--paper) 22%, rgba(247, 243, 236, .86) 34%,
+      rgba(247, 243, 236, .45) 46%, rgba(247, 243, 236, 0) 58%);
+  }
 }
 @keyframes heroDrift {
   from { transform: scale(1) translate3d(0, 0, 0); }
