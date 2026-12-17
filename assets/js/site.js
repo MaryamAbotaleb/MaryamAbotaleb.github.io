@@ -500,7 +500,7 @@
         '<a class="back" href="index.html#sec-prices"><span aria-hidden="true">→</span> ' + esc(t("painting.back")) + "</a>" +
         '<div class="painting__grid">' +
           '<div class="painting__viewer">' +
-            '<div class="tabs" role="tablist" aria-label="' + esc(t("painting.preview")) + '">' + tabs + "</div>" +
+            (S.scenes.length > 1 ? '<div class="tabs" role="tablist" aria-label="' + esc(t("painting.preview")) + '">' + tabs + "</div>" : "") +
             '<div class="stage">' + scenes + "</div>" +
             '<p class="stage__note">' + esc(t("painting.previewNote")) + "</p>" +
           "</div>" +
@@ -589,10 +589,6 @@
     switch (id) {
       case "wall":
         return bg("wall") + '<div class="frame">' + wrapArt("print") + "</div>";
-      case "console":
-        return bg("console") + '<div class="frame frame--lean">' + wrapArt("print") + "</div>";
-      case "bag":
-        return bg("tote") + '<div class="bagface">' + wrapArt("print") + "</div>";
       default:
         return wrapArt("print");
     }
