@@ -502,16 +502,17 @@ html[dir="rtl"] .frame { transform: translateX(50%); }
 .frame .art { box-shadow: inset 0 0 0 1px rgba(46, 38, 26, .10); }
 
 /* --- على الحيطة --- */
-.scene--wall .frame { top: 8%; height: 72%; width: auto; aspect-ratio: var(--art-ratio, 4 / 5); max-width: 74%; }
+.scene--wall .frame { left: 62%; right: auto; top: 11%; height: 44%; width: auto; aspect-ratio: var(--art-ratio, 4 / 5); max-width: 46%; transform: translateX(-50%); }
+html[dir="rtl"] .scene--wall .frame { left: 62%; right: auto; transform: translateX(-50%); }
 
 /* --- على الكونسول: الإطار مسنود على الطرابيزة --- */
 .scene--console .frame--lean {
-  top: auto; bottom: 40%; height: 42%; width: auto;
-  aspect-ratio: var(--art-ratio, 4 / 5); max-width: 42%;
-  transform: translateX(-50%) rotate(-.5deg);
-  box-shadow: 0 12px 16px -8px rgba(46, 38, 26, .5), 0 3px 5px rgba(46, 38, 26, .22);
+  left: 30%; right: auto; top: auto; bottom: 44%; height: 44%; width: auto;
+  aspect-ratio: var(--art-ratio, 4 / 5); max-width: 44%;
+  transform: translateX(-50%) rotate(-.6deg);
+  box-shadow: 0 14px 18px -8px rgba(46, 38, 26, .45), 0 3px 6px rgba(46, 38, 26, .18);
 }
-html[dir="rtl"] .scene--console .frame--lean { transform: translateX(50%) rotate(.5deg); }
+html[dir="rtl"] .scene--console .frame--lean { left: 30%; right: auto; transform: translateX(-50%) rotate(-.6deg); }
 
 /* --- على الشنطة: الطبعة على القماش نفسه --- */
 .bagface {
@@ -519,17 +520,17 @@ html[dir="rtl"] .scene--console .frame--lean { transform: translateX(50%) rotate
   display: flex; align-items: center; justify-content: center;
 }
 .scene--bag .print {
-  position: absolute; inset-inline-start: 50%; transform: translateX(-50%);
-  top: 50%; margin-top: -28%; height: 56%; width: auto;
-  aspect-ratio: var(--art-ratio, 4 / 5); max-width: 90%; background: transparent;
-  mix-blend-mode: multiply; opacity: .95; filter: contrast(1.05) saturate(1.05);
+  position: absolute; left: 50.5%; right: auto; transform: translateX(-50%);
+  top: 40%; height: 40%; width: auto;
+  aspect-ratio: var(--art-ratio, 4 / 5); max-width: 34%; background: transparent;
+  mix-blend-mode: multiply; opacity: .96; filter: contrast(1.04) saturate(1.02);
 }
-html[dir="rtl"] .scene--bag .print { transform: translateX(50%); }
+html[dir="rtl"] .scene--bag .print { left: 50.5%; right: auto; transform: translateX(-50%); }
 .scene--bag .print .art { width: 100%; height: 100%; background: transparent; object-fit: contain; }
 
 /* --- الوضع الليلي: المشهد يفضل مقروء من غير ما يبقى بلوك أبيض --- */
 html[data-theme="dark"] .stage { background: #16130f; border-color: rgba(255, 255, 255, .08); }
-html[data-theme="dark"] .scene__bg { filter: brightness(.42) saturate(.82) contrast(1.06); }
+html[data-theme="dark"] .scene__bg { filter: brightness(.52) saturate(.85) contrast(1.05); }
 html[data-theme="dark"] .scene::after { background: radial-gradient(ellipse at 50% 45%, transparent 40%, rgba(0, 0, 0, .34) 100%); }
 html[data-theme="dark"] .frame { border-color: #6a6154; box-shadow: 0 24px 34px -16px rgba(0, 0, 0, .7), 0 5px 12px rgba(0, 0, 0, .4); }
 
@@ -690,7 +691,8 @@ html.js-reveal .reveal.is-in { opacity: 1; transform: none; }
 .painting-page .btn--solid:hover { background: var(--pal-accent, var(--pink)); border-color: var(--pal-accent, var(--pink)); color: var(--pal-accent-ink, #fff); }
 html[data-theme="dark"] .painting-page .btn--solid { box-shadow: 0 0 0 1px rgba(255,255,255,.16); }
 .stage { min-height: min(62vh, 600px); }
-.scene--wall .frame { max-width: 84%; height: 68%; }
+.scene--wall .frame { max-width: 50%; height: 46%; }
+  .scene--console .frame--lean { max-width: 46%; height: 46%; }
 
 @media (prefers-reduced-motion: reduce) {
   .cover__img, .cover__sign .ch { animation: none !important; }

@@ -76,6 +76,11 @@ window.SITE = {
   ],
 
   /* ---------- إعدادات المعاينة الثلاثة / the three preview settings ----
+     مصادر صور المشاهد (Pexels License: استخدام تجاري مسموح، بدون إلزام بالإسناد،
+     الصور مقصوصة ومحفوظة محليًا في assets/img/scenes/ — مفيش hotlink):
+       wall.jpg     https://www.pexels.com/photo/6835181/
+       console.jpg  https://www.pexels.com/photo/8251240/
+       tote.jpg     https://www.pexels.com/photo/9869067/
      المعاينة تغيّر الإعداد فقط. لا تُعدّل هذه القائمة إلا إذا تغيّر العدد. */
   scenes: [
     { id: "wall",    label: { ar: "على الحيطة",   en: "On the wall" } },
