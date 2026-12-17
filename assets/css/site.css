@@ -138,15 +138,28 @@ html.menu-open { overflow: hidden; }
   position: relative; height: 100svh; min-height: 480px; width: 100%;
   overflow: hidden; background: var(--paper-2);
 }
+/* خلفية مموّهة من نفس الصورة تملأ الحواف على الشاشات العريضة */
+.cover::before {
+  content: ""; position: absolute; inset: -8%; z-index: 0;
+  background-image: url("../img/cover-640.jpg");
+  background-size: cover; background-position: center;
+  filter: blur(28px) saturate(1.06) brightness(.9);
+  transform: scale(1.06);
+}
 .cover__img {
+  position: relative; z-index: 1;
   width: 100%; height: 100%; object-fit: cover;
   object-position: var(--pos-m, 50% 50%);
   animation: heroDrift 28s cubic-bezier(.2,.6,.3,1) forwards;
   transform-origin: 60% 55%;
 }
+/* على الديسكتوب: الصورة تتعرض بدقتها الأصلية تقريبًا (من غير تكبير) */
+@media (min-width: 900px) {
+  .cover__img { width: auto; height: 100%; max-width: 100%; object-fit: contain; object-position: center; }
+}
 @keyframes heroDrift {
-  from { transform: scale(1.015) translate3d(0, 0, 0); }
-  to   { transform: scale(1.13) translate3d(0, -1.4%, 0); }
+  from { transform: scale(1) translate3d(0, 0, 0); }
+  to   { transform: scale(1.02) translate3d(0, -1%, 0); }
 }
 .cover__sign .ch { display: inline-block; opacity: 0; transform: translateY(10px) rotate(1.5deg);
   animation: signIn .75s cubic-bezier(.2,.75,.25,1) forwards; }
@@ -495,7 +508,7 @@ html[dir="rtl"] .frame .print { transform: none; }
 .frame {
   position: absolute; inset-inline-start: 50%; transform: translateX(-50%);
   background: #fbf8f1; padding: 2.6%; border: 2px solid #cec2ad;
-  box-shadow: 0 24px 34px -16px rgba(46, 38, 26, .45), 0 5px 12px rgba(46, 38, 26, .14);
+  box-shadow: 0 30px 42px -18px rgba(46, 38, 26, .55), 0 7px 16px rgba(46, 38, 26, .20);
 }
 html[dir="rtl"] .frame { transform: translateX(50%); }
 .frame .print { position: static; transform: none; width: 100%; height: 100%; max-width: none; aspect-ratio: auto; }
@@ -507,7 +520,7 @@ html[dir="rtl"] .scene--wall .frame { left: 62%; right: auto; transform: transla
 
 /* --- على الكونسول: الإطار مسنود على الطرابيزة --- */
 .scene--console .frame--lean {
-  left: 30%; right: auto; top: auto; bottom: 44%; height: 44%; width: auto;
+  left: 30%; right: auto; top: auto; bottom: 30%; height: 42%; width: auto;
   aspect-ratio: var(--art-ratio, 4 / 5); max-width: 44%;
   transform: translateX(-50%) rotate(-.6deg);
   box-shadow: 0 14px 18px -8px rgba(46, 38, 26, .45), 0 3px 6px rgba(46, 38, 26, .18);
@@ -516,16 +529,14 @@ html[dir="rtl"] .scene--console .frame--lean { left: 30%; right: auto; transform
 
 /* --- على الشنطة: الطبعة على القماش نفسه --- */
 .bagface {
-  position: absolute; inset-inline: 35%; top: 31%; bottom: 15%;
+  position: absolute; left: 29.7%; right: 28.7%; top: 30.8%; bottom: 12.6%;
   display: flex; align-items: center; justify-content: center;
 }
 .scene--bag .print {
-  position: absolute; left: 50.5%; right: auto; transform: translateX(-50%);
-  top: 40%; height: 40%; width: auto;
-  aspect-ratio: var(--art-ratio, 4 / 5); max-width: 34%; background: transparent;
-  mix-blend-mode: multiply; opacity: .96; filter: contrast(1.04) saturate(1.02);
+  position: static; transform: none; width: 62%; height: auto;
+  aspect-ratio: var(--art-ratio, 4 / 5); max-height: 82%; background: transparent;
+  mix-blend-mode: multiply; opacity: .94; filter: contrast(1.04) saturate(1.02);
 }
-html[dir="rtl"] .scene--bag .print { left: 50.5%; right: auto; transform: translateX(-50%); }
 .scene--bag .print .art { width: 100%; height: 100%; background: transparent; object-fit: contain; }
 
 /* --- الوضع الليلي: المشهد يفضل مقروء من غير ما يبقى بلوك أبيض --- */
