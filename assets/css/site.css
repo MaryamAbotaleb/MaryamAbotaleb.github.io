@@ -165,8 +165,8 @@ html.menu-open { overflow: hidden; }
   .cover::after {
     content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none;
     background: linear-gradient(90deg,
-      var(--paper) 0%, var(--paper) 22%, rgba(247, 243, 236, .86) 34%,
-      rgba(247, 243, 236, .45) 46%, rgba(247, 243, 236, 0) 58%);
+      var(--paper) 0%, var(--paper) 40%, rgba(247, 243, 236, .88) 49%,
+      rgba(247, 243, 236, .42) 57%, rgba(247, 243, 236, 0) 66%);
   }
 }
 @keyframes heroDrift {
