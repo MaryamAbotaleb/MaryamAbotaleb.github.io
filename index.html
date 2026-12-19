@@ -9,7 +9,7 @@
 <link rel="icon" id="favicon" href="assets/img/favicon.png" type="image/png">
 <link rel="icon" href="assets/img/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
-<link rel="stylesheet" href="assets/css/site.css?v=20261219z2">
+<link rel="stylesheet" href="assets/css/site.css?v=20261219z3">
 <meta property="og:title" content="مريم أبوطالب — فنانة تشكيلية">
 <meta property="og:description" content="لوحات، مقالات، وكورسات رسم.">
 <meta property="og:type" content="website">
@@ -17,7 +17,7 @@
 </head>
 <body>
 
-<a class="skip" href="#sec-gallery" data-i18n="nav.skip">تخطَّ إلى المحتوى</a>
+<a class="skip" href="#sec-latest" data-i18n="nav.skip">تخطَّ إلى المحتوى</a>
 
 <header class="topbar">
   <a class="brand" href="index.html" id="brandLink">
@@ -83,25 +83,15 @@
     </div>
   </section>
 
-  <!-- 4 · اللوحات مع لينكات الأغاني -->
-  <section class="section" id="sec-gallery">
+  <!-- 4 · أحدث اللوحات -->
+  <section class="section" id="sec-latest">
     <div class="wrap">
       <div class="section__head">
-        <h2 class="section__title" data-i18n="gallery.title">لوحات وأغانيها</h2>
-        <p class="section__sub" data-i18n="gallery.sub">كل لوحة مع الأغنية التي عملت عليها.</p>
+        <h2 class="section__title" data-i18n="latest.title">أحدث اللوحات</h2>
+        <p class="section__sub" data-i18n="latest.sub">آخر اللي اتضاف من لوحات، الأحدث الأول.</p>
       </div>
-      <div class="grid" id="galleryGrid"></div>
-    </div>
-  </section>
-
-  <!-- 5 · اللوحات بالأسعار -->
-  <section class="section" id="sec-prices">
-    <div class="wrap">
-      <div class="section__head">
-        <h2 class="section__title" data-i18n="prices.title">اللوحات والأسعار</h2>
-        <p class="section__sub" data-i18n="prices.sub">اضغط على أي لوحة لتفتحها وتشوف الصورة والتفاصيل.</p>
-      </div>
-      <ul class="rows" id="priceList"></ul>
+      <div class="cat-grid" id="latestGrid"></div>
+      <p class="section__more"><a class="btn btn--ghost" id="latestCta" href="category.html?id=ai" data-i18n="latest.cta">شوف الفئة كاملة</a></p>
     </div>
   </section>
 
@@ -179,7 +169,7 @@
   <p style="padding:24px;text-align:center">هذا الموقع يحتاج JavaScript لعرض اللوحات والمقالات.</p>
 </noscript>
 
-<script src="assets/js/data.js?v=20261219z2"></script>
-<script src="assets/js/site.js?v=20261219z2"></script>
+<script src="assets/js/data.js?v=20261219z3"></script>
+<script src="assets/js/site.js?v=20261219z3"></script>
 </body>
 </html>

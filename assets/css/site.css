@@ -802,4 +802,5 @@ html[data-theme="dark"] .frame { background: #262320; border-color: #3a352d; }
   line-height: 1.9; max-width: 46ch;
 }
 .cat__sub { font-size: clamp(10.5px, .95vw, 12px); color: var(--muted); margin-top: -4px; }
+.section__more { margin-top: clamp(18px, 3vh, 32px); text-align: center; }
 .category-name-sub { margin-top: 8px; color: var(--ink-soft); font-size: clamp(13px, 1.05vw, 15px); }

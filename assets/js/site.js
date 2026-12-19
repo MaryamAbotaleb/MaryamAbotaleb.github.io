@@ -259,10 +259,22 @@
       "</div></article>";
   }
 
-  function renderGallery() {
-    var host = document.getElementById("galleryGrid");
+  /* ---------- أحدث اللوحات: آخر اللي اتضاف، الأحدث الأول ----------
+     الترتيب جاي من ترتيب اللوحات في data.js، فأي لوحة جديدة بتتضاف بتظهر هنا لوحدها. */
+  var LATEST_COUNT = 8;
+
+  function renderLatest() {
+    var host = document.getElementById("latestGrid");
     if (!host) return;
-    host.innerHTML = listed().map(function (p) { return cardHtml(p, "reveal"); }).join("");
+    var all = listed();
+    var newest = all.slice(Math.max(0, all.length - LATEST_COUNT)).reverse();
+    host.innerHTML = newest.map(function (p) { return cardHtml(p); }).join("");
+    var cta = document.getElementById("latestCta");
+    if (cta && newest.length) {
+      var c = newest[0].category;
+      cta.setAttribute("href", catHref(c));
+      cta.innerHTML = esc(t("latest.cta")) + ' <span dir="ltr">' + esc(catName(c)) + "</span>";
+    }
   }
 
   /* ---------- صفحة الفئة: لوحات الفئة، أو حالة "قريبًا" مقصودة ---------- */
@@ -305,27 +317,6 @@
     /* فئة لسه فاضية: الصفحة بسيطة عمدًا — رجوع + اسم الفئة + سطر واحد، ومفيش أي حاجة تانية */
     root.innerHTML = '<div class="wrap">' + head +
       '<p class="soon__line">' + esc(t("cat.soonLine")) + "</p></div>";
-  }
-
-  function renderPrices() {
-    var host = document.getElementById("priceList");
-    if (!host) return;
-    host.innerHTML = listed().map(function (p) {
-      return '<li class="row" data-cat="' + esc(p.category) + '">' +
-        '<a class="row__media" href="painting.html?id=' + encodeURIComponent(p.id) + '" aria-label="' + esc(tx(p.title)) + '">' +
-          artPic(p, "", "92px", ' loading="lazy" decoding="async"') +
-        "</a>" +
-        '<div class="row__main">' +
-          '<h3 class="row__title"><a href="painting.html?id=' + encodeURIComponent(p.id) + '">' + esc(tx(p.title)) + "</a></h3>" +
-          '<p class="row__meta"><span dir="ltr">' + esc(catName(p.category)) + "</span>" +
-            (p.size ? ' <span class="dot">·</span> ' + esc(tx(p.size)) : "") + "</p>" +
-        "</div>" +
-        '<div class="row__side">' +
-          '<span class="row__price">' + (money(p.price) || esc(t("price.onRequest"))) +
-            (p.price ? ' <span class="row__orig">' + esc(t("price.original")) + "</span>" : "") + "</span>" +
-          '<a class="row__cta" href="painting.html?id=' + encodeURIComponent(p.id) + '">' + esc(t("cta.preview")) + " ←</a>" +
-        "</div></li>";
-    }).join("");
   }
 
   function articleDate(iso) {
@@ -430,7 +421,7 @@
 
   /* ---------- الشريط الاجتماعي العائم (الرئيسية فقط) ---------- */
   function renderSocialRail() {
-    if (!document.getElementById("galleryGrid")) return;   // الرئيسية فقط
+    if (!document.getElementById("latestGrid")) return;   // الرئيسية فقط
     if (document.querySelector(".social-rail")) return;
     var wanted = ["instagram", "facebook", "whatsapp"];
     var items = [];
@@ -479,7 +470,7 @@
 
     root.innerHTML =
       '<div class="wrap painting">' +
-        '<a class="back" href="index.html#sec-prices"><span aria-hidden="true">→</span> ' + esc(t("painting.back")) + "</a>" +
+        '<a class="back" href="' + esc(catHref(p.category)) + '"><span aria-hidden="true">→</span> ' + esc(t("painting.backCat")) + "</a>" +
         '<div class="painting__grid">' +
           '<div class="painting__viewer painting__viewer--plain">' +
             artPic(p, "stage__art", "(max-width: 860px) 92vw, 46vw", "") +
@@ -545,7 +536,7 @@
   }
 
   function morePaintings(p) {
-    var others = listed().filter(function (x) { return x.id !== p.id; }).slice(0, 3);
+    var others = listed().filter(function (x) { return x.id !== p.id && x.category === p.category; }).slice(0, 3);
     if (!others.length) return "";
     return '<section class="more"><h2 class="more__title">' + esc(t("painting.more")) + "</h2>" +
       '<div class="more__grid">' + others.map(function (o) {
@@ -598,26 +589,6 @@
   function markReveals() {
     var sel = ".section__head, .row, .course, .article, .contact__card, .more__item";
     [].slice.call(document.querySelectorAll(sel)).forEach(function (el) { el.classList.add("reveal"); });
-  }
-
-  function galleryRail() {
-    var rail = document.getElementById("galleryGrid");
-    if (!rail) return;
-    var down = false, startX = 0, startLeft = 0;
-    rail.addEventListener("pointerdown", function (e) {
-      if (e.pointerType === "touch") return;
-      if (e.target.closest("a")) return;
-      down = true; startX = e.clientX; startLeft = rail.scrollLeft;
-      rail.classList.add("is-dragging");
-    });
-    rail.addEventListener("pointermove", function (e) {
-      if (!down) return;
-      rail.scrollLeft = startLeft - (e.clientX - startX);
-    });
-    var end = function () { down = false; rail.classList.remove("is-dragging"); };
-    rail.addEventListener("pointerup", end);
-    rail.addEventListener("pointerleave", end);
-    rail.addEventListener("pointercancel", end);
   }
 
   function applyPalette(img, root) {
@@ -728,16 +699,14 @@
     renderBrand();
     renderCover();
     renderCategories();
-    renderGallery();
+    renderLatest();
     renderFeatured();
-    renderPrices();
     renderArticles();
     renderCourses();
     renderCoursesCta();
     renderContact();
     renderSocialRail();
     splitCoverSign();
-    galleryRail();
     paletteBoot();
     renderAbout();
     renderFooter();
