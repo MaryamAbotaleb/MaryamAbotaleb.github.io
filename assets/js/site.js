@@ -207,6 +207,11 @@
       var id = b.getAttribute("data-category");
       state.category = state.category === id ? null : id;
       applyFilter();
+      /* بعد اختيار فئة ننزل لشبكة اللوحات، عشان الضغط يفتح اللوحات مش يفضل مكانه */
+      if (state.category) {
+        var sec = document.getElementById("sec-gallery");
+        if (sec) { try { sec.scrollIntoView({ behavior: "smooth", block: "start" }); } catch (err) { sec.scrollIntoView(); } }
+      }
     });
   }
 
@@ -616,15 +621,6 @@
     rail.addEventListener("pointerup", end);
     rail.addEventListener("pointerleave", end);
     rail.addEventListener("pointercancel", end);
-    rail.addEventListener("click", function (e) {
-      var link = e.target.closest(".card__link");
-      if (!link || !window.matchMedia("(hover: none)").matches) return;
-      var card = link.closest(".card");
-      if (card && !card.classList.contains("is-open")) {
-        e.preventDefault();
-        card.classList.add("is-open");
-      }
-    });
   }
 
   function applyPalette(img, root) {
