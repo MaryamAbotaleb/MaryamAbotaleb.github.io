@@ -371,7 +371,7 @@ window.SITE = {
       w: 381, h: 584,
       price: "",
       song: { title: { ar: "", en: "" }, url: "" },
-      description: { ar: "مساحة حمراء تتقاطع فيها خطوط بيضاء ونقاط سوداء.", en: "A red field crossed by white lines and black dots." },
+      description: { ar: "مساحة حمراء كثيفة تتقاطع فيها خطوط بيضاء وأشكال صغيرة.", en: "A dense red field crossed by white lines and small shapes." },
       year: ""
     },
     {
@@ -441,17 +441,6 @@ window.SITE = {
       year: ""
     },
     {
-      id: "ai22",
-      title: { ar: "كن شجاعًا", en: "Be Brave" },
-      category: "ai",
-      image: "assets/img/paintings/ai22.jpg",
-      w: 722, h: 1280,
-      price: "",
-      song: { title: { ar: "", en: "" }, url: "" },
-      description: { ar: "بنت في فستان أبيض قاعدة وسط زهور وفراشات، وحواليها لوحات خشب مكتوب عليها Be Brave وBe Kind وBe You.", en: "A girl in a white dress sitting among flowers and butterflies, with wooden signs reading Be Brave, Be Kind and Be You around her." },
-      year: ""
-    },
-    {
       id: "ai23",
       title: { ar: "شموع", en: "Candles" },
       category: "ai",
@@ -485,17 +474,6 @@ window.SITE = {
       year: ""
     },
     {
-      id: "ai26",
-      title: { ar: "زهور بالخط الأسود", en: "Flowers in Black Line" },
-      category: "ai",
-      image: "assets/img/paintings/ai26.jpg",
-      w: 416, h: 414,
-      price: "",
-      song: { title: { ar: "", en: "" }, url: "" },
-      description: { ar: "زهور وردية مرسومة بخط أسود رفيع على خلفية وردية.", en: "Pink flowers drawn in a thin black line on a pink ground." },
-      year: ""
-    },
-    {
       id: "ai27",
       title: { ar: "بنفسجي ووردي", en: "Violet and Pink" },
       category: "ai",
@@ -515,17 +493,6 @@ window.SITE = {
       price: "",
       song: { title: { ar: "", en: "" }, url: "" },
       description: { ar: "شرايط بنفسجية عريضة بتلف وتتقاطع في مساحة واحدة.", en: "Wide violet ribbons twisting and crossing inside one field." },
-      year: ""
-    },
-    {
-      id: "ai29",
-      title: { ar: "أحمر من زاوية تانية", en: "Red, Another Angle" },
-      category: "ai",
-      image: "assets/img/paintings/ai29.jpg",
-      w: 365, h: 500,
-      price: "",
-      song: { title: { ar: "", en: "" }, url: "" },
-      description: { ar: "مساحة حمراء بخطوط بيضاء وأشكال صفراء وزرقاء.", en: "A red field with white lines and yellow and blue shapes." },
       year: ""
     },
     {
@@ -574,13 +541,13 @@ window.SITE = {
     },
     {
       id: "ai34",
-      title: { ar: "كن شجاعًا وطيبًا", en: "Be Brave, Be Kind" },
+      title: { ar: "كن شجاعًا، كن طيبًا، كن نفسك", en: "Be Brave, Be Kind, Be You" },
       category: "ai",
       image: "assets/img/paintings/ai34.jpg",
       w: 962, h: 1280,
       price: "",
       song: { title: { ar: "", en: "" }, url: "" },
-      description: { ar: "بنت في فستان أبيض وسط زهور وفراشات ولوحات خشب، بدرجات أفتح.", en: "A girl in a white dress among flowers, butterflies and wooden signs, in a lighter colour grade." },
+      description: { ar: "بنت في فستان أبيض قاعدة وسط زهور وفراشات، وحواليها لوحات خشب مكتوب عليها Be Brave وBe Kind وBe You.", en: "A girl in a white dress sitting among flowers and butterflies, with wooden signs reading Be Brave, Be Kind and Be You around her." },
       year: ""
     },
     {
@@ -695,13 +662,13 @@ window.SITE = {
     },
     {
       id: "ai45",
-      title: { ar: "زهور على الحامل", en: "Flowers on the Easel" },
+      title: { ar: "زهور بالخط الأسود", en: "Flowers in Black Line" },
       category: "ai",
       image: "assets/img/paintings/ai45.jpg",
       w: 620, h: 629,
       price: "",
       song: { title: { ar: "", en: "" }, url: "" },
-      description: { ar: "زهور وردية بخط أسود رفيع على خلفية وردية، مصوّرة على الحامل.", en: "Pink flowers in a thin black line on a pink ground, photographed on the easel." },
+      description: { ar: "زهور بخط أسود رفيع على خلفية وردية بملمس ظاهر.", en: "Flowers in a thin black line on a pink ground with a visible texture." },
       year: ""
     },
     {
