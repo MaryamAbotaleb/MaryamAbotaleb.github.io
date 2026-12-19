@@ -9,7 +9,6 @@
   var CFG = S.config;
   var LANG = pickLang();
   if (!SITE.config.langReady) LANG = "ar";
-  var state = { category: null };
 
   /* ---------------- helpers ---------------- */
   function pickLang() {
@@ -66,8 +65,13 @@
     return null;
   }
 
+  function onHome() { // الصفحة الرئيسية بس هي اللي فيها الأقسام
+    var p = location.pathname;
+    return /\/$/.test(p) || p === "" || p.indexOf("index") > -1;
+  }
+
   function href(hash) { // section links: stay on page or go home
-    return location.pathname.indexOf("painting") > -1 ? "index.html" + hash : hash;
+    return onHome() ? hash : "index.html" + hash;
   }
 
   /* ---------------- language / chrome ---------------- */
@@ -110,7 +114,7 @@
       links[k].addEventListener("click", function () {
         closeMenu();
         var id = this.getAttribute("data-target");
-        if (location.pathname.indexOf("painting") === -1) {
+        if (onHome()) {
           var target = document.getElementById(id);
           if (target) history.replaceState(null, "", "#" + id);
         }
@@ -193,69 +197,17 @@
     if (fav && CFG.favicon) fav.href = CFG.favicon;
   }
 
+  function catHref(id) { return "category.html?id=" + encodeURIComponent(id); }
+
   function renderCategories() {
     var host = document.getElementById("categoryList");
     if (!host) return;
+    /* كل فئة لينك حقيقي: يشتغل حتى لو الجافاسكربت وقع، والضغط على الصورة أو الاسم بيوصل لنفس المكان */
     host.innerHTML = S.categories.map(function (c) {
       var disc = '<span class="cat__disc"' + (c.image ? ' style="background-image:url(\'' + esc(c.image) + '\')"' : "") + "></span>";
-      return '<button class="cat" type="button" data-category="' + esc(c.id) + '" aria-pressed="false">' +
-        disc + '<span class="cat__name" dir="ltr">' + esc(c.name) + "</span></button>";
+      return '<a class="cat" href="' + esc(catHref(c.id)) + '" data-category="' + esc(c.id) + '">' +
+        disc + '<span class="cat__name" dir="ltr">' + esc(c.name) + "</span></a>";
     }).join("");
-    host.addEventListener("click", function (e) {
-      var b = e.target.closest("[data-category]");
-      if (!b) return;
-      var id = b.getAttribute("data-category");
-      state.category = state.category === id ? null : id;
-      applyFilter();
-      /* بعد اختيار فئة ننزل لشبكة اللوحات، عشان الضغط يفتح اللوحات مش يفضل مكانه */
-      if (state.category) {
-        var sec = document.getElementById("sec-gallery");
-        if (sec) { try { sec.scrollIntoView({ behavior: "smooth", block: "start" }); } catch (err) { sec.scrollIntoView(); } }
-      }
-    });
-  }
-
-  function applyFilter() {
-    var cards = document.querySelectorAll("[data-cat]");
-    for (var i = 0; i < cards.length; i++) {
-      var show = !state.category || cards[i].getAttribute("data-cat") === state.category;
-      cards[i].hidden = !show;
-    }
-    var circles = document.querySelectorAll("[data-category]");
-    for (var j = 0; j < circles.length; j++) {
-      var on = circles[j].getAttribute("data-category") === state.category;
-      circles[j].classList.toggle("is-active", on);
-      circles[j].setAttribute("aria-pressed", on ? "true" : "false");
-    }
-    var hint = document.getElementById("categoryHint");
-    if (hint) hint.classList.toggle("is-filtering", !!state.category);
-
-    /* فئة من غير لوحات: تغطية مقصودة (صورة + اسم + سطر) بدل شبكة فاضية */
-    var cat = null;
-    for (var k = 0; k < S.categories.length; k++) {
-      if (S.categories[k].id === state.category) cat = S.categories[k];
-    }
-    var any = !!document.querySelector("[data-cat]:not([hidden])");
-    var spot = document.getElementById("catSpot");
-    var showSpot = !!(cat && !any);
-    if (spot) {
-      spot.hidden = !showSpot;
-      if (showSpot) {
-        var img = document.getElementById("catSpotImg");
-        var nm = document.getElementById("catSpotName");
-        var ln = document.getElementById("catSpotLine");
-        if (img) { img.src = cat.image || ""; img.alt = cat.name; }
-        if (nm) nm.textContent = cat.name;
-        if (ln) ln.textContent = t("cat.soon");
-      }
-    }
-    var grid = document.getElementById("galleryGrid");
-    if (grid) grid.hidden = showSpot;
-    var pricesSec = document.getElementById("sec-prices");
-    if (pricesSec) pricesSec.hidden = showSpot;
-
-    var empty = document.getElementById("emptyFilter");
-    if (empty) empty.hidden = true;
   }
 
   function songLink(p, cls) {
@@ -283,31 +235,78 @@
       "</picture>";
   }
 
+  function cardHtml(p, cls) {
+    var songUrl = p.song && p.song.url ? p.song.url : "";
+    var songName = p.song && p.song.title ? tx(p.song.title) : "";
+    return '<article class="card' + (cls ? " " + cls : "") + '" data-cat="' + esc(p.category) + '">' +
+      '<div class="card__media">' +
+        '<a class="card__link" href="painting.html?id=' + encodeURIComponent(p.id) + '" aria-label="' + esc(tx(p.title)) + '">' +
+          artPic(p, "", "(max-width: 620px) 70vw, 26vw", ' loading="lazy" decoding="async"') +
+        "</a>" +
+        (songUrl
+          ? '<a class="card__play" href="' + esc(songUrl) + '" target="_blank" rel="noopener noreferrer"' +
+            ' aria-label="' + esc(songName || t("cta.song")) + '" title="' + esc(songName || t("cta.song")) + '">' +
+            '<svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></a>'
+          : "") +
+        '<span class="card__veil" aria-hidden="true"><b>' + esc(tx(p.title)) + "</b>" +
+          (songName ? "<i>" + esc(songName) + "</i>" : "") + "</span>" +
+      "</div>" +
+      '<div class="card__body">' +
+        '<h3 class="card__title"><a href="painting.html?id=' + encodeURIComponent(p.id) + '">' + esc(tx(p.title)) + "</a></h3>" +
+        '<p class="card__cat"><span dir="ltr">' + esc(catName(p.category)) + "</span></p>" +
+        songLink(p, "card__song") +
+      "</div></article>";
+  }
+
   function renderGallery() {
     var host = document.getElementById("galleryGrid");
     if (!host) return;
-    host.innerHTML = listed().map(function (p) {
-      var songUrl = p.song && p.song.url ? p.song.url : "";
-      var songName = p.song && p.song.title ? tx(p.song.title) : "";
-      return '<article class="card reveal" data-cat="' + esc(p.category) + '">' +
-        '<div class="card__media">' +
-          '<a class="card__link" href="painting.html?id=' + encodeURIComponent(p.id) + '" aria-label="' + esc(tx(p.title)) + '">' +
-            artPic(p, "", "(max-width: 620px) 70vw, 26vw", ' loading="lazy" decoding="async"') +
-          "</a>" +
-          (songUrl
-            ? '<a class="card__play" href="' + esc(songUrl) + '" target="_blank" rel="noopener noreferrer"' +
-              ' aria-label="' + esc(songName || t("cta.song")) + '" title="' + esc(songName || t("cta.song")) + '">' +
-              '<svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></a>'
-            : "") +
-          '<span class="card__veil" aria-hidden="true"><b>' + esc(tx(p.title)) + "</b>" +
-            (songName ? "<i>" + esc(songName) + "</i>" : "") + "</span>" +
-        "</div>" +
-        '<div class="card__body">' +
-          '<h3 class="card__title"><a href="painting.html?id=' + encodeURIComponent(p.id) + '">' + esc(tx(p.title)) + "</a></h3>" +
-          '<p class="card__cat"><span dir="ltr">' + esc(catName(p.category)) + "</span></p>" +
-          songLink(p, "card__song") +
-        "</div></article>";
-    }).join("");
+    host.innerHTML = listed().map(function (p) { return cardHtml(p, "reveal"); }).join("");
+  }
+
+  /* ---------- صفحة الفئة: لوحات الفئة، أو حالة "قريبًا" مقصودة ---------- */
+  /* الرقم والكلمة في عنصرين منفصلين: الترتيب في RTL بيلخبط الرقم مع الكلمة لو جم في نص واحد */
+  function countLine(n) {
+    return '<p class="category-sub"><span class="category-sub__n" dir="ltr">' +
+      esc(LANG === "ar" ? arNum(n) : String(n)) + "</span><span>" + esc(t("cat.count")) + "</span></p>";
+  }
+
+  function renderCategoryPage() {
+    var root = document.getElementById("categoryPage");
+    if (!root) return;
+    var id = "";
+    try { id = new URLSearchParams(location.search).get("id") || ""; } catch (err) { id = ""; }
+    var cat = null;
+    for (var i = 0; i < S.categories.length; i++) if (S.categories[i].id === id) cat = S.categories[i];
+
+    var back = '<a class="back" href="index.html#sec-categories"><span aria-hidden="true">→</span> ' + esc(t("cat.back")) + "</a>";
+
+    if (!cat) {
+      document.title = t("cat.meta");
+      root.innerHTML = '<div class="wrap"><div class="category-head">' + back +
+        '<h1 class="category-title">' + esc(t("cat.notFound")) + "</h1></div></div>";
+      return;
+    }
+
+    document.title = cat.name + " — " + tx(CFG.siteName);
+    var items = listed().filter(function (p) { return p.category === cat.id; });
+    var head = '<div class="category-head">' + back +
+      '<h1 class="category-title"><span dir="ltr">' + esc(cat.name) + "</span></h1>" +
+      (items.length ? countLine(items.length) : "") + "</div>";
+
+    if (items.length) {
+      root.innerHTML = '<div class="wrap">' + head +
+        '<div class="cat-grid">' + items.map(function (p) { return cardHtml(p); }).join("") + "</div></div>";
+      return;
+    }
+
+    root.innerHTML = '<div class="wrap">' + head +
+      '<div class="soon">' +
+        '<span class="soon__tag">' + esc(t("cat.soonTag")) + "</span>" +
+        (cat.image ? '<div class="soon__frame"><img class="soon__img" src="' + esc(cat.image) + '" alt="" width="640" height="800" decoding="async"></div>' : "") +
+        '<p class="soon__line">' + esc(t("cat.soonLine")) + "</p>" +
+        '<div class="soon__actions"><a class="btn btn--ghost" href="index.html#sec-prices">' + esc(t("cat.seeAll")) + "</a></div>" +
+      "</div></div>";
   }
 
   function renderPrices() {
@@ -488,7 +487,7 @@
             artPic(p, "stage__art", "(max-width: 860px) 92vw, 46vw", "") +
           "</div>" +
           '<div class="painting__info">' +
-            '<p class="eyebrow"><span dir="ltr">' + esc(catName(p.category)) + "</span></p>" +
+            '<p class="eyebrow"><a class="eyebrow__link" href="' + esc(catHref(p.category)) + '"><span dir="ltr">' + esc(catName(p.category)) + "</span></a></p>" +
             '<h1 class="painting__title">' + esc(tx(p.title)) + "</h1>" +
             (p.description ? '<p class="painting__desc">' + esc(tx(p.description)) + "</p>" : "") +
             '<dl class="specs">' +
@@ -745,10 +744,10 @@
     renderAbout();
     renderFooter();
     renderPainting();
+    renderCategoryPage();
     markReveals();
     document.documentElement.classList.add("js-reveal");
     revealOnScroll();
-    applyFilter();
 
     var topbar = document.querySelector(".topbar");
     if (topbar) {
