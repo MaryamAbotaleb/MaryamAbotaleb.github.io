@@ -22,11 +22,11 @@ window.SITE = {
     // Demo build: shows a small note in the footer that content is provisional. Set false before publishing.
     demoMode: true,
 
-    // سطر الافتتاح: بيظهر أول ما الموقع يفتح، مرة واحدة في الجلسة. غيّر النص من هنا بس.
-    // البديل التاني لو زياد اختاره: ar: "اللوحات بتتكلم لوحدها." / en: "The paintings speak for themselves."
+    // سطور الافتتاح: بتظهر ورا بعض أول ما الموقع يفتح، مرة واحدة في الجلسة. غيّر النص من هنا بس.
+    // Opening lines — one after the other, once per session. Swap the text here only.
     intro: {
-      ar: "اللي مش قادرة أقوله، برسمه.",
-      en: "What I can't say, I paint."
+      ar: ["اللوحة اللي حابة تتكلم لوحدها.", "اللي مش قادر أقوله، برسمه."],
+      en: ["A painting that wants to speak for itself.", "What I can't say, I paint."]
     },
 
     siteName: { ar: "مريم أبوطالب", en: "Maryam Abotaleb" },

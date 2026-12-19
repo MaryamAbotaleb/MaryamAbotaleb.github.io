@@ -644,7 +644,16 @@ html[data-theme="dark"] .frame { border-color: #6a6154; box-shadow: 0 24px 34px 
 html.js-reveal .reveal { opacity: 0; transform: translateY(20px); transition: opacity .7s var(--ease), transform .7s var(--ease); }
 html.js-reveal .reveal.is-in { opacity: 1; transform: none; }
 
-.painting-page { background: var(--pal-bg, var(--paper)); transition: background .8s var(--ease); }
+.painting-page {
+  background: var(--pal-bg, var(--paper));
+  transition: background .8s var(--ease);
+  /* لون اللوحة نفسه: بيحل محل الوردي في الروابط والخطوط جوه الصفحة */
+  --pink: var(--pal-text, #e81065);
+}
+.painting-page .specs { border-top-color: var(--pal-text, var(--line)); }
+.painting-page .eyebrow__link { color: var(--pal-text, inherit); border-bottom-color: var(--pal-text, var(--line)); }
+.painting-page .specs a { border-bottom-color: var(--pal-text, var(--line)); }
+.painting-page .back:hover { color: var(--pal-text, var(--ink)); }
 .painting-page .tab.is-active { background: var(--pal-accent-tab, var(--pink)); border-color: var(--pal-accent-tab, var(--pink)); color: #fff; }
 .painting-page .btn--solid { background: var(--pal-btn, var(--ink)); border-color: var(--pal-btn, var(--ink)); color: var(--pal-btn-ink, #fff); }
 .painting-page .btn--solid:hover { background: var(--pal-accent, var(--pink)); border-color: var(--pal-accent, var(--pink)); color: var(--pal-accent-ink, #fff); }

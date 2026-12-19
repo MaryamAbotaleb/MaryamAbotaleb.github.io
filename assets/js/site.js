@@ -626,7 +626,7 @@
     [].slice.call(document.querySelectorAll(sel)).forEach(function (el) { el.classList.add("reveal"); });
   }
 
-  function applyPalette(img, root) {
+  function applyPalette(img, root, id) {
     try {
       var n = 40, c = document.createElement("canvas");
       c.width = n; c.height = n;
@@ -658,6 +658,14 @@
         acc = acc.map(function (v) { return Math.round(v * 0.88); });
       }
       root.style.setProperty("--pal-accent-tab", "rgb(" + acc.join(",") + ")");
+      /* لون النص والخطوط: نغمّقه أكتر لحد ما يعدي ٤٫٥:١ على الورق الفاتح */
+      var ink = accent.slice();
+      for (var ti = 0; ti < 34; ti++) {
+        var A2 = ink.map(function (v) { v = v / 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); });
+        if (0.2126 * A2[0] + 0.7152 * A2[1] + 0.0722 * A2[2] <= 0.115) break;
+        ink = ink.map(function (v) { return Math.round(v * 0.87); });
+      }
+      root.style.setProperty("--pal-text", "rgb(" + ink.join(",") + ")");
       /* تباين مضمون: لون الزر غامق بما يكفي لنص أبيض، ونص التاب حسب سطوع الأكسنت */
       var lum = function (c) {
         var a = c.map(function (v) { v = v / 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); });
@@ -669,6 +677,19 @@
       root.style.setProperty("--pal-btn-ink", lum(btn) > 0.4 ? "#1a1714" : "#ffffff");
       root.style.setProperty("--pal-accent-ink", lum(accent) > 0.34 ? "#1a1714" : "#ffffff");
       root.style.setProperty("--pal-deep", tint(0.5));
+
+      /* نحفظ الألوان عشان الزيارة الجاية تتفقبل من غير أي وميض */
+      if (id) {
+        try {
+          var keep = ["--pal-bg", "--pal-bg-dark", "--pal-accent", "--pal-accent-tab", "--pal-text", "--pal-btn", "--pal-btn-ink", "--pal-accent-ink", "--pal-deep"];
+          var cs = window.getComputedStyle(root), out = {};
+          for (var q = 0; q < keep.length; q++) {
+            var vv = cs.getPropertyValue(keep[q]).trim();
+            if (vv) out[keep[q]] = vv;
+          }
+          localStorage.setItem("maryam-pal-" + id, JSON.stringify(out));
+        } catch (e) {}
+      }
     } catch (err) { /* الرسم مش قابل للقراءة — نسيب ألوان الموقع */ }
   }
 
@@ -679,8 +700,19 @@
     try { id = new URLSearchParams(location.search).get("id") || ""; } catch (err) { id = ""; }
     var p = (S.paintings || []).filter(function (x) { return x.id === id; })[0];
     if (!p) return;
+
+    /* لو الألوان محفوظة من زيارة سابقة، نطبقها فورًا قبل ما الصورة تحمّل: مفيش وميض */
+    try {
+      var cached = localStorage.getItem("maryam-pal-" + id);
+      if (cached) {
+        var vars = JSON.parse(cached);
+        for (var k in vars) if (Object.prototype.hasOwnProperty.call(vars, k)) root.style.setProperty(k, vars[k]);
+        return;
+      }
+    } catch (e) {}
+
     var probe = new Image();
-    probe.onload = function () { applyPalette(probe, root); };
+    probe.onload = function () { applyPalette(probe, root, id); };
     probe.src = p.image;
   }
 
@@ -731,31 +763,48 @@
      العنصر بيتعمل بالجافاسكربت، فلو السكربت وقع مفيش حاجة بتغطي الصفحة. */
   function introBoot() {
     if (!onHome()) return;
-    var txt = CFG.intro ? tx(CFG.intro) : "";
-    if (!txt) return;
+    var lines = CFG.intro ? (CFG.intro[LANG] || CFG.intro[CFG.defaultLang]) : null;
+    if (!lines) return;
+    if (typeof lines === "string") lines = [lines];
+    if (!lines.length) return;
     try { if (sessionStorage.getItem("maryam-intro") === "1") return; } catch (e) {}
     if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     var el = document.createElement("div");
     el.className = "intro";
     el.setAttribute("aria-hidden", "true");
-    el.innerHTML = '<p class="intro__line">' + esc(txt) + "</p>";
+    el.innerHTML = '<p class="intro__line"></p>';
     document.body.appendChild(el);
     document.documentElement.classList.add("intro-open");
+    var lineEl = el.querySelector(".intro__line");
 
-    var closed = false;
+    var closed = false, i = 0, holdT = 0, gapT = 0;
     function close() {
       if (closed) return;
       closed = true;
+      window.clearTimeout(holdT); window.clearTimeout(gapT);
       try { sessionStorage.setItem("maryam-intro", "1"); } catch (e) {}
       el.classList.remove("is-in");
       el.classList.add("is-out");
       document.documentElement.classList.remove("intro-open");
       window.setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, 700);
     }
-    requestAnimationFrame(function () { el.classList.add("is-in"); });
-    var timer = window.setTimeout(close, 2700);   /* ٠٫٦ دخول + ٢ ثبات + خروج */
-    function skip() { window.clearTimeout(timer); close(); }
+    function next() {
+      if (closed) return;
+      if (i >= lines.length) { close(); return; }
+      lineEl.textContent = lines[i++];
+      el.classList.add("is-in");
+      el.classList.remove("is-out");
+      holdT = window.setTimeout(function () {
+        if (closed) return;
+        el.classList.remove("is-in");
+        el.classList.add("is-out");
+        gapT = window.setTimeout(next, 560);
+      }, 2600);
+    }
+    next();
+
+    function skip() { close(); }
     el.addEventListener("click", skip);
     el.addEventListener("touchstart", skip, { passive: true });
     document.addEventListener("keydown", function (e) {
