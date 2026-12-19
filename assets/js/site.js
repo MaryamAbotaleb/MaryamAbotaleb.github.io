@@ -468,6 +468,11 @@
 
     document.title = tx(p.title) + " — " + tx(CFG.siteName);
 
+    /* ترتيب اللوحات جوه نفس الفئة: بيتستخدم في عدّاد الموضع والسحب بين اللوحات */
+    var sibs = listed().filter(function (x) { return x.category === p.category; });
+    var pos = 0;
+    for (var si = 0; si < sibs.length; si++) if (sibs[si].id === p.id) pos = si;
+
     root.innerHTML =
       '<div class="wrap painting">' +
         '<a class="back" href="' + esc(catHref(p.category)) + '"><span aria-hidden="true">→</span> ' + esc(t("painting.backCat")) + "</a>" +
@@ -477,6 +482,7 @@
           "</div>" +
           '<div class="painting__info">' +
             '<p class="eyebrow"><a class="eyebrow__link" href="' + esc(catHref(p.category)) + '"><span dir="ltr">' + esc(catName(p.category)) + "</span></a></p>" +
+            (sibs.length > 1 ? '<p class="painting__pos"><span dir="ltr">' + (pos + 1) + " / " + sibs.length + "</span></p>" : "") +
             '<h1 class="painting__title">' + esc(tx(p.title)) + "</h1>" +
             (p.description ? '<p class="painting__desc">' + esc(tx(p.description)) + "</p>" : "") +
             '<dl class="specs">' +
@@ -500,7 +506,35 @@
       "</div>";
 
     setArtRatio(root);
+    swipeNav(root, sibs, pos);
+  }
 
+  /* ---------- التنقل بين لوحات نفس الفئة: سحب باللمس + أسهم الكيبورد ---------- */
+  function swipeNav(root, sibs, pos) {
+    if (!sibs || sibs.length < 2) return;
+    var rtl = document.documentElement.dir === "rtl";
+    function go(i) {
+      var n = sibs[(i + sibs.length) % sibs.length];
+      if (n) location.href = "painting.html?id=" + encodeURIComponent(n.id);
+    }
+    var x0 = null, y0 = null, t0 = 0;
+    root.addEventListener("touchstart", function (e) {
+      if (e.touches.length !== 1) return;
+      x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; t0 = Date.now();
+    }, { passive: true });
+    root.addEventListener("touchend", function (e) {
+      if (x0 === null) return;
+      var t = e.changedTouches[0], dx = t.clientX - x0, dy = t.clientY - y0, dt = Date.now() - t0;
+      x0 = null;
+      if (dt > 900 || Math.abs(dx) < 60 || Math.abs(dx) < Math.abs(dy) * 1.4) return;
+      var forward = rtl ? dx < 0 : dx > 0;   /* في العربي السحب لليسار = اللي بعده */
+      go(forward ? pos + 1 : pos - 1);
+    }, { passive: true });
+    document.addEventListener("keydown", function (e) {
+      if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+      var forward = (e.key === "ArrowLeft") === rtl;
+      go(forward ? pos + 1 : pos - 1);
+    });
   }
 
   /* نسبة أبعاد الرسم: تضبط الإطار ومساحة الطباعة حتى لا يُقتطع الرسم ولا يُمطّ. */
