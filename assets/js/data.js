@@ -354,13 +354,13 @@ window.SITE = {
     },
     {
       id: "ai14",
-      title: { ar: "زهور", en: "Flowers" },
+      title: { ar: "حديقة الأحلام", en: "Dreamy Garden" },
       category: "ai",
       image: "assets/img/paintings/ai14.jpg",
       w: 456, h: 661,
       price: "",
       song: { title: { ar: "", en: "" }, url: "" },
-      description: { ar: "زهور حمراء وصفراء على خلفية زرقاء مليانة دوائر ورشّات.", en: "Red and yellow flowers on a blue ground full of circles and splashes." },
+      description: { ar: "زهور حمراء وصفراء على خلفية زرقاء مليانة دوائر ورشّات. أكريليك على كانفاس، 30 × 40 سم، 2024.", en: "Red and yellow flowers on a blue ground full of circles and splashes. Acrylic on canvas, 30 x 40 cm, 2024." },
       year: ""
     },
     {
