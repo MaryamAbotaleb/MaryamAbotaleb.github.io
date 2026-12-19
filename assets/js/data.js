@@ -217,7 +217,7 @@ window.SITE = {
       w: 853, h: 1280,
       price: "",
       song: { title: { ar: "", en: "" }, url: "" },
-      description: { ar: "دوامة وردية تنمو من قلب واحد وتتفرّع فروعًا وأوراقًا، كأن اللوحة نبض لا يتوقف.", en: "A pink swirl growing out of a single heart and branching into stems and leaves, as if the painting were a pulse that never stops." },
+      description: { ar: "دوامة وردية بفروع وأوراق على خلفية وردية.", en: "A pink swirl with stems and leaves on a pink ground." },
       year: ""
     },
     {
@@ -228,7 +228,7 @@ window.SITE = {
       w: 720, h: 1280,
       price: "",
       song: { title: { ar: "", en: "" }, url: "" },
-      description: { ar: "وجه مغمض العينين من كتل زرقاء وبنفسجية، تحيط به كرات صغيرة تشبه الكواكب.", en: "A closed-eyed face built from blue and violet blocks, ringed by small spheres that look like planets." },
+      description: { ar: "وجه مغمض العينين من كتل زرقاء وبنفسجية، وحواليه كرات صغيرة.", en: "A closed-eyed face of blue and violet blocks, with small spheres around it." },
       year: ""
     },
     {
@@ -239,7 +239,7 @@ window.SITE = {
       w: 853, h: 1280,
       price: "",
       song: { title: { ar: "", en: "" }, url: "" },
-      description: { ar: "بنت مبتسمة وسط وجوه وسلالم وأقواس، كأنها واقفة في مدينة اتبنت من حكاياتها.", en: "A smiling girl among faces, stairs and arches, as if she were standing in a city built out of her own stories." },
+      description: { ar: "بنت بتتبسم وسط وجوه وسلالم وأقواس، بأزرق وتركواز ووردي.", en: "A smiling young woman among faces, stairs and arches, in blue, turquoise and pink." },
       year: ""
     },
     {
@@ -250,7 +250,7 @@ window.SITE = {
       w: 916, h: 665,
       price: "",
       song: { title: { ar: "", en: "" }, url: "" },
-      description: { ar: "أزرق وأحمر وأبيض يتلاطموا كأمواج على سطح ماء، بضربات فرشاة واسعة ورشّات خفيفة.", en: "Blue, red and white colliding like waves on water, in wide brushstrokes and light splashes." },
+      description: { ar: "ضربات أزرق وأحمر وأبيض متلاطمة على سطح واحد، مع رشّات خفيفة.", en: "Blue, red and white strokes colliding across one surface, with light splashes." },
       year: ""
     },
     {
@@ -261,7 +261,7 @@ window.SITE = {
       w: 522, h: 783,
       price: "",
       song: { title: { ar: "", en: "" }, url: "" },
-      description: { ar: "بنت بشعر أحمر مجعّد وتاج صغير، حوالينها قمر وسلّم ووردة وعين بتراقب.", en: "A girl with curly red hair and a small crown, surrounded by a moon, a staircase, a rose and a watching eye." },
+      description: { ar: "بنت بشعر أحمر مجعّد وتاج صغير، وحوالينها قمر وسلّم ووردة وعين.", en: "A girl with curly red hair and a small crown, with a moon, a staircase, a rose and an eye around her." },
       year: ""
     },
     {
@@ -272,7 +272,7 @@ window.SITE = {
       w: 784, h: 1038,
       price: "",
       song: { title: { ar: "", en: "" }, url: "" },
-      description: { ar: "يد ممدودة بتمسك وردة على خلفية وردية فاتحة، وفي الركن عين نصف مغمضة بتراقب.", en: "An outstretched hand holding a rose on a pale pink ground, with a half-closed eye watching from the corner." },
+      description: { ar: "يد ممدودة بتمسك وردة على خلفية وردية فاتحة، وفي الركن عين نصف مغمضة.", en: "An outstretched hand holding a rose on a pale pink ground, with a half-closed eye in the corner." },
       year: ""
     },
     {
@@ -283,7 +283,7 @@ window.SITE = {
       w: 568, h: 769,
       price: "",
       song: { title: { ar: "", en: "" }, url: "" },
-      description: { ar: "تكوين تجريدي متلاطم بالأحمر والأزرق والأصفر، تتقاطع فيه خطوط بيضاء حرّة كأنها كلمات.", en: "A churning abstract of red, blue and yellow crossed by loose white lines that read like words." },
+      description: { ar: "تكوين بالأحمر والأزرق والأصفر تتقاطع فيه خطوط بيضاء.", en: "A composition in red, blue and yellow crossed by white lines." },
       year: ""
     },
     {
@@ -294,7 +294,7 @@ window.SITE = {
       w: 550, h: 884,
       price: "",
       song: { title: { ar: "", en: "" }, url: "" },
-      description: { ar: "زهور توليب حمراء وصفراء على خلفية زرقاء عميقة، بسوق خضراء وخطوط سوداء تحدد كل زهرة.", en: "Red and yellow tulips on a deep blue ground, with long green stems and black lines drawing each flower." },
+      description: { ar: "توليب أحمر وأصفر على خلفية زرقاء، بسوق خضراء وخطوط سوداء.", en: "Red and yellow tulips on a blue ground, with green stems and black lines." },
       year: ""
     },
     {
@@ -305,7 +305,7 @@ window.SITE = {
       w: 938, h: 1280,
       price: "",
       song: { title: { ar: "", en: "" }, url: "" },
-      description: { ar: "رقم «٣» كبير محفور في خلفية زرقاء داكنة، حواليه عصفور أبيض وقمر ونجوم خفيفة.", en: "A large number 3 carved into a dark blue ground, with a white bird, a moon and faint stars around it." },
+      description: { ar: "رقم ٣ كبير على خلفية زرقاء داكنة، وحواليه عصفور أبيض وقمر.", en: "A large number 3 on a dark blue ground, with a white bird and a moon around it." },
       year: ""
     },
     {
@@ -316,7 +316,7 @@ window.SITE = {
       w: 946, h: 1244,
       price: "",
       song: { title: { ar: "", en: "" }, url: "" },
-      description: { ar: "زهور وردية وأخضر على خلفية بيضا فاضية، بخطوط نظيفة ومساحات لون مسطحة.", en: "Pink and green flowers on an empty white ground, drawn in clean lines and flat areas of colour." },
+      description: { ar: "زهور وردية وأخضر على خلفية بيضا فاضية، بخطوط نظيفة.", en: "Pink and green flowers on an empty white ground, in clean lines." },
       year: ""
     },
     {
@@ -327,7 +327,7 @@ window.SITE = {
       w: 962, h: 1280,
       price: "",
       song: { title: { ar: "", en: "" }, url: "" },
-      description: { ar: "وجه في البروفايل بيتحوّل لشرايط بنفسجية بتلتف حول نفسها، بأشكال ناعمة زي الحرير.", en: "A face in profile turning into violet ribbons that coil around themselves, as soft as silk." },
+      description: { ar: "وجه في البروفايل بيتحوّل لشرايط بنفسجية بتلتف حول نفسها.", en: "A face in profile turning into violet ribbons that coil around themselves." },
       year: ""
     },
     {
@@ -338,7 +338,7 @@ window.SITE = {
       w: 760, h: 1081,
       price: "",
       song: { title: { ar: "", en: "" }, url: "" },
-      description: { ar: "قلوب وردية وحمراء بتصعد سلم حلزوني على خلفية سماوية، وحوالينها كلمات «You Loved» مكرّرة.", en: "Pink and red hearts climbing a spiral staircase against a sky, with the words You Loved repeated around them." },
+      description: { ar: "قلوب وردية وحمراء بتصعد سلم حلزوني على خلفية سماوية، وحوالينها كلمة You Loved مكرّرة.", en: "Pink and red hearts climbing a spiral staircase against a sky, with the words You Loved repeated around them." },
       year: ""
     },
     {
@@ -349,7 +349,7 @@ window.SITE = {
       w: 277, h: 374,
       price: "",
       song: { title: { ar: "", en: "" }, url: "" },
-      description: { ar: "توليب أحمر متفتح على ساق خضراء، وخلفيته موجات برتقالي وأزرق متداخلة.", en: "A red tulip in bloom on a green stem, against interlocking orange and blue waves." },
+      description: { ar: "توليب أحمر على ساق خضراء، وخلفيته موجات برتقالي وأزرق.", en: "A red tulip on a green stem, against orange and blue waves." },
       year: ""
     },
     {
@@ -360,7 +360,7 @@ window.SITE = {
       w: 456, h: 661,
       price: "",
       song: { title: { ar: "", en: "" }, url: "" },
-      description: { ar: "زهور حمراء وصفراء على خلفية زرقاء مليانة دوائر ورشّات. أكريليك على كانفاس، 30 × 40 سم، 2024.", en: "Red and yellow flowers on a blue ground full of circles and splashes. Acrylic on canvas, 30 x 40 cm, 2024." },
+      description: { ar: "زهور حمراء وصفراء على خلفية زرقاء فيها دوائر ورشّات. أكريليك على كانفاس، 30 × 40 سم، 2024.", en: "Red and yellow flowers on a blue ground with circles and splashes. Acrylic on canvas, 30 x 40 cm, 2024." },
       year: ""
     },
     {
@@ -371,7 +371,7 @@ window.SITE = {
       w: 381, h: 584,
       price: "",
       song: { title: { ar: "", en: "" }, url: "" },
-      description: { ar: "مساحة حمراء كثيفة تتقاطع فيها خطوط بيضاء حرّة ونقاط سوداء.", en: "A dense red field crossed by loose white lines and black dots." },
+      description: { ar: "مساحة حمراء تتقاطع فيها خطوط بيضاء ونقاط سوداء.", en: "A red field crossed by white lines and black dots." },
       year: ""
     },
     {
@@ -382,7 +382,7 @@ window.SITE = {
       w: 522, h: 742,
       price: "",
       song: { title: { ar: "", en: "" }, url: "" },
-      description: { ar: "أزرق وأحمر وأخضر وأبيض متطبّقين فوق بعض بضربات عريضة، بإحساس طبقات زجاج أو ماء.", en: "Blue, red, green and white layered in broad strokes, with the feel of layers of glass or water." },
+      description: { ar: "أزرق وأحمر وأخضر وأبيض متطبّقين بضربات عريضة.", en: "Blue, red, green and white layered in broad strokes." },
       year: ""
     },
     {
@@ -393,7 +393,7 @@ window.SITE = {
       w: 853, h: 1280,
       price: "",
       song: { title: { ar: "", en: "" }, url: "" },
-      description: { ar: "تكوين رمادي بالكامل: سلالم ووجوه وأقواس مبنية من الظل والنور بس.", en: "An entirely grey composition of stairs, faces and arches built from nothing but shadow and light." },
+      description: { ar: "تكوين رمادي كله: سلالم ووجوه وأقواس من الظل والنور.", en: "An all-grey composition of stairs, faces and arches in shadow and light." },
       year: ""
     },
     {
@@ -404,7 +404,7 @@ window.SITE = {
       w: 960, h: 1280,
       price: "",
       song: { title: { ar: "", en: "" }, url: "" },
-      description: { ar: "مكعبات وأشكال هندسية طايرة فوق ميه وأشجار، بخلفية سماوية وأصفر دافئ.", en: "Cubes and geometric shapes floating above water and trees, against a sky and a warm yellow." },
+      description: { ar: "مكعبات وأشكال هندسية طايرة فوق ميه وأشجار، بخلفية سماوية وأصفر.", en: "Cubes and geometric shapes floating above water and trees, against a sky and yellow." },
       year: ""
     },
     {
@@ -415,7 +415,7 @@ window.SITE = {
       w: 1025, h: 1280,
       price: "",
       song: { title: { ar: "", en: "" }, url: "" },
-      description: { ar: "سلالم بنفسجية بتلتف وتطلع ناحية شمس برتقالية، وفي النص بنت صغيرة واقفة على درجة.", en: "Violet stairs curving upward towards an orange sun, with a small girl standing on one step." },
+      description: { ar: "سلالم بنفسجية بتلتف ناحية شمس برتقالية، وبنت صغيرة واقفة على درجة.", en: "Violet stairs curving towards an orange sun, with a small girl standing on a step." },
       year: ""
     },
     {
@@ -426,7 +426,7 @@ window.SITE = {
       w: 938, h: 1280,
       price: "",
       song: { title: { ar: "", en: "" }, url: "" },
-      description: { ar: "رقم «٣» أزرق كبير على خلفية سماوية، حواليه طير وأشكال بتدور زي دولاب.", en: "A large blue number 3 on a sky ground, with a bird and shapes circling like a wheel." },
+      description: { ar: "رقم ٣ أزرق كبير على خلفية سماوية، وحواليه طير وأشكال بتدور.", en: "A large blue number 3 on a sky ground, with a bird and shapes circling around it." },
       year: ""
     },
     {
@@ -437,7 +437,7 @@ window.SITE = {
       w: 583, h: 857,
       price: "",
       song: { title: { ar: "", en: "" }, url: "" },
-      description: { ar: "خلفية كريمية عليها رشّات سوداء وزرقاء طويلة، كأن حد رمى الحبر وسابه يجري.", en: "A cream ground with long black and blue splashes, as if ink were thrown and left to run." },
+      description: { ar: "خلفية كريمية عليها رشّات سوداء وزرقاء طويلة.", en: "A cream ground with long black and blue splashes." },
       year: ""
     },
     {
@@ -448,7 +448,7 @@ window.SITE = {
       w: 722, h: 1280,
       price: "",
       song: { title: { ar: "", en: "" }, url: "" },
-      description: { ar: "بنت في فستان أبيض قاعدة وسط زهور وفراشات، وحواليها لوحات خشب مكتوب عليها «Be Brave» و«Be Kind» و«Be You».", en: "A girl in a white dress sitting among flowers and butterflies, with wooden signs reading Be Brave, Be Kind and Be You around her." },
+      description: { ar: "بنت في فستان أبيض قاعدة وسط زهور وفراشات، وحواليها لوحات خشب مكتوب عليها Be Brave وBe Kind وBe You.", en: "A girl in a white dress sitting among flowers and butterflies, with wooden signs reading Be Brave, Be Kind and Be You around her." },
       year: ""
     },
     {
@@ -459,7 +459,7 @@ window.SITE = {
       w: 722, h: 1280,
       price: "",
       song: { title: { ar: "", en: "" }, url: "" },
-      description: { ar: "وجوه زرقاء وبنفسجية بتطلع من الضلمة، وفي النص شمعة واقفة لوحدها وحوالينها نجوم خفيفة.", en: "Blue and violet faces emerging from the dark, with a single candle standing in the middle and faint stars around." },
+      description: { ar: "وجوه زرقاء وبنفسجية على خلفية غامقة، وشمعة واقفة في النص ونجوم خفيفة.", en: "Blue and violet faces on a dark ground, a single candle in the middle and faint stars." },
       year: ""
     },
     {
@@ -470,7 +470,7 @@ window.SITE = {
       w: 762, h: 926,
       price: "",
       song: { title: { ar: "", en: "" }, url: "" },
-      description: { ar: "وجهين بين الأحمر والأزرق على نفس اللوحة، ملامحهم هادية والألوان حواليها صاخبة.", en: "Two faces in red and blue on the same canvas, calm in feature while the colours around them are loud." },
+      description: { ar: "وجهين بالأحمر والأزرق على نفس اللوحة.", en: "Two faces, one red and one blue, in the same picture." },
       year: ""
     },
     {
@@ -481,7 +481,7 @@ window.SITE = {
       w: 514, h: 770,
       price: "",
       song: { title: { ar: "", en: "" }, url: "" },
-      description: { ar: "بورتريه بتكوين متراكم: بنت في المقدمة، ووجه تاني فوقها، وقمر وسلّم ووردة في الخلفية.", en: "A portrait in layers: a girl in front, another face above her, and a moon, a staircase and a rose behind." },
+      description: { ar: "بنت في المقدمة ووجه تاني فوقها، وقمر وسلّم ووردة في الخلفية.", en: "A girl in front, another face above her, and a moon, a staircase and a rose behind." },
       year: ""
     },
     {
@@ -492,7 +492,7 @@ window.SITE = {
       w: 416, h: 414,
       price: "",
       song: { title: { ar: "", en: "" }, url: "" },
-      description: { ar: "زهور وردية مرسومة بخط أسود رفيع على خلفية وردية فاتحة.", en: "Pink flowers drawn in a thin black line on a pale pink ground." },
+      description: { ar: "زهور وردية مرسومة بخط أسود رفيع على خلفية وردية.", en: "Pink flowers drawn in a thin black line on a pink ground." },
       year: ""
     },
     {
@@ -503,7 +503,7 @@ window.SITE = {
       w: 558, h: 939,
       price: "",
       song: { title: { ar: "", en: "" }, url: "" },
-      description: { ar: "أشكال بنفسجية ووردية بتلتف حوالين نفسها زي أمواج، بكور وردية طايرة بينهم.", en: "Violet and pink forms curling around themselves like waves, with pink spheres floating between them." },
+      description: { ar: "أشكال بنفسجية ووردية بتلتف حوالين نفسها، وكور وردية طايرة بينهم.", en: "Violet and pink forms curling around themselves, with pink spheres floating between them." },
       year: ""
     },
     {
@@ -514,7 +514,7 @@ window.SITE = {
       w: 962, h: 1280,
       price: "",
       song: { title: { ar: "", en: "" }, url: "" },
-      description: { ar: "شرايط بنفسجية عريضة بتلف وتتقاطع في مساحة واحدة، بتكوين قريب من النحت.", en: "Wide violet ribbons twisting and crossing inside a single field, in a composition close to sculpture." },
+      description: { ar: "شرايط بنفسجية عريضة بتلف وتتقاطع في مساحة واحدة.", en: "Wide violet ribbons twisting and crossing inside one field." },
       year: ""
     },
     {
@@ -525,7 +525,7 @@ window.SITE = {
       w: 365, h: 500,
       price: "",
       song: { title: { ar: "", en: "" }, url: "" },
-      description: { ar: "نفس اللوحة الحمراء بلقطة تانية، بأشكال صفراء وزرقاء على أرضية حمراء.", en: "The same red painting from a second angle, with yellow and blue shapes on a red field." },
+      description: { ar: "مساحة حمراء بخطوط بيضاء وأشكال صفراء وزرقاء.", en: "A red field with white lines and yellow and blue shapes." },
       year: ""
     },
     {
@@ -536,7 +536,7 @@ window.SITE = {
       w: 790, h: 1200,
       price: "",
       song: { title: { ar: "", en: "" }, url: "" },
-      description: { ar: "كلمة «Ribbon» بخط حر كبير، حوالينها رشّات تركواز ووردي وأسود زي فرشاة جافة.", en: "The word Ribbon in large free lettering, ringed by turquoise, pink and black strokes like a dry brush." },
+      description: { ar: "كلمة Ribbon بخط كبير، وحوالينها رشّات تركواز ووردي وأسود.", en: "The word Ribbon in large lettering, ringed by turquoise, pink and black strokes." },
       year: ""
     },
     {
@@ -547,7 +547,7 @@ window.SITE = {
       w: 486, h: 966,
       price: "",
       song: { title: { ar: "", en: "" }, url: "" },
-      description: { ar: "بنت بشعر غامق واقفة وسط سحاب وأقواس، فوقها قمر كبير.", en: "A dark-haired girl standing among clouds and arches, with a large moon above her." },
+      description: { ar: "بنت بشعر غامق واقفة وسط سحاب وأقواس، وفوقها قمر كبير.", en: "A dark-haired girl among clouds and arches, with a large moon above her." },
       year: ""
     },
     {
@@ -558,7 +558,7 @@ window.SITE = {
       w: 548, h: 874,
       price: "",
       song: { title: { ar: "", en: "" }, url: "" },
-      description: { ar: "وردي قوي بيغطي اللوحة، وفوقه خطوط زرقاء وخضراء سريعة ورشّات كثيرة.", en: "A strong pink covering the canvas, with fast blue and green lines and plenty of splashes on top." },
+      description: { ar: "وردي قوي بيغطي اللوحة، وفوقه خطوط زرقاء وخضراء ورشّات.", en: "A strong pink covering the picture, with blue and green lines and splashes on top." },
       year: ""
     },
     {
@@ -569,7 +569,7 @@ window.SITE = {
       w: 906, h: 1280,
       price: "",
       song: { title: { ar: "", en: "" }, url: "" },
-      description: { ar: "شفايف حمرا كبيرة في وسط سحاب وزخارف، وفوقهم قمر صغير.", en: "Large red lips in the middle of clouds and ornament, with a small moon above." },
+      description: { ar: "شفايف حمرا كبيرة وسط سحاب وزخارف، وفوقهم قمر صغير.", en: "Large red lips among clouds and ornament, with a small moon above." },
       year: ""
     },
     {
@@ -580,7 +580,7 @@ window.SITE = {
       w: 962, h: 1280,
       price: "",
       song: { title: { ar: "", en: "" }, url: "" },
-      description: { ar: "نفس اللوحة بدرجات ألوان أفتح: بنت في فستان أبيض وسط زهور وفراشات ولوحات خشب.", en: "The same painting in a lighter colour grade: a girl in a white dress among flowers, butterflies and wooden signs." },
+      description: { ar: "بنت في فستان أبيض وسط زهور وفراشات ولوحات خشب، بدرجات أفتح.", en: "A girl in a white dress among flowers, butterflies and wooden signs, in a lighter colour grade." },
       year: ""
     },
     {
@@ -591,7 +591,7 @@ window.SITE = {
       w: 415, h: 599,
       price: "",
       song: { title: { ar: "", en: "" }, url: "" },
-      description: { ar: "خلفية مليانة ألوان كثيفة، وفوقها كلمات عربية بيضا مكتوبة بالفرشاة.", en: "A ground packed with dense colour, with white Arabic words brushed over it." },
+      description: { ar: "خلفية بألوان كثيفة، وفوقها كلمات عربية بيضا بالفرشاة.", en: "A ground of dense colour with white Arabic words brushed over it." },
       year: ""
     },
     {
@@ -602,7 +602,7 @@ window.SITE = {
       w: 962, h: 1280,
       price: "",
       song: { title: { ar: "", en: "" }, url: "" },
-      description: { ar: "وجه في البروفايل مغمض العينين، محاط بشرايط بنفسجية ناعمة زي الدخان.", en: "A face in profile with closed eyes, wrapped in soft violet ribbons like smoke." },
+      description: { ar: "وجه في البروفايل مغمض العينين، محاط بشرايط بنفسجية ناعمة.", en: "A face in profile with closed eyes, wrapped in soft violet ribbons." },
       year: ""
     },
     {
@@ -613,7 +613,7 @@ window.SITE = {
       w: 962, h: 1280,
       price: "",
       song: { title: { ar: "", en: "" }, url: "" },
-      description: { ar: "أشكال بنفسجية مطوية فوق بعض زي قماش متراكب، بكور صغيرة مدسوسة بينهم.", en: "Violet forms folded over one another like layered cloth, with small spheres tucked between them." },
+      description: { ar: "أشكال بنفسجية مطوية فوق بعض، وكور صغيرة بينهم.", en: "Violet forms folded over one another, with small spheres between them." },
       year: ""
     },
     {
@@ -624,7 +624,7 @@ window.SITE = {
       w: 853, h: 1280,
       price: "",
       song: { title: { ar: "", en: "" }, url: "" },
-      description: { ar: "زهور وردية كبيرة على سيقان منحنية، والأرض رقعة شطرنج تمتد ناحية أفق بعيد.", en: "Large pink flowers on curving stems over a chessboard floor that runs towards a distant horizon." },
+      description: { ar: "زهور وردية كبيرة على سيقان منحنية، وأرض رقعة شطرنج تمتد لأفق بعيد.", en: "Large pink flowers on curving stems over a chessboard floor running to a distant horizon." },
       year: ""
     },
     {
@@ -635,7 +635,7 @@ window.SITE = {
       w: 470, h: 940,
       price: "",
       song: { title: { ar: "", en: "" }, url: "" },
-      description: { ar: "بنت بشعر أحمر مجعّد وتاج صغير، على خلفية بحر وقمر وأشكال بيضا خفيفة.", en: "A girl with curly red hair and a small crown, against a sea, a moon and faint white shapes." },
+      description: { ar: "بنت بشعر أحمر مجعّد وتاج صغير، على خلفية بحر وقمر.", en: "A girl with curly red hair and a small crown, against a sea and a moon." },
       year: ""
     },
     {
@@ -646,7 +646,7 @@ window.SITE = {
       w: 962, h: 1280,
       price: "",
       song: { title: { ar: "", en: "" }, url: "" },
-      description: { ar: "وجه شاحب نصه مختفي ورا شكل زي القناع، وفي الركن التاني قناع تاني بيبتسم.", en: "A pale face half hidden behind a mask-like shape, with another smiling mask in the opposite corner." },
+      description: { ar: "وجه شاحب نصه ورا شكل زي القناع، وقناع تاني بيبتسم في الركن.", en: "A pale face half behind a mask-like shape, and another smiling mask in the corner." },
       year: ""
     },
     {
@@ -657,7 +657,7 @@ window.SITE = {
       w: 722, h: 1280,
       price: "",
       song: { title: { ar: "", en: "" }, url: "" },
-      description: { ar: "مكعب صغير طاير في وسط سما بحري وأصفر، حواليه نجوم وأشكال هندسية خفيفة.", en: "A small cube floating in a sea-blue and yellow sky, with stars and light geometric shapes around it." },
+      description: { ar: "مكعب صغير طاير في سما زرقا وصفرا، وحواليه نجوم وأشكال هندسية.", en: "A small cube floating in a blue and yellow sky, with stars and geometric shapes around it." },
       year: ""
     },
     {
@@ -668,7 +668,7 @@ window.SITE = {
       w: 853, h: 1280,
       price: "",
       song: { title: { ar: "", en: "" }, url: "" },
-      description: { ar: "زهور وردية كبيرة على سيقان رفيعة، بخلفية فيها أزرق وتركواز وأصفر.", en: "Large pink flowers on thin stems, against a ground of blue, turquoise and yellow." },
+      description: { ar: "زهور وردية على سيقان رفيعة، بخلفية أزرق وتركواز وأصفر.", en: "Pink flowers on thin stems, against blue, turquoise and yellow." },
       year: ""
     },
     {
@@ -679,7 +679,7 @@ window.SITE = {
       w: 722, h: 1280,
       price: "",
       song: { title: { ar: "", en: "" }, url: "" },
-      description: { ar: "غسالة أتوماتيك مرسومة وسط مشهد بحري حالم، بكور ونباتات وأشكال هندسية حواليها.", en: "A washing machine drawn into a dreamy seaside scene, with spheres, plants and geometric shapes around it." },
+      description: { ar: "غسالة أتوماتيك وسط مشهد بحري، بكور ونباتات وأشكال هندسية.", en: "A washing machine in a seaside scene, with spheres, plants and geometric shapes." },
       year: ""
     },
     {
@@ -690,7 +690,7 @@ window.SITE = {
       w: 640, h: 1280,
       price: "",
       song: { title: { ar: "", en: "" }, url: "" },
-      description: { ar: "بورتريه لبنت بشعر أحمر مجعّد وتاج، على خلفية سماوية فاتحة.", en: "A portrait of a girl with curly red hair and a crown, against a pale sky." },
+      description: { ar: "بورتريه لبنت بشعر أحمر مجعّد وتاج على خلفية سماوية فاتحة.", en: "A portrait of a girl with curly red hair and a crown against a pale sky." },
       year: ""
     },
     {
@@ -701,7 +701,7 @@ window.SITE = {
       w: 620, h: 629,
       price: "",
       song: { title: { ar: "", en: "" }, url: "" },
-      description: { ar: "زهور وردية بخط أسود رفيع، مصوّرة على الحامل في ضوء النهار.", en: "Pink flowers in a thin black line, photographed on the easel in daylight." },
+      description: { ar: "زهور وردية بخط أسود رفيع على خلفية وردية، مصوّرة على الحامل.", en: "Pink flowers in a thin black line on a pink ground, photographed on the easel." },
       year: ""
     },
     {
@@ -712,7 +712,7 @@ window.SITE = {
       w: 486, h: 735,
       price: "",
       song: { title: { ar: "", en: "" }, url: "" },
-      description: { ar: "بورتريه لسيدة بشعر داكن وإكليل، على خلفية وردية غنية بالزخارف.", en: "A portrait of a dark-haired woman with a wreath, against a pink ground rich in ornament." },
+      description: { ar: "بورتريه لسيدة بشعر داكن وإكليل على خلفية وردية بزخارف.", en: "A portrait of a dark-haired woman with a wreath on a pink ornamental ground." },
       year: ""
     },
     {
@@ -723,7 +723,7 @@ window.SITE = {
       w: 722, h: 1280,
       price: "",
       song: { title: { ar: "", en: "" }, url: "" },
-      description: { ar: "أشكال بنفسجية وصفراء متقابلة كأنها وجه في مراية، بخطوط ناعمة وخلفية فاتحة.", en: "Violet and yellow shapes facing each other like a face in a mirror, in soft lines on a pale ground." },
+      description: { ar: "أشكال بنفسجية وصفراء متقابلة، بخطوط ناعمة على خلفية فاتحة.", en: "Violet and yellow shapes facing each other, in soft lines on a pale ground." },
       year: ""
     },
     {
@@ -734,7 +734,7 @@ window.SITE = {
       w: 934, h: 1228,
       price: "",
       song: { title: { ar: "", en: "" }, url: "" },
-      description: { ar: "زهور حمراء وصفراء بأعين صغيرة مرسومة على البتلات، على خلفية من دوائر ملوّنة.", en: "Red and yellow flowers with little eyes drawn on the petals, on a ground of coloured circles." },
+      description: { ar: "زهور حمراء وصفراء بأعين صغيرة على البتلات، على خلفية دوائر ملوّنة.", en: "Red and yellow flowers with little eyes on the petals, on a ground of coloured circles." },
       year: ""
     },
     {
@@ -745,7 +745,7 @@ window.SITE = {
       w: 720, h: 1280,
       price: "",
       song: { title: { ar: "", en: "" }, url: "" },
-      description: { ar: "عين زرقاء كبيرة في وسط تكوين تجريدي من خطوط وأشكال متشابكة.", en: "A large blue eye at the centre of an abstract composition of tangled lines and shapes." },
+      description: { ar: "عين زرقاء كبيرة وسط خطوط وأشكال متشابكة.", en: "A large blue eye among tangled lines and shapes." },
       year: ""
     },
     {
@@ -756,7 +756,7 @@ window.SITE = {
       w: 1024, h: 1280,
       price: "",
       song: { title: { ar: "", en: "" }, url: "" },
-      description: { ar: "بيوت بأسقف مدببة على أرض وردية، تحت سما وردية مليانة سحاب.", en: "Pointed-roof houses on pink ground, under a pink sky full of clouds." },
+      description: { ar: "بيوت بأسقف مدببة على أرض وردية، تحت سما وردية بسحاب.", en: "Pointed-roof houses on pink ground, under a pink sky with clouds." },
       year: ""
     },
     {
@@ -767,7 +767,7 @@ window.SITE = {
       w: 962, h: 1280,
       price: "",
       song: { title: { ar: "", en: "" }, url: "" },
-      description: { ar: "عين كبيرة وسط سحاب وأقواس، حوالينها زخارف نباتية وأشكال ملوّنة.", en: "A large eye among clouds and arches, ringed by plant ornament and colourful shapes." },
+      description: { ar: "عين كبيرة وسط سحاب وأقواس وزخارف نباتية.", en: "A large eye among clouds, arches and plant ornament." },
       year: ""
     },
     {
@@ -778,7 +778,7 @@ window.SITE = {
       w: 579, h: 768,
       price: "",
       song: { title: { ar: "", en: "" }, url: "" },
-      description: { ar: "قلوب حمراء على خلفية زرقاء وخضراء، وفي الركن مساحة صفراء فيها أشكال صغيرة.", en: "Red hearts on a blue and green ground, with a yellow corner holding small shapes." },
+      description: { ar: "قلوب حمراء على خلفية زرقاء وخضراء، وركن أصفر بأشكال صغيرة.", en: "Red hearts on a blue and green ground, with a yellow corner of small shapes." },
       year: ""
     },
     {
@@ -789,7 +789,7 @@ window.SITE = {
       w: 615, h: 867,
       price: "",
       song: { title: { ar: "", en: "" }, url: "" },
-      description: { ar: "وجه في البروفايل بدرجات الأزرق والبنفسجي، بخلفية فيها قمر ودوائر.", en: "A face in profile in blues and violets, against a ground with a moon and circles." },
+      description: { ar: "وجه في البروفايل بالأزرق والبنفسجي، بخلفية فيها قمر ودوائر.", en: "A face in profile in blue and violet, against a ground with a moon and circles." },
       year: ""
     },
     {
@@ -800,7 +800,7 @@ window.SITE = {
       w: 553, h: 982,
       price: "",
       song: { title: { ar: "", en: "" }, url: "" },
-      description: { ar: "عين كبيرة في وسط شرايط بنفسجية وزرقاء متشابكة.", en: "A large eye at the centre of tangled violet and blue ribbons." },
+      description: { ar: "عين كبيرة وسط شرايط بنفسجية وزرقاء متشابكة.", en: "A large eye among tangled violet and blue ribbons." },
       year: ""
     },
     {
@@ -811,7 +811,7 @@ window.SITE = {
       w: 455, h: 910,
       price: "",
       song: { title: { ar: "", en: "" }, url: "" },
-      description: { ar: "بورتريه لسيدة بشعر داكن على خلفية وردية ناعمة فيها زخارف خفيفة.", en: "A portrait of a dark-haired woman on a soft pink ground with light ornament." },
+      description: { ar: "بورتريه لسيدة بشعر داكن على خلفية وردية ناعمة.", en: "A portrait of a dark-haired woman on a soft pink ground." },
       year: ""
     },
     {
@@ -822,7 +822,7 @@ window.SITE = {
       w: 393, h: 661,
       price: "",
       song: { title: { ar: "", en: "" }, url: "" },
-      description: { ar: "أشكال وردية زي بوابات أو أقواس على خلفية سماوية، مع نجمة صفراء.", en: "Pink shapes like gates or arches against a sky, with a yellow star." },
+      description: { ar: "أشكال وردية زي بوابات أو أقواس على خلفية سماوية، ونجمة صفراء.", en: "Pink shapes like gates or arches against a sky, with a yellow star." },
       year: ""
     },
     {
@@ -833,7 +833,7 @@ window.SITE = {
       w: 962, h: 1280,
       price: "",
       song: { title: { ar: "", en: "" }, url: "" },
-      description: { ar: "صاروخ ملون طاير في سما زرقاء، فوق سحاب برتقالي وشمس صفراء.", en: "A colourful rocket flying through a blue sky, above orange clouds and a yellow sun." },
+      description: { ar: "صاروخ ملوّن طاير في سما زرقا، فوق سحاب برتقالي وشمس صفراء.", en: "A colourful rocket flying through a blue sky, above orange clouds and a yellow sun." },
       year: ""
     },
     {
@@ -844,7 +844,7 @@ window.SITE = {
       w: 907, h: 1280,
       price: "",
       song: { title: { ar: "", en: "" }, url: "" },
-      description: { ar: "تكوين أزرق فيه مباني وأقواس وأشكال هندسية، وخطوط ناعمة بتوصل بينهم.", en: "A blue composition of buildings, arches and geometric shapes, joined by soft lines." },
+      description: { ar: "تكوين أزرق فيه مباني وأقواس وأشكال هندسية وخطوط ناعمة.", en: "A blue composition of buildings, arches and geometric shapes, with soft lines." },
       year: ""
     },
     {
@@ -855,7 +855,7 @@ window.SITE = {
       w: 1186, h: 1280,
       price: "",
       song: { title: { ar: "", en: "" }, url: "" },
-      description: { ar: "توليب وردي كبير على ساق خضراء، بخلفية من خطوط وردية وخضراء منسابة.", en: "A large pink tulip on a green stem, against flowing pink and green lines." },
+      description: { ar: "توليب وردي كبير على ساق خضراء، بخلفية خطوط وردية وخضراء.", en: "A large pink tulip on a green stem, against pink and green lines." },
       year: ""
     },
     {
@@ -866,7 +866,7 @@ window.SITE = {
       w: 905, h: 1280,
       price: "",
       song: { title: { ar: "", en: "" }, url: "" },
-      description: { ar: "رأس وحش بأسنان حادة وتاج صغير، وفوقه كرة نار برتقالية في مشهد داكن.", en: "A beast's head with sharp teeth and a small crown, above an orange fireball in a dark scene." },
+      description: { ar: "رأس وحش بأسنان حادة وتاج صغير، وكرة نار برتقالية فوقه.", en: "A beast's head with sharp teeth and a small crown, with an orange fireball above it." },
       year: ""
     },
   ],
