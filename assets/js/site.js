@@ -816,6 +816,7 @@
     el.className = "intro";
     el.setAttribute("aria-hidden", "true");
     el.innerHTML = '<p class="intro__line"></p>';
+    if (CFG.cover && CFG.cover.image) el.style.backgroundImage = "url('" + CFG.cover.image + "')";
     document.body.appendChild(el);
     document.documentElement.classList.add("intro-open");
     var lineEl = el.querySelector(".intro__line");
@@ -841,8 +842,8 @@
         if (closed) return;
         el.classList.remove("is-in");
         el.classList.add("is-out");
-        gapT = window.setTimeout(next, 560);
-      }, 2600);
+        gapT = window.setTimeout(next, 620);
+      }, 3000);
     }
     next();
 
