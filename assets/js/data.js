@@ -75,16 +75,6 @@ window.SITE = {
     { id: "ai",          name: "AI Experiments",               image: "assets/img/categories/ai.jpg" }
   ],
 
-  /* ---------- إعدادات المعاينة الثلاثة / the three preview settings ----
-     مصادر صور المشاهد (Pexels License: استخدام تجاري مسموح، بدون إلزام بالإسناد،
-     الصور مقصوصة ومحفوظة محليًا في assets/img/scenes/ — مفيش hotlink):
-       wall.jpg     https://www.pexels.com/photo/6835181/
-       console.jpg  https://www.pexels.com/photo/8251240/
-       tote.jpg     https://www.pexels.com/photo/9869067/
-     المعاينة تغيّر الإعداد فقط. لا تُعدّل هذه القائمة إلا إذا تغيّر العدد. */
-  scenes: [
-          ],
-
   /* ---------- اللوحات / paintings -----------------------------------
      الحقول:
        id            معرّف فريد بلا مسافات (يُستخدم في رابط صفحة اللوحة)
@@ -218,8 +208,669 @@ window.SITE = {
       song: { title: { ar: "كايروكي — وأنا مع نفسي قاعد", en: "Cairokee — Sitting Alone With Myself" }, url: "https://www.youtube.com/watch?v=p0drwEMVCLc" },
       description: { ar: "لوحة تجريدية على خلفية فاتحة هادئة، تتناثر عليها خطوط منحنية حمراء وزرقاء وصفراء ودوائر سوداء صغيرة، كأنها أفكار متداخلة لا تكتمل ولا تنتهي. الألوان صريحة لكن المساحات البيضاء حولها تمنحها صمتًا وتأملًا، فتبدو اللوحة كحوار داخلي مرسوم. وتتقاطع مع أغنية «وأنا مع نفسي قاعد» لكايروكي، التي تدور حول الوحدة ومراجعة النفس والأسئلة التي لا يسمعها أحد غيرنا. الخطوط المنحنية هنا تشبه الأفكار حين تدور في الرأس ليلًا، تتشابك وتفترق دون إجابة نهائية. إنها لوحة عن العزلة المثمرة، وعن أن الجلوس مع النفس قد يكون بداية فهمها.", en: "An abstract painting on a quiet light ground, scattered with curved red, blue and yellow lines and small black circles, like overlapping thoughts that never finish or complete themselves. The colours are direct, but the white space around them gives them silence and reflection, so the painting reads like a drawn conversation with yourself. It meets Cairokee's song Sitting Alone With Myself, which is about loneliness, looking inward and the questions nobody else hears. The curved lines are like thoughts going round your head at night, tangling and parting with no final answer. It is a painting about fruitful solitude, and about how sitting with yourself can be the beginning of understanding yourself." },
       year: ""
-    }
+    },
+    {
+      id: "ai01",
+      title: { ar: "نبض وردي", en: "Pink Pulse" },
+      category: "ai",
+      image: "assets/img/paintings/ai01.jpg",
+      w: 853, h: 1280,
+      price: "",
+      song: { title: { ar: "", en: "" }, url: "" },
+      description: { ar: "دوامة وردية تنمو من قلب واحد وتتفرّع فروعًا وأوراقًا، كأن اللوحة نبض لا يتوقف.", en: "A pink swirl growing out of a single heart and branching into stems and leaves, as if the painting were a pulse that never stops." },
+      year: ""
+    },
+    {
+      id: "ai02",
+      title: { ar: "هندسة الحلم", en: "Geometry of a Dream" },
+      category: "ai",
+      image: "assets/img/paintings/ai02.jpg",
+      w: 720, h: 1280,
+      price: "",
+      song: { title: { ar: "", en: "" }, url: "" },
+      description: { ar: "وجه مغمض العينين من كتل زرقاء وبنفسجية، تحيط به كرات صغيرة تشبه الكواكب.", en: "A closed-eyed face built from blue and violet blocks, ringed by small spheres that look like planets." },
+      year: ""
+    },
+    {
+      id: "ai03",
+      title: { ar: "أنا ومدينتي", en: "Me and My City" },
+      category: "ai",
+      image: "assets/img/paintings/ai03.jpg",
+      w: 853, h: 1280,
+      price: "",
+      song: { title: { ar: "", en: "" }, url: "" },
+      description: { ar: "بنت مبتسمة وسط وجوه وسلالم وأقواس، كأنها واقفة في مدينة اتبنت من حكاياتها.", en: "A smiling girl among faces, stairs and arches, as if she were standing in a city built out of her own stories." },
+      year: ""
+    },
+    {
+      id: "ai04",
+      title: { ar: "أمواج", en: "Waves" },
+      category: "ai",
+      image: "assets/img/paintings/ai04.jpg",
+      w: 916, h: 665,
+      price: "",
+      song: { title: { ar: "", en: "" }, url: "" },
+      description: { ar: "أزرق وأحمر وأبيض يتلاطموا كأمواج على سطح ماء، بضربات فرشاة واسعة ورشّات خفيفة.", en: "Blue, red and white colliding like waves on water, in wide brushstrokes and light splashes." },
+      year: ""
+    },
+    {
+      id: "ai05",
+      title: { ar: "ملكة صغيرة", en: "Little Queen" },
+      category: "ai",
+      image: "assets/img/paintings/ai05.jpg",
+      w: 522, h: 783,
+      price: "",
+      song: { title: { ar: "", en: "" }, url: "" },
+      description: { ar: "بنت بشعر أحمر مجعّد وتاج صغير، حوالينها قمر وسلّم ووردة وعين بتراقب.", en: "A girl with curly red hair and a small crown, surrounded by a moon, a staircase, a rose and a watching eye." },
+      year: ""
+    },
+    {
+      id: "ai06",
+      title: { ar: "يد ووردة", en: "A Hand and a Rose" },
+      category: "ai",
+      image: "assets/img/paintings/ai06.jpg",
+      w: 784, h: 1038,
+      price: "",
+      song: { title: { ar: "", en: "" }, url: "" },
+      description: { ar: "يد ممدودة بتمسك وردة على خلفية وردية فاتحة، وفي الركن عين نصف مغمضة بتراقب.", en: "An outstretched hand holding a rose on a pale pink ground, with a half-closed eye watching from the corner." },
+      year: ""
+    },
+    {
+      id: "ai07",
+      title: { ar: "حكاية ملوّنة", en: "A Colourful Tale" },
+      category: "ai",
+      image: "assets/img/paintings/ai07.jpg",
+      w: 568, h: 769,
+      price: "",
+      song: { title: { ar: "", en: "" }, url: "" },
+      description: { ar: "تكوين تجريدي متلاطم بالأحمر والأزرق والأصفر، تتقاطع فيه خطوط بيضاء حرّة كأنها كلمات.", en: "A churning abstract of red, blue and yellow crossed by loose white lines that read like words." },
+      year: ""
+    },
+    {
+      id: "ai08",
+      title: { ar: "توليب أزرق", en: "Blue Tulips" },
+      category: "ai",
+      image: "assets/img/paintings/ai08.jpg",
+      w: 550, h: 884,
+      price: "",
+      song: { title: { ar: "", en: "" }, url: "" },
+      description: { ar: "زهور توليب حمراء وصفراء على خلفية زرقاء عميقة، بسوق خضراء وخطوط سوداء تحدد كل زهرة.", en: "Red and yellow tulips on a deep blue ground, with long green stems and black lines drawing each flower." },
+      year: ""
+    },
+    {
+      id: "ai09",
+      title: { ar: "رقم ٣", en: "Number 3" },
+      category: "ai",
+      image: "assets/img/paintings/ai09.jpg",
+      w: 938, h: 1280,
+      price: "",
+      song: { title: { ar: "", en: "" }, url: "" },
+      description: { ar: "رقم «٣» كبير محفور في خلفية زرقاء داكنة، حواليه عصفور أبيض وقمر ونجوم خفيفة.", en: "A large number 3 carved into a dark blue ground, with a white bird, a moon and faint stars around it." },
+      year: ""
+    },
+    {
+      id: "ai10",
+      title: { ar: "حديقة وردية", en: "Pink Garden" },
+      category: "ai",
+      image: "assets/img/paintings/ai10.jpg",
+      w: 946, h: 1244,
+      price: "",
+      song: { title: { ar: "", en: "" }, url: "" },
+      description: { ar: "زهور وردية وأخضر على خلفية بيضا فاضية، بخطوط نظيفة ومساحات لون مسطحة.", en: "Pink and green flowers on an empty white ground, drawn in clean lines and flat areas of colour." },
+      year: ""
+    },
+    {
+      id: "ai11",
+      title: { ar: "بنفسجي", en: "Violet" },
+      category: "ai",
+      image: "assets/img/paintings/ai11.jpg",
+      w: 962, h: 1280,
+      price: "",
+      song: { title: { ar: "", en: "" }, url: "" },
+      description: { ar: "وجه في البروفايل بيتحوّل لشرايط بنفسجية بتلتف حول نفسها، بأشكال ناعمة زي الحرير.", en: "A face in profile turning into violet ribbons that coil around themselves, as soft as silk." },
+      year: ""
+    },
+    {
+      id: "ai12",
+      title: { ar: "قلوب على السلم", en: "Hearts on the Stairs" },
+      category: "ai",
+      image: "assets/img/paintings/ai12.jpg",
+      w: 760, h: 1081,
+      price: "",
+      song: { title: { ar: "", en: "" }, url: "" },
+      description: { ar: "قلوب وردية وحمراء بتصعد سلم حلزوني على خلفية سماوية، وحوالينها كلمات «You Loved» مكرّرة.", en: "Pink and red hearts climbing a spiral staircase against a sky, with the words You Loved repeated around them." },
+      year: ""
+    },
+    {
+      id: "ai13",
+      title: { ar: "توليب أحمر", en: "Red Tulip" },
+      category: "ai",
+      image: "assets/img/paintings/ai13.jpg",
+      w: 277, h: 374,
+      price: "",
+      song: { title: { ar: "", en: "" }, url: "" },
+      description: { ar: "توليب أحمر متفتح على ساق خضراء، وخلفيته موجات برتقالي وأزرق متداخلة.", en: "A red tulip in bloom on a green stem, against interlocking orange and blue waves." },
+      year: ""
+    },
+    {
+      id: "ai14",
+      title: { ar: "زهور", en: "Flowers" },
+      category: "ai",
+      image: "assets/img/paintings/ai14.jpg",
+      w: 456, h: 661,
+      price: "",
+      song: { title: { ar: "", en: "" }, url: "" },
+      description: { ar: "زهور حمراء وصفراء على خلفية زرقاء مليانة دوائر ورشّات.", en: "Red and yellow flowers on a blue ground full of circles and splashes." },
+      year: ""
+    },
+    {
+      id: "ai15",
+      title: { ar: "أحمر", en: "Red" },
+      category: "ai",
+      image: "assets/img/paintings/ai15.jpg",
+      w: 381, h: 584,
+      price: "",
+      song: { title: { ar: "", en: "" }, url: "" },
+      description: { ar: "مساحة حمراء كثيفة تتقاطع فيها خطوط بيضاء حرّة ونقاط سوداء.", en: "A dense red field crossed by loose white lines and black dots." },
+      year: ""
+    },
+    {
+      id: "ai16",
+      title: { ar: "طبقات", en: "Layers" },
+      category: "ai",
+      image: "assets/img/paintings/ai16.jpg",
+      w: 522, h: 742,
+      price: "",
+      song: { title: { ar: "", en: "" }, url: "" },
+      description: { ar: "أزرق وأحمر وأخضر وأبيض متطبّقين فوق بعض بضربات عريضة، بإحساس طبقات زجاج أو ماء.", en: "Blue, red, green and white layered in broad strokes, with the feel of layers of glass or water." },
+      year: ""
+    },
+    {
+      id: "ai17",
+      title: { ar: "سلم رمادي", en: "Grey Stairs" },
+      category: "ai",
+      image: "assets/img/paintings/ai17.jpg",
+      w: 853, h: 1280,
+      price: "",
+      song: { title: { ar: "", en: "" }, url: "" },
+      description: { ar: "تكوين رمادي بالكامل: سلالم ووجوه وأقواس مبنية من الظل والنور بس.", en: "An entirely grey composition of stairs, faces and arches built from nothing but shadow and light." },
+      year: ""
+    },
+    {
+      id: "ai18",
+      title: { ar: "مدينة معلقة", en: "Floating City" },
+      category: "ai",
+      image: "assets/img/paintings/ai18.jpg",
+      w: 960, h: 1280,
+      price: "",
+      song: { title: { ar: "", en: "" }, url: "" },
+      description: { ar: "مكعبات وأشكال هندسية طايرة فوق ميه وأشجار، بخلفية سماوية وأصفر دافئ.", en: "Cubes and geometric shapes floating above water and trees, against a sky and a warm yellow." },
+      year: ""
+    },
+    {
+      id: "ai19",
+      title: { ar: "سلم للسما", en: "Stairs to the Sky" },
+      category: "ai",
+      image: "assets/img/paintings/ai19.jpg",
+      w: 1025, h: 1280,
+      price: "",
+      song: { title: { ar: "", en: "" }, url: "" },
+      description: { ar: "سلالم بنفسجية بتلتف وتطلع ناحية شمس برتقالية، وفي النص بنت صغيرة واقفة على درجة.", en: "Violet stairs curving upward towards an orange sun, with a small girl standing on one step." },
+      year: ""
+    },
+    {
+      id: "ai20",
+      title: { ar: "رقم ٣ أزرق", en: "Number 3 in Blue" },
+      category: "ai",
+      image: "assets/img/paintings/ai20.jpg",
+      w: 938, h: 1280,
+      price: "",
+      song: { title: { ar: "", en: "" }, url: "" },
+      description: { ar: "رقم «٣» أزرق كبير على خلفية سماوية، حواليه طير وأشكال بتدور زي دولاب.", en: "A large blue number 3 on a sky ground, with a bird and shapes circling like a wheel." },
+      year: ""
+    },
+    {
+      id: "ai21",
+      title: { ar: "رشّات", en: "Splashes" },
+      category: "ai",
+      image: "assets/img/paintings/ai21.jpg",
+      w: 583, h: 857,
+      price: "",
+      song: { title: { ar: "", en: "" }, url: "" },
+      description: { ar: "خلفية كريمية عليها رشّات سوداء وزرقاء طويلة، كأن حد رمى الحبر وسابه يجري.", en: "A cream ground with long black and blue splashes, as if ink were thrown and left to run." },
+      year: ""
+    },
+    {
+      id: "ai22",
+      title: { ar: "كن شجاعًا", en: "Be Brave" },
+      category: "ai",
+      image: "assets/img/paintings/ai22.jpg",
+      w: 722, h: 1280,
+      price: "",
+      song: { title: { ar: "", en: "" }, url: "" },
+      description: { ar: "بنت في فستان أبيض قاعدة وسط زهور وفراشات، وحواليها لوحات خشب مكتوب عليها «Be Brave» و«Be Kind» و«Be You».", en: "A girl in a white dress sitting among flowers and butterflies, with wooden signs reading Be Brave, Be Kind and Be You around her." },
+      year: ""
+    },
+    {
+      id: "ai23",
+      title: { ar: "شموع", en: "Candles" },
+      category: "ai",
+      image: "assets/img/paintings/ai23.jpg",
+      w: 722, h: 1280,
+      price: "",
+      song: { title: { ar: "", en: "" }, url: "" },
+      description: { ar: "وجوه زرقاء وبنفسجية بتطلع من الضلمة، وفي النص شمعة واقفة لوحدها وحوالينها نجوم خفيفة.", en: "Blue and violet faces emerging from the dark, with a single candle standing in the middle and faint stars around." },
+      year: ""
+    },
+    {
+      id: "ai24",
+      title: { ar: "وجهين", en: "Two Faces" },
+      category: "ai",
+      image: "assets/img/paintings/ai24.jpg",
+      w: 762, h: 926,
+      price: "",
+      song: { title: { ar: "", en: "" }, url: "" },
+      description: { ar: "وجهين بين الأحمر والأزرق على نفس اللوحة، ملامحهم هادية والألوان حواليها صاخبة.", en: "Two faces in red and blue on the same canvas, calm in feature while the colours around them are loud." },
+      year: ""
+    },
+    {
+      id: "ai25",
+      title: { ar: "حكاية مرسومة", en: "A Painted Story" },
+      category: "ai",
+      image: "assets/img/paintings/ai25.jpg",
+      w: 514, h: 770,
+      price: "",
+      song: { title: { ar: "", en: "" }, url: "" },
+      description: { ar: "بورتريه بتكوين متراكم: بنت في المقدمة، ووجه تاني فوقها، وقمر وسلّم ووردة في الخلفية.", en: "A portrait in layers: a girl in front, another face above her, and a moon, a staircase and a rose behind." },
+      year: ""
+    },
+    {
+      id: "ai26",
+      title: { ar: "زهور بالخط الأسود", en: "Flowers in Black Line" },
+      category: "ai",
+      image: "assets/img/paintings/ai26.jpg",
+      w: 416, h: 414,
+      price: "",
+      song: { title: { ar: "", en: "" }, url: "" },
+      description: { ar: "زهور وردية مرسومة بخط أسود رفيع على خلفية وردية فاتحة.", en: "Pink flowers drawn in a thin black line on a pale pink ground." },
+      year: ""
+    },
+    {
+      id: "ai27",
+      title: { ar: "بنفسجي ووردي", en: "Violet and Pink" },
+      category: "ai",
+      image: "assets/img/paintings/ai27.jpg",
+      w: 558, h: 939,
+      price: "",
+      song: { title: { ar: "", en: "" }, url: "" },
+      description: { ar: "أشكال بنفسجية ووردية بتلتف حوالين نفسها زي أمواج، بكور وردية طايرة بينهم.", en: "Violet and pink forms curling around themselves like waves, with pink spheres floating between them." },
+      year: ""
+    },
+    {
+      id: "ai28",
+      title: { ar: "شرايط بنفسجي", en: "Violet Ribbons" },
+      category: "ai",
+      image: "assets/img/paintings/ai28.jpg",
+      w: 962, h: 1280,
+      price: "",
+      song: { title: { ar: "", en: "" }, url: "" },
+      description: { ar: "شرايط بنفسجية عريضة بتلف وتتقاطع في مساحة واحدة، بتكوين قريب من النحت.", en: "Wide violet ribbons twisting and crossing inside a single field, in a composition close to sculpture." },
+      year: ""
+    },
+    {
+      id: "ai29",
+      title: { ar: "أحمر من زاوية تانية", en: "Red, Another Angle" },
+      category: "ai",
+      image: "assets/img/paintings/ai29.jpg",
+      w: 365, h: 500,
+      price: "",
+      song: { title: { ar: "", en: "" }, url: "" },
+      description: { ar: "نفس اللوحة الحمراء بلقطة تانية، بأشكال صفراء وزرقاء على أرضية حمراء.", en: "The same red painting from a second angle, with yellow and blue shapes on a red field." },
+      year: ""
+    },
+    {
+      id: "ai30",
+      title: { ar: "ريبون", en: "Ribbon" },
+      category: "ai",
+      image: "assets/img/paintings/ai30.jpg",
+      w: 790, h: 1200,
+      price: "",
+      song: { title: { ar: "", en: "" }, url: "" },
+      description: { ar: "كلمة «Ribbon» بخط حر كبير، حوالينها رشّات تركواز ووردي وأسود زي فرشاة جافة.", en: "The word Ribbon in large free lettering, ringed by turquoise, pink and black strokes like a dry brush." },
+      year: ""
+    },
+    {
+      id: "ai31",
+      title: { ar: "بنت السحاب", en: "Girl of the Clouds" },
+      category: "ai",
+      image: "assets/img/paintings/ai31.jpg",
+      w: 486, h: 966,
+      price: "",
+      song: { title: { ar: "", en: "" }, url: "" },
+      description: { ar: "بنت بشعر غامق واقفة وسط سحاب وأقواس، فوقها قمر كبير.", en: "A dark-haired girl standing among clouds and arches, with a large moon above her." },
+      year: ""
+    },
+    {
+      id: "ai32",
+      title: { ar: "وردي صاخب", en: "Loud Pink" },
+      category: "ai",
+      image: "assets/img/paintings/ai32.jpg",
+      w: 548, h: 874,
+      price: "",
+      song: { title: { ar: "", en: "" }, url: "" },
+      description: { ar: "وردي قوي بيغطي اللوحة، وفوقه خطوط زرقاء وخضراء سريعة ورشّات كثيرة.", en: "A strong pink covering the canvas, with fast blue and green lines and plenty of splashes on top." },
+      year: ""
+    },
+    {
+      id: "ai33",
+      title: { ar: "شفايف", en: "Lips" },
+      category: "ai",
+      image: "assets/img/paintings/ai33.jpg",
+      w: 906, h: 1280,
+      price: "",
+      song: { title: { ar: "", en: "" }, url: "" },
+      description: { ar: "شفايف حمرا كبيرة في وسط سحاب وزخارف، وفوقهم قمر صغير.", en: "Large red lips in the middle of clouds and ornament, with a small moon above." },
+      year: ""
+    },
+    {
+      id: "ai34",
+      title: { ar: "كن شجاعًا وطيبًا", en: "Be Brave, Be Kind" },
+      category: "ai",
+      image: "assets/img/paintings/ai34.jpg",
+      w: 962, h: 1280,
+      price: "",
+      song: { title: { ar: "", en: "" }, url: "" },
+      description: { ar: "نفس اللوحة بدرجات ألوان أفتح: بنت في فستان أبيض وسط زهور وفراشات ولوحات خشب.", en: "The same painting in a lighter colour grade: a girl in a white dress among flowers, butterflies and wooden signs." },
+      year: ""
+    },
+    {
+      id: "ai35",
+      title: { ar: "كلمات على اللون", en: "Words on Colour" },
+      category: "ai",
+      image: "assets/img/paintings/ai35.jpg",
+      w: 415, h: 599,
+      price: "",
+      song: { title: { ar: "", en: "" }, url: "" },
+      description: { ar: "خلفية مليانة ألوان كثيفة، وفوقها كلمات عربية بيضا مكتوبة بالفرشاة.", en: "A ground packed with dense colour, with white Arabic words brushed over it." },
+      year: ""
+    },
+    {
+      id: "ai36",
+      title: { ar: "همسة بنفسجية", en: "A Violet Whisper" },
+      category: "ai",
+      image: "assets/img/paintings/ai36.jpg",
+      w: 962, h: 1280,
+      price: "",
+      song: { title: { ar: "", en: "" }, url: "" },
+      description: { ar: "وجه في البروفايل مغمض العينين، محاط بشرايط بنفسجية ناعمة زي الدخان.", en: "A face in profile with closed eyes, wrapped in soft violet ribbons like smoke." },
+      year: ""
+    },
+    {
+      id: "ai37",
+      title: { ar: "طيّات", en: "Folds" },
+      category: "ai",
+      image: "assets/img/paintings/ai37.jpg",
+      w: 962, h: 1280,
+      price: "",
+      song: { title: { ar: "", en: "" }, url: "" },
+      description: { ar: "أشكال بنفسجية مطوية فوق بعض زي قماش متراكب، بكور صغيرة مدسوسة بينهم.", en: "Violet forms folded over one another like layered cloth, with small spheres tucked between them." },
+      year: ""
+    },
+    {
+      id: "ai38",
+      title: { ar: "زهور على رقعة شطرنج", en: "Flowers on a Chessboard" },
+      category: "ai",
+      image: "assets/img/paintings/ai38.jpg",
+      w: 853, h: 1280,
+      price: "",
+      song: { title: { ar: "", en: "" }, url: "" },
+      description: { ar: "زهور وردية كبيرة على سيقان منحنية، والأرض رقعة شطرنج تمتد ناحية أفق بعيد.", en: "Large pink flowers on curving stems over a chessboard floor that runs towards a distant horizon." },
+      year: ""
+    },
+    {
+      id: "ai39",
+      title: { ar: "التاج", en: "The Crown" },
+      category: "ai",
+      image: "assets/img/paintings/ai39.jpg",
+      w: 470, h: 940,
+      price: "",
+      song: { title: { ar: "", en: "" }, url: "" },
+      description: { ar: "بنت بشعر أحمر مجعّد وتاج صغير، على خلفية بحر وقمر وأشكال بيضا خفيفة.", en: "A girl with curly red hair and a small crown, against a sea, a moon and faint white shapes." },
+      year: ""
+    },
+    {
+      id: "ai40",
+      title: { ar: "القناع", en: "The Mask" },
+      category: "ai",
+      image: "assets/img/paintings/ai40.jpg",
+      w: 962, h: 1280,
+      price: "",
+      song: { title: { ar: "", en: "" }, url: "" },
+      description: { ar: "وجه شاحب نصه مختفي ورا شكل زي القناع، وفي الركن التاني قناع تاني بيبتسم.", en: "A pale face half hidden behind a mask-like shape, with another smiling mask in the opposite corner." },
+      year: ""
+    },
+    {
+      id: "ai41",
+      title: { ar: "مكعب في السما", en: "A Cube in the Sky" },
+      category: "ai",
+      image: "assets/img/paintings/ai41.jpg",
+      w: 722, h: 1280,
+      price: "",
+      song: { title: { ar: "", en: "" }, url: "" },
+      description: { ar: "مكعب صغير طاير في وسط سما بحري وأصفر، حواليه نجوم وأشكال هندسية خفيفة.", en: "A small cube floating in a sea-blue and yellow sky, with stars and light geometric shapes around it." },
+      year: ""
+    },
+    {
+      id: "ai42",
+      title: { ar: "زهور وردية", en: "Pink Flowers" },
+      category: "ai",
+      image: "assets/img/paintings/ai42.jpg",
+      w: 853, h: 1280,
+      price: "",
+      song: { title: { ar: "", en: "" }, url: "" },
+      description: { ar: "زهور وردية كبيرة على سيقان رفيعة، بخلفية فيها أزرق وتركواز وأصفر.", en: "Large pink flowers on thin stems, against a ground of blue, turquoise and yellow." },
+      year: ""
+    },
+    {
+      id: "ai43",
+      title: { ar: "الغسالة", en: "The Washing Machine" },
+      category: "ai",
+      image: "assets/img/paintings/ai43.jpg",
+      w: 722, h: 1280,
+      price: "",
+      song: { title: { ar: "", en: "" }, url: "" },
+      description: { ar: "غسالة أتوماتيك مرسومة وسط مشهد بحري حالم، بكور ونباتات وأشكال هندسية حواليها.", en: "A washing machine drawn into a dreamy seaside scene, with spheres, plants and geometric shapes around it." },
+      year: ""
+    },
+    {
+      id: "ai44",
+      title: { ar: "الملكة", en: "The Queen" },
+      category: "ai",
+      image: "assets/img/paintings/ai44.jpg",
+      w: 640, h: 1280,
+      price: "",
+      song: { title: { ar: "", en: "" }, url: "" },
+      description: { ar: "بورتريه لبنت بشعر أحمر مجعّد وتاج، على خلفية سماوية فاتحة.", en: "A portrait of a girl with curly red hair and a crown, against a pale sky." },
+      year: ""
+    },
+    {
+      id: "ai45",
+      title: { ar: "زهور على الحامل", en: "Flowers on the Easel" },
+      category: "ai",
+      image: "assets/img/paintings/ai45.jpg",
+      w: 620, h: 629,
+      price: "",
+      song: { title: { ar: "", en: "" }, url: "" },
+      description: { ar: "زهور وردية بخط أسود رفيع، مصوّرة على الحامل في ضوء النهار.", en: "Pink flowers in a thin black line, photographed on the easel in daylight." },
+      year: ""
+    },
+    {
+      id: "ai46",
+      title: { ar: "سيدة بالورد", en: "Lady with Roses" },
+      category: "ai",
+      image: "assets/img/paintings/ai46.jpg",
+      w: 486, h: 735,
+      price: "",
+      song: { title: { ar: "", en: "" }, url: "" },
+      description: { ar: "بورتريه لسيدة بشعر داكن وإكليل، على خلفية وردية غنية بالزخارف.", en: "A portrait of a dark-haired woman with a wreath, against a pink ground rich in ornament." },
+      year: ""
+    },
+    {
+      id: "ai47",
+      title: { ar: "مرايا", en: "Mirrors" },
+      category: "ai",
+      image: "assets/img/paintings/ai47.jpg",
+      w: 722, h: 1280,
+      price: "",
+      song: { title: { ar: "", en: "" }, url: "" },
+      description: { ar: "أشكال بنفسجية وصفراء متقابلة كأنها وجه في مراية، بخطوط ناعمة وخلفية فاتحة.", en: "Violet and yellow shapes facing each other like a face in a mirror, in soft lines on a pale ground." },
+      year: ""
+    },
+    {
+      id: "ai48",
+      title: { ar: "حديقة مرحة", en: "A Playful Garden" },
+      category: "ai",
+      image: "assets/img/paintings/ai48.jpg",
+      w: 934, h: 1228,
+      price: "",
+      song: { title: { ar: "", en: "" }, url: "" },
+      description: { ar: "زهور حمراء وصفراء بأعين صغيرة مرسومة على البتلات، على خلفية من دوائر ملوّنة.", en: "Red and yellow flowers with little eyes drawn on the petals, on a ground of coloured circles." },
+      year: ""
+    },
+    {
+      id: "ai49",
+      title: { ar: "عين وأشكال", en: "Eye and Shapes" },
+      category: "ai",
+      image: "assets/img/paintings/ai49.jpg",
+      w: 720, h: 1280,
+      price: "",
+      song: { title: { ar: "", en: "" }, url: "" },
+      description: { ar: "عين زرقاء كبيرة في وسط تكوين تجريدي من خطوط وأشكال متشابكة.", en: "A large blue eye at the centre of an abstract composition of tangled lines and shapes." },
+      year: ""
+    },
+    {
+      id: "ai50",
+      title: { ar: "بيوت وردية", en: "Pink Houses" },
+      category: "ai",
+      image: "assets/img/paintings/ai50.jpg",
+      w: 1024, h: 1280,
+      price: "",
+      song: { title: { ar: "", en: "" }, url: "" },
+      description: { ar: "بيوت بأسقف مدببة على أرض وردية، تحت سما وردية مليانة سحاب.", en: "Pointed-roof houses on pink ground, under a pink sky full of clouds." },
+      year: ""
+    },
+    {
+      id: "ai51",
+      title: { ar: "سحاب وعين", en: "Clouds and an Eye" },
+      category: "ai",
+      image: "assets/img/paintings/ai51.jpg",
+      w: 962, h: 1280,
+      price: "",
+      song: { title: { ar: "", en: "" }, url: "" },
+      description: { ar: "عين كبيرة وسط سحاب وأقواس، حوالينها زخارف نباتية وأشكال ملوّنة.", en: "A large eye among clouds and arches, ringed by plant ornament and colourful shapes." },
+      year: ""
+    },
+    {
+      id: "ai52",
+      title: { ar: "قلوب", en: "Hearts" },
+      category: "ai",
+      image: "assets/img/paintings/ai52.jpg",
+      w: 579, h: 768,
+      price: "",
+      song: { title: { ar: "", en: "" }, url: "" },
+      description: { ar: "قلوب حمراء على خلفية زرقاء وخضراء، وفي الركن مساحة صفراء فيها أشكال صغيرة.", en: "Red hearts on a blue and green ground, with a yellow corner holding small shapes." },
+      year: ""
+    },
+    {
+      id: "ai53",
+      title: { ar: "بروفايل", en: "Profile" },
+      category: "ai",
+      image: "assets/img/paintings/ai53.jpg",
+      w: 615, h: 867,
+      price: "",
+      song: { title: { ar: "", en: "" }, url: "" },
+      description: { ar: "وجه في البروفايل بدرجات الأزرق والبنفسجي، بخلفية فيها قمر ودوائر.", en: "A face in profile in blues and violets, against a ground with a moon and circles." },
+      year: ""
+    },
+    {
+      id: "ai54",
+      title: { ar: "عين بنفسجية", en: "Violet Eye" },
+      category: "ai",
+      image: "assets/img/paintings/ai54.jpg",
+      w: 553, h: 982,
+      price: "",
+      song: { title: { ar: "", en: "" }, url: "" },
+      description: { ar: "عين كبيرة في وسط شرايط بنفسجية وزرقاء متشابكة.", en: "A large eye at the centre of tangled violet and blue ribbons." },
+      year: ""
+    },
+    {
+      id: "ai55",
+      title: { ar: "بورتريه وردي", en: "Pink Portrait" },
+      category: "ai",
+      image: "assets/img/paintings/ai55.jpg",
+      w: 455, h: 910,
+      price: "",
+      song: { title: { ar: "", en: "" }, url: "" },
+      description: { ar: "بورتريه لسيدة بشعر داكن على خلفية وردية ناعمة فيها زخارف خفيفة.", en: "A portrait of a dark-haired woman on a soft pink ground with light ornament." },
+      year: ""
+    },
+    {
+      id: "ai56",
+      title: { ar: "بوابات", en: "Gates" },
+      category: "ai",
+      image: "assets/img/paintings/ai56.jpg",
+      w: 393, h: 661,
+      price: "",
+      song: { title: { ar: "", en: "" }, url: "" },
+      description: { ar: "أشكال وردية زي بوابات أو أقواس على خلفية سماوية، مع نجمة صفراء.", en: "Pink shapes like gates or arches against a sky, with a yellow star." },
+      year: ""
+    },
+    {
+      id: "ai57",
+      title: { ar: "صاروخ", en: "Rocket" },
+      category: "ai",
+      image: "assets/img/paintings/ai57.jpg",
+      w: 962, h: 1280,
+      price: "",
+      song: { title: { ar: "", en: "" }, url: "" },
+      description: { ar: "صاروخ ملون طاير في سما زرقاء، فوق سحاب برتقالي وشمس صفراء.", en: "A colourful rocket flying through a blue sky, above orange clouds and a yellow sun." },
+      year: ""
+    },
+    {
+      id: "ai58",
+      title: { ar: "مدينة زرقاء", en: "Blue City" },
+      category: "ai",
+      image: "assets/img/paintings/ai58.jpg",
+      w: 907, h: 1280,
+      price: "",
+      song: { title: { ar: "", en: "" }, url: "" },
+      description: { ar: "تكوين أزرق فيه مباني وأقواس وأشكال هندسية، وخطوط ناعمة بتوصل بينهم.", en: "A blue composition of buildings, arches and geometric shapes, joined by soft lines." },
+      year: ""
+    },
+    {
+      id: "ai59",
+      title: { ar: "توليب وردي", en: "Pink Tulip" },
+      category: "ai",
+      image: "assets/img/paintings/ai59.jpg",
+      w: 1186, h: 1280,
+      price: "",
+      song: { title: { ar: "", en: "" }, url: "" },
+      description: { ar: "توليب وردي كبير على ساق خضراء، بخلفية من خطوط وردية وخضراء منسابة.", en: "A large pink tulip on a green stem, against flowing pink and green lines." },
+      year: ""
+    },
+    {
+      id: "ai60",
+      title: { ar: "الوحش", en: "The Beast" },
+      category: "ai",
+      image: "assets/img/paintings/ai60.jpg",
+      w: 905, h: 1280,
+      price: "",
+      song: { title: { ar: "", en: "" }, url: "" },
+      description: { ar: "رأس وحش بأسنان حادة وتاج صغير، وفوقه كرة نار برتقالية في مشهد داكن.", en: "A beast's head with sharp teeth and a small crown, above an orange fireball in a dark scene." },
+      year: ""
+    },
   ],
+
 
   /* ---------- المقالات / articles ----------------------------------- */
   articles: [
@@ -349,7 +1000,7 @@ window.SITE = {
       "gallery.title": "لوحات وأغانيها",
       "gallery.sub": "كل لوحة مع الأغنية التي عملت عليها.",
       "prices.title": "اللوحات والأسعار",
-      "prices.sub": "اضغط على اللوحة لتشاهدها على الحائط وعلى الكونسول وعلى الشنطة وغيرها.",
+      "prices.sub": "اضغط على أي لوحة لتفتحها وتشوف الصورة والتفاصيل.",
       "articles.title": "مقالات",
       "articles.sub": "مقالات نُشرت في جريدة إلكترونية.",
       "courses.title": "الكورسات",
@@ -366,7 +1017,7 @@ window.SITE = {
       "about.title": "عن مريم أبوطالب",
       "cta.song": "الأغنية",
       "cta.view": "اللوحة",
-      "cta.preview": "معاينة",
+      "cta.preview": "شوف اللوحة",
       "cta.article": "اقرأ المقال",
       "painting.back": "رجوع إلى الرئيسية",
       "painting.category": "الفئة",
@@ -377,8 +1028,6 @@ window.SITE = {
       "painting.order": "استفسر عن اللوحة",
       "song.tbd": "يُضاف قريبًا",
       "painting.song": "الأغنية",
-      "painting.preview": "معاينة على",
-      "painting.previewNote": "المعاينة تغيّر الإعداد فقط، والرسم نفسه لا يتغيّر.",
       "painting.order": "استفسر عن اللوحة",
       "painting.notFound": "اللوحة غير موجودة.",
       "painting.more": "لوحات أخرى",
@@ -417,7 +1066,7 @@ window.SITE = {
       "gallery.title": "Paintings & their songs",
       "gallery.sub": "Each painting with the song it was made on.",
       "prices.title": "Paintings & prices",
-      "prices.sub": "Tap a painting to see it on a wall, a console, a bag and more.",
+      "prices.sub": "Tap any painting to open it and see the image and details.",
       "articles.title": "Articles",
       "articles.sub": "Articles published in an online newspaper.",
       "courses.title": "Courses",
@@ -434,7 +1083,7 @@ window.SITE = {
       "about.title": "About Maryam Abotaleb",
       "cta.song": "Song",
       "cta.view": "Painting",
-      "cta.preview": "Preview",
+      "cta.preview": "View artwork",
       "cta.article": "Read article",
       "painting.back": "Back to home",
       "painting.category": "Category",
@@ -445,8 +1094,6 @@ window.SITE = {
       "painting.order": "Ask about this painting",
       "song.tbd": "To be added",
       "painting.song": "Song",
-      "painting.preview": "Preview on",
-      "painting.previewNote": "The preview changes the setting only; the artwork never changes.",
       "painting.order": "Ask about this painting",
       "painting.notFound": "Painting not found.",
       "painting.more": "More paintings",
