@@ -490,8 +490,8 @@
               "</dd></div>" +
             "</dl>" +
             '<div class="painting__actions">' +
-              '<a class="btn btn--solid" href="' + esc(orderUrl(p)) + '" target="_blank" rel="noopener noreferrer">' +
-                esc(t("painting.order")) + "</a>" +
+              '<a class="btn btn--solid btn--order" href="' + esc(orderUrl(p)) + '" target="_blank" rel="noopener noreferrer">' +
+                '<span class="btn__icon" aria-hidden="true">' + iconSvg("whatsapp") + "</span>" + esc(t("painting.orderCta")) + "</a>" +
               '<a class="btn btn--ghost" href="index.html#sec-contact">' + esc(t("contact.title")) + "</a>" +
             "</div>" +
           "</div>" +
@@ -528,11 +528,12 @@
   function orderUrl(p) {
     var wa = null;
     for (var i = 0; i < S.contact.length; i++) if (S.contact[i].id === "whatsapp") wa = S.contact[i];
-    if (!wa) return "#";
+    var base = wa ? wa.url : "https://wa.me/201141100365";
+    var priceTxt = p.price ? String(p.price) + " " + tx(CFG.currency) : t("price.onRequest");
     var msg = LANG === "ar"
-      ? "مرحبًا مريم، أنا مهتم بلوحة: " + tx(p.title)
-      : "Hello Maryam, I'm interested in the painting: " + tx(p.title);
-    return wa.url + (wa.url.indexOf("?") > -1 ? "&" : "?") + "text=" + encodeURIComponent(msg);
+      ? "مرحبًا مريم، عايزة أطلب لوحة «" + tx(p.title) + "» — الفئة: " + catName(p.category) + " — السعر: " + priceTxt
+      : "Hello Maryam, I would like to order the painting \u201c" + tx(p.title) + "\u201d — category: " + catName(p.category) + " — price: " + priceTxt;
+    return base + (base.indexOf("?") > -1 ? "&" : "?") + "text=" + encodeURIComponent(msg);
   }
 
   function morePaintings(p) {
@@ -690,6 +691,44 @@
     });
   }
 
+
+  /* ---------------- سطر الافتتاح ----------------
+     مرة واحدة في الجلسة، بيتقفل بأي ضغطة، ولو الحركة متقفلة عند الزائر مابيظهرش خالص.
+     العنصر بيتعمل بالجافاسكربت، فلو السكربت وقع مفيش حاجة بتغطي الصفحة. */
+  function introBoot() {
+    if (!onHome()) return;
+    var txt = CFG.intro ? tx(CFG.intro) : "";
+    if (!txt) return;
+    try { if (sessionStorage.getItem("maryam-intro") === "1") return; } catch (e) {}
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    var el = document.createElement("div");
+    el.className = "intro";
+    el.setAttribute("aria-hidden", "true");
+    el.innerHTML = '<p class="intro__line">' + esc(txt) + "</p>";
+    document.body.appendChild(el);
+    document.documentElement.classList.add("intro-open");
+
+    var closed = false;
+    function close() {
+      if (closed) return;
+      closed = true;
+      try { sessionStorage.setItem("maryam-intro", "1"); } catch (e) {}
+      el.classList.remove("is-in");
+      el.classList.add("is-out");
+      document.documentElement.classList.remove("intro-open");
+      window.setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, 700);
+    }
+    requestAnimationFrame(function () { el.classList.add("is-in"); });
+    var timer = window.setTimeout(close, 2700);   /* ٠٫٦ دخول + ٢ ثبات + خروج */
+    function skip() { window.clearTimeout(timer); close(); }
+    el.addEventListener("click", skip);
+    el.addEventListener("touchstart", skip, { passive: true });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" || e.key === "Enter" || e.key === " ") skip();
+    }, { once: true });
+  }
+
   /* ---------------- boot ---------------- */
   function boot() {
     themeBoot();
@@ -699,6 +738,7 @@
     renderBrand();
     renderCover();
     renderCategories();
+    introBoot();
     renderLatest();
     renderFeatured();
     renderArticles();

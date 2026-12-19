@@ -22,6 +22,12 @@ window.SITE = {
     // Demo build: shows a small note in the footer that content is provisional. Set false before publishing.
     demoMode: true,
 
+    // السطر اللي بيظهر أول ما الموقع يفتح (مرة واحدة في الجلسة). غيّر النص من هنا بس.
+    intro: {
+      ar: "كل لوحة هنا ليها أغنية… اختار واحدة واسمع.",
+      en: "Every painting here has a song… pick one and listen."
+    },
+
     siteName: { ar: "مريم أبوطالب", en: "Maryam Abotaleb" },
     nameBar: "Maryam Abotaleb",
 
@@ -997,6 +1003,11 @@ window.SITE = {
       "price.onRequest": "السعر عند الطلب",
       "price.original": "أصل",
       "painting.order": "استفسر عن اللوحة",
+      "painting.orderCta": "اطلب اللوحة دي",
+      "player.title": "أغنية اللوحة",
+      "player.play": "شغّل الأغنية",
+      "player.open": "افتح الأغنية",
+      "painting.pos": "لوحة",
       "song.tbd": "يُضاف قريبًا",
       "painting.song": "الأغنية",
       "painting.order": "استفسر عن اللوحة",
@@ -1067,6 +1078,11 @@ window.SITE = {
       "price.onRequest": "Price on request",
       "price.original": "Original",
       "painting.order": "Ask about this painting",
+      "painting.orderCta": "Order this painting",
+      "player.title": "The painting's song",
+      "player.play": "Play the song",
+      "player.open": "Open the song",
+      "painting.pos": "painting",
       "song.tbd": "To be added",
       "painting.song": "Song",
       "painting.order": "Ask about this painting",
