@@ -88,9 +88,8 @@
 
     var cta = document.getElementById("commissionCta");
     if (cta) {
-      var cmsg = LANG === "ar"
-        ? "مرحبًا مريم، عايزة أطلب لوحة على مقاسي"
-        : "Hello Maryam, I would like to commission a painting.";
+      /* رسالة التكليف بالإنجليزي في النسختين */
+      var cmsg = "Hello Maryam, I would like to commission a painting.";
       cta.href = "https://wa.me/201141100365?text=" + encodeURIComponent(cmsg);
     }
 
@@ -583,10 +582,13 @@
     var wa = null;
     for (var i = 0; i < S.contact.length; i++) if (S.contact[i].id === "whatsapp") wa = S.contact[i];
     var base = wa ? wa.url : "https://wa.me/201141100365";
-    var priceTxt = p.price ? String(p.price) + " " + tx(CFG.currency) : t("price.onRequest");
-    var msg = LANG === "ar"
-      ? "مرحبًا مريم، عايزة أطلب لوحة «" + tx(p.title) + "» — الفئة: " + catName(p.category) + " — السعر: " + priceTxt
-      : "Hello Maryam, I would like to order the painting \u201c" + tx(p.title) + "\u201d — category: " + catName(p.category) + " — price: " + priceTxt;
+    /* رسالة الطلب بالإنجليزي في النسختين، واسم اللوحة زي ما هو في الداتا بالعربي */
+    var titleAr = (p.title && typeof p.title === "object")
+      ? (p.title.ar || p.title[CFG.defaultLang] || "")
+      : String(p.title || "");
+    var priceTxt = p.price ? String(p.price) + " EGP" : "Price on request";
+    var msg = "Hello Maryam, I'd like to order the painting \u00ab" + titleAr + "\u00bb \u2014 Category: " +
+      catName(p.category) + " \u2014 Price: " + priceTxt + ".";
     return base + (base.indexOf("?") > -1 ? "&" : "?") + "text=" + encodeURIComponent(msg);
   }
 
