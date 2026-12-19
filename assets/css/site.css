@@ -841,3 +841,30 @@ html[lang="en"] .intro__line { font-family: var(--font-display); font-style: ita
 .btn--order { display: inline-flex; align-items: center; gap: 8px; }
 .btn--order .btn__icon { display: inline-flex; }
 .btn--order .btn__icon svg { width: 17px; height: 17px; fill: currentColor; }
+
+/* =====================================================================
+   مشغل أغنية اللوحة / song player
+   ===================================================================== */
+.player { margin-top: 14px; }
+.player__btn {
+  display: flex; align-items: center; gap: 12px; width: 100%;
+  padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px;
+  background: var(--paper-3); cursor: pointer; font: inherit; color: inherit;
+  text-align: start; transition: border-color .2s, background .2s;
+}
+.player__btn:hover { border-color: var(--pal-text, var(--ink)); }
+.player__thumb { width: 92px; height: 52px; object-fit: cover; border-radius: 6px; flex: none; }
+.player__ico {
+  width: 92px; height: 52px; display: grid; place-items: center; flex: none;
+  font-size: 20px; border-radius: 6px; background: var(--paper-2); color: var(--pal-text, var(--pink));
+}
+.player__text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.player__kicker { font-size: 11.5px; color: var(--muted); letter-spacing: .04em; }
+.player__name { font-size: 14.5px; line-height: 1.4; }
+.player__play {
+  margin-inline-start: auto; width: 34px; height: 34px; border-radius: 50%; flex: none;
+  display: grid; place-items: center; font-size: 11px;
+  background: var(--pal-text, var(--pink)); color: #fff;
+}
+.player__frame { position: relative; aspect-ratio: 16 / 9; border-radius: 12px; overflow: hidden; background: #000; }
+.player__frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }

@@ -479,6 +479,7 @@
         '<div class="painting__grid">' +
           '<div class="painting__viewer painting__viewer--plain">' +
             artPic(p, "stage__art", "(max-width: 860px) 92vw, 46vw", "") +
+            songPlayer(p) +
           "</div>" +
           '<div class="painting__info">' +
             '<p class="eyebrow"><a class="eyebrow__link" href="' + esc(catHref(p.category)) + '"><span dir="ltr">' + esc(catName(p.category)) + "</span></a></p>" +
@@ -507,6 +508,25 @@
 
     setArtRatio(root);
     swipeNav(root, sibs, pos);
+    playerBoot(root, p);
+  }
+
+  /* المشغل: مابيشتغلش غير لما الزائر يدوس بنفسه، ومفيش صوت أوتوماتيك */
+  function playerBoot(root, p) {
+    var box = root.querySelector(".player");
+    if (!box) return;
+    var yt = box.getAttribute("data-yt");
+    var url = box.getAttribute("data-url");
+    var label = (p.song && tx(p.song.title)) || t("cta.song");
+    box.addEventListener("click", function (e) {
+      e.preventDefault();
+      if (yt) {
+        box.innerHTML = '<div class="player__frame"><iframe src="https://www.youtube.com/embed/' + encodeURIComponent(yt) +
+          '?autoplay=1&rel=0" title="' + esc(label) + '" allow="autoplay; encrypted-media; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe></div>';
+      } else if (url) {
+        window.open(url, "_blank", "noopener");
+      }
+    }, { once: true });
   }
 
   /* ---------- التنقل بين لوحات نفس الفئة: سحب باللمس + أسهم الكيبورد ---------- */
@@ -568,6 +588,28 @@
       ? "مرحبًا مريم، عايزة أطلب لوحة «" + tx(p.title) + "» — الفئة: " + catName(p.category) + " — السعر: " + priceTxt
       : "Hello Maryam, I would like to order the painting \u201c" + tx(p.title) + "\u201d — category: " + catName(p.category) + " — price: " + priceTxt;
     return base + (base.indexOf("?") > -1 ? "&" : "?") + "text=" + encodeURIComponent(msg);
+  }
+
+  /* معرّف فيديو يوتيوب من أي شكل من أشكال اللينك */
+  function ytIdFrom(url) {
+    if (!url) return "";
+    var m = String(url).match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/|live\/))([A-Za-z0-9_-]{6,})/);
+    return m ? m[1] : "";
+  }
+
+  function songPlayer(p) {
+    if (!p.song || !p.song.url) return "";
+    var yt = ytIdFrom(p.song.url);
+    var label = tx(p.song.title) || t("cta.song");
+    return '<div class="player" data-url="' + esc(p.song.url) + '"' + (yt ? ' data-yt="' + esc(yt) + '"' : "") + ">" +
+      '<button class="player__btn" type="button" aria-label="' + esc(t("player.play")) + '">' +
+        (yt
+          ? '<img class="player__thumb" src="https://i.ytimg.com/vi/' + esc(yt) + '/mqdefault.jpg" alt="" width="92" height="52" loading="lazy" decoding="async">'
+          : '<span class="player__ico" aria-hidden="true">♪</span>') +
+        '<span class="player__text"><span class="player__kicker">' + esc(t("player.title")) + "</span>" +
+        '<span class="player__name">' + esc(label) + "</span></span>" +
+        '<span class="player__play" aria-hidden="true">▶</span>' +
+      "</button></div>";
   }
 
   function morePaintings(p) {
