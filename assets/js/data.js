@@ -25,6 +25,8 @@ window.SITE = {
     // سطور الافتتاح: بتظهر ورا بعض أول ما الموقع يفتح، مرة واحدة في الجلسة. غيّر النص من هنا بس.
     // Opening lines — one after the other, once per session. Swap the text here only.
     intro: {
+      /* lang = اللغة اللي بتظهر بيها السطور على الموقع كله: "en" أو "ar" */
+      lang: "en",
       ar: ["اللوحة اللي حابة تتكلم لوحدها.", "اللي مش قادر أقوله، برسمه."],
       en: ["A painting that wants to speak for itself.", "What I can't say, I paint."]
     },

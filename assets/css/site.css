@@ -860,6 +860,12 @@ html[lang="en"] .intro__line {
   font-family: var(--font-display); font-style: italic;
   letter-spacing: .075em; line-height: 1.65; text-transform: none;
 }
+/* السطر الإنجليزي بياخد خط الإنجليزي نفسه حتى لو الموقع عربي */
+html[lang="ar"] .intro__line.is-en,
+html[lang="en"] .intro__line.is-en {
+  font-family: var(--font-display); font-style: italic; letter-spacing: .075em;
+  line-height: 1.65; max-width: 24ch; direction: ltr; unicode-bidi: isolate;
+}
 .intro.is-in .intro__line { opacity: 1; transform: none; filter: none; }
 .intro.is-out .intro__line { opacity: 0; filter: blur(4px); transform: translateY(-6px); }
 @media (prefers-reduced-motion: reduce) {

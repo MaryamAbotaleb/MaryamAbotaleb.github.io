@@ -88,8 +88,9 @@
 
     var cta = document.getElementById("commissionCta");
     if (cta) {
-      /* رسالة التكليف بالإنجليزي في النسختين */
-      var cmsg = "Hello Maryam, I would like to commission a painting.";
+      var cmsg = LANG === "ar"
+        ? "مرحبًا مريم، عايزة أطلب لوحة على مقاسي"
+        : "Hello Maryam, I would like to commission a painting.";
       cta.href = "https://wa.me/201141100365?text=" + encodeURIComponent(cmsg);
     }
 
@@ -582,13 +583,10 @@
     var wa = null;
     for (var i = 0; i < S.contact.length; i++) if (S.contact[i].id === "whatsapp") wa = S.contact[i];
     var base = wa ? wa.url : "https://wa.me/201141100365";
-    /* رسالة الطلب بالإنجليزي في النسختين، واسم اللوحة زي ما هو في الداتا بالعربي */
-    var titleAr = (p.title && typeof p.title === "object")
-      ? (p.title.ar || p.title[CFG.defaultLang] || "")
-      : String(p.title || "");
-    var priceTxt = p.price ? String(p.price) + " EGP" : "Price on request";
-    var msg = "Hello Maryam, I'd like to order the painting \u00ab" + titleAr + "\u00bb \u2014 Category: " +
-      catName(p.category) + " \u2014 Price: " + priceTxt + ".";
+    var priceTxt = p.price ? String(p.price) + " " + tx(CFG.currency) : t("price.onRequest");
+    var msg = LANG === "ar"
+      ? "مرحبًا مريم، عايزة أطلب لوحة «" + tx(p.title) + "» — الفئة: " + catName(p.category) + " — السعر: " + priceTxt
+      : "Hello Maryam, I would like to order the painting \u201c" + tx(p.title) + "\u201d — category: " + catName(p.category) + " — price: " + priceTxt;
     return base + (base.indexOf("?") > -1 ? "&" : "?") + "text=" + encodeURIComponent(msg);
   }
 
@@ -807,7 +805,9 @@
      العنصر بيتعمل بالجافاسكربت، فلو السكربت وقع مفيش حاجة بتغطي الصفحة. */
   function introBoot() {
     if (!onHome()) return;
-    var lines = CFG.intro ? (CFG.intro[LANG] || CFG.intro[CFG.defaultLang]) : null;
+    /* السطر بيتعرض باللغة المحددة في الداتا (CFG.intro.lang) في النسختين */
+    var pick = CFG.intro ? (CFG.intro.lang || LANG) : LANG;
+    var lines = CFG.intro ? (CFG.intro[pick] || CFG.intro[CFG.defaultLang]) : null;
     if (!lines) return;
     if (typeof lines === "string") lines = [lines];
     if (!lines.length) return;
@@ -822,6 +822,7 @@
     document.body.appendChild(el);
     document.documentElement.classList.add("intro-open");
     var lineEl = el.querySelector(".intro__line");
+    if (pick === "en") { lineEl.setAttribute("dir", "ltr"); lineEl.className += " is-en"; }
 
     var closed = false, i = 0, holdT = 0, gapT = 0;
     function close() {
