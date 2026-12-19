@@ -72,7 +72,7 @@ window.SITE = {
     { id: "acrylic",     name: "Acrylic on canvas", image: "assets/img/categories/acrylic.jpg" },
     { id: "digital",     name: "Digital Art", image: "assets/img/categories/digital.jpg" },
     { id: "illustrator", name: "Illustrator",                  image: "assets/img/categories/illustrator.jpg" },
-    { id: "ai",          name: "AI Experiments",               image: "assets/img/categories/ai.jpg" }
+    { id: "ai",          name: "AI Experiments", sub: "تجارب الذكاء الاصطناعي", image: "assets/img/categories/ai.jpg" }
   ],
 
   /* ---------- اللوحات / paintings -----------------------------------
@@ -966,9 +966,7 @@ window.SITE = {
       "cat.hint": "اضغط على الفئة لتشوف لوحاتها.",
       "cat.back": "رجوع للفئات",
       "cat.count": "لوحة",
-      "cat.soonTag": "قريبًا",
-      "cat.soonLine": "لسه مفيش لوحات مرفوعة في الفئة دي. هتظهر هنا أول ما تتضاف.",
-      "cat.seeAll": "شوف كل اللوحات",
+      "cat.soonLine": "لوحات الفئة دي هتتضاف هنا قريبًا.",
       "cat.notFound": "الفئة غير موجودة.",
       "cat.meta": "الفئات — مريم أبوطالب",
       "gallery.title": "لوحات وأغانيها",
@@ -1039,9 +1037,7 @@ window.SITE = {
       "cat.hint": "Tap a category to see its paintings.",
       "cat.back": "Back to categories",
       "cat.count": "paintings",
-      "cat.soonTag": "Coming soon",
-      "cat.soonLine": "There are no paintings in this category yet. They will appear here as soon as they are added.",
-      "cat.seeAll": "See all paintings",
+      "cat.soonLine": "The paintings in this category will be added here soon.",
       "cat.notFound": "Category not found.",
       "cat.meta": "Categories — Maryam Abotaleb",
       "gallery.title": "Paintings & their songs",

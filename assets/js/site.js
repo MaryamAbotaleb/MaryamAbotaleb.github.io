@@ -206,7 +206,8 @@
     host.innerHTML = S.categories.map(function (c) {
       var disc = '<span class="cat__disc"' + (c.image ? ' style="background-image:url(\'' + esc(c.image) + '\')"' : "") + "></span>";
       return '<a class="cat" href="' + esc(catHref(c.id)) + '" data-category="' + esc(c.id) + '">' +
-        disc + '<span class="cat__name" dir="ltr">' + esc(c.name) + "</span></a>";
+        disc + '<span class="cat__name" dir="ltr">' + esc(c.name) + "</span>" +
+        (c.sub ? '<span class="cat__sub">' + esc(c.sub) + "</span>" : "") + "</a>";
     }).join("");
   }
 
@@ -292,6 +293,7 @@
     var items = listed().filter(function (p) { return p.category === cat.id; });
     var head = '<div class="category-head">' + back +
       '<h1 class="category-title"><span dir="ltr">' + esc(cat.name) + "</span></h1>" +
+      (cat.sub ? '<p class="category-name-sub">' + esc(cat.sub) + "</p>" : "") +
       (items.length ? countLine(items.length) : "") + "</div>";
 
     if (items.length) {
@@ -300,13 +302,9 @@
       return;
     }
 
+    /* فئة لسه فاضية: الصفحة بسيطة عمدًا — رجوع + اسم الفئة + سطر واحد، ومفيش أي حاجة تانية */
     root.innerHTML = '<div class="wrap">' + head +
-      '<div class="soon">' +
-        '<span class="soon__tag">' + esc(t("cat.soonTag")) + "</span>" +
-        (cat.image ? '<div class="soon__frame"><img class="soon__img" src="' + esc(cat.image) + '" alt="" width="640" height="800" decoding="async"></div>' : "") +
-        '<p class="soon__line">' + esc(t("cat.soonLine")) + "</p>" +
-        '<div class="soon__actions"><a class="btn btn--ghost" href="index.html#sec-prices">' + esc(t("cat.seeAll")) + "</a></div>" +
-      "</div></div>";
+      '<p class="soon__line">' + esc(t("cat.soonLine")) + "</p></div>";
   }
 
   function renderPrices() {
